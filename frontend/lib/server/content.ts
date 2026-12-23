@@ -5,40 +5,31 @@
  * original seed values, so anything edited in the admin is left alone.
  */
 
-/** Bump when CONTENT_SQL changes: migrate.ts re-runs the migration once per version. */
-export const CONTENT_VERSION = "content-2026-11-instagram-maps-2";
+import { PORTFOLIO_ITEMS } from "@/lib/portfolio-data";
 
-/** Real photos from the studio's Instagram and Google Maps listing (files in /public). */
-export const PORTFOLIO_ITEMS = [
-  { src: "/fashion.jpg", oldTitles: ["Collection Soie & Pourpre"], category: "Mode", title: "Veste moutarde", description: "Portrait mode en studio, veste jaune moutarde sur fond noir.", featured: true },
-  { src: "/portrait.jpg", oldTitles: ["Portrait Dirigeante d'Entreprise"], category: "Portrait", title: "Portrait fleuri", description: "Maquillage vert vif et couronne de fleurs sur fond émeraude.", featured: true },
-  { src: "/event.jpg", oldTitles: ["Gala Prestige Lomé 2024"], category: "Événementiel", title: "Gala des Entrepreneurs", description: "Prise de parole lors de la grande rencontre annuelle des entrepreneurs à Lomé.", featured: false },
-  { src: "/commercial.jpg", oldTitles: ["Flacon Aurora — Eau de Parfum", "Flacon Aurora - Eau de Parfum"], category: "Commercial", title: "Artisanat togolais", description: "Poteries et objets d'art mis en valeur pour une présentation produit.", featured: false },
-  { src: "/hero-studio.jpg", oldTitles: ["Plateau Technique & Scénographie"], category: "Studio", title: "Drapés colorés en studio", description: "Mise en scène sur drapés rouge, jaune et bleu, en lumière douce.", featured: false },
-  { src: "/about-photographer.jpg", oldTitles: ["Reportage en Coulisses", "Laboratoire de Retouche Numérique"], category: "Studio", title: "Dans les coulisses", description: "L'équipe Epsigate en reportage, appareil en main, au Lac Easter Show.", featured: false },
-  { src: "/fashion-2.jpg", oldSrcs: ["/fashion.jpg"], oldTitles: ["Campagne Hivernal Haute Joaillerie"], category: "Mode", title: "Costume orange", description: "Look audacieux sur fond rose, lunettes et veste croisée.", featured: false },
-  { src: "/wedding-2.jpg", oldSrcs: ["/wedding.jpg"], oldTitles: ["Valse Nocturne & Féerie"], category: "Mariage", title: "Valse Nocturne & Féerie", description: "Complicité des mariés dans un jardin tropical, à la tombée du jour.", featured: false },
-  { src: "/portrait-wax.jpg", category: "Portrait", title: "Sourire en wax", description: "Portrait studio en tenue wax sur fond turquoise.", featured: true },
-  { src: "/beaute-noir-blanc.jpg", category: "Portrait", title: "Beauté en noir et blanc", description: "Gros plan, bijoux argentés et contraste profond.", featured: false },
-  { src: "/portrait-noir-blanc.jpg", category: "Portrait", title: "Regard en noir et blanc", description: "Portrait intimiste, lumière douce et grain fin.", featured: false },
-  { src: "/portrait-costume.jpg", category: "Portrait", title: "Costume bordeaux", description: "Portrait en costume trois pièces sur fond chaud.", featured: false },
-  { src: "/portrait-corporate.jpg", category: "Portrait", title: "Portrait corporate", description: "Portrait professionnel pour la communication d'entreprise.", featured: false },
-  { src: "/togo-independance.jpg", category: "Événementiel", title: "Fête de l'indépendance", description: "Hommage au Togo, drapeau au vent et tenue rouge et blanche.", featured: false },
-  { src: "/concert-chorale.jpg", category: "Événementiel", title: "Concert annuel de la chorale SPJE", description: "Émotion et ferveur sur scène lors du concert annuel.", featured: false },
-  { src: "/fimo-haute-couture.jpg", category: "Mode", title: "FIMO 228, Semaine de la haute couture", description: "Tenue d'exception au Festival international de la mode au Togo.", featured: false },
-  { src: "/defile-mode.jpg", category: "Mode", title: "Soirée mode & style", description: "Costume brodé sur le podium d'une soirée de mode à Lomé.", featured: false },
-] as const;
+/** Bump when CONTENT_SQL changes: migrate.ts re-runs the migration once per version. */
+export const CONTENT_VERSION = "content-2026-12-portfolio-pdf";
 
 /** Studio details from its Google Maps listing. */
 export const STUDIO_PHONE = "+228 90 78 29 22";
 export const STUDIO_ADDRESS = "Djidjolé, à côté de l'école des sourds, Lomé, Togo";
+/** From the studio's PDF portfolio. */
+export const STUDIO_EMAIL = "epsigatephotography@gmail.com";
 const SEED_PHONE = "+228 90 00 00 00 / +228 22 21 00 00";
+const SEED_WHATSAPP = "+228 90 00 00 00";
+const SEED_EMAIL = "contact@epsigate-photography.com";
 const SEED_ADDRESS = "Boulevard du 13 Janvier, Quartier Administratif, Lomé, Togo";
 
 const sql = (value: string | boolean): string =>
   typeof value === "boolean" ? String(value) : `'${value.replace(/'/g, "''")}'`;
 
 const sqlList = (values: readonly string[]): string => values.map(sql).join(", ");
+
+/** Stock photos replaced by the studio's own (new names: browsers kept the old ones cached). */
+const RENAMED_IMAGES = [
+  ["/wedding.jpg", "/mariage-oshakati.jpg"],
+  ["/wedding-2.jpg", "/mariee-voile.jpg"],
+] as const;
 
 function portfolioStatement(item: (typeof PORTFOLIO_ITEMS)[number]): string {
   // Seed rows: matched on their original image and title (older databases had other images)
@@ -54,6 +45,12 @@ function portfolioStatement(item: (typeof PORTFOLIO_ITEMS)[number]): string {
 
 export const CONTENT_SQL = [
   ...PORTFOLIO_ITEMS.map(portfolioStatement),
+  ...RENAMED_IMAGES.flatMap(([from, to]) => [
+    `UPDATE portfolio SET src = ${sql(to)} WHERE src = ${sql(from)};`,
+    `UPDATE services SET image = ${sql(to)} WHERE image = ${sql(from)};`,
+  ]),
   `UPDATE settings SET phone = ${sql(STUDIO_PHONE)} WHERE phone = ${sql(SEED_PHONE)};`,
+  `UPDATE settings SET whatsapp = ${sql(STUDIO_PHONE)} WHERE whatsapp = ${sql(SEED_WHATSAPP)};`,
+  `UPDATE settings SET email = ${sql(STUDIO_EMAIL)} WHERE email = ${sql(SEED_EMAIL)};`,
   `UPDATE settings SET address = ${sql(STUDIO_ADDRESS)} WHERE address = ${sql(SEED_ADDRESS)};`,
 ].join("\n");

@@ -1,441 +1,110 @@
-"use client";
-
-import { useState, useEffect } from "react";
 import Image from "next/image";
-import { imageProps } from "@/lib/api";
 import Link from "next/link";
-import {
-  ChevronLeft,
-  ChevronRight,
-  ArrowRight,
-  ShieldCheck,
-  Sparkles,
-  Camera,
-  Layers,
-} from "lucide-react";
+import Doors from "./components/Doors";
+import ServiceIndex from "./components/ServiceIndex";
+import ContactBand from "./components/ContactBand";
+import { CLIENTS } from "@/lib/site-data";
 
-const heroSlides = [
-  {
-    subtitle: "Studio de photographie professionnelle - Lomé, Togo",
-    titlePart1: "Excellence visuelle & ",
-    titleHighlight: "créativité",
-    description:
-      "Chez Epsigate, nous transformons chaque instant en une œuvre intemporelle. Notre studio basé à Lomé allie savoir-faire technique de pointe et sensibilité artistique.",
-    image: "/hero-studio.jpg",
-    badgeCategory: "Studio & Lumière",
-    badgeLabel: "Plateau professionnel - Lomé, Togo",
-  },
-  {
-    subtitle: "Shooting Haute Couture & Lookbook",
-    titlePart1: "L'art de la mode & du ",
-    titleHighlight: "style",
-    description:
-      "Sublimez vos créations avec une direction artistique pointue, des jeux d'ombres captivants et un éclairage d'exception conçu pour marquer les esprits.",
-    image: "/fashion.jpg",
-    badgeCategory: "Mode & Éditorial",
-    badgeLabel: "Campagnes & Lookbooks de marque",
-  },
-  {
-    subtitle: "Portraits en studio - Lomé, Togo",
-    titlePart1: "Votre personnalité, en pleine ",
-    titleHighlight: "lumière",
-    description:
-      "Couleurs, wax, noir et blanc : nous révélons votre style avec une mise en lumière pensée pour vous, au studio de Djidjolé ou sur le lieu de votre choix.",
-    image: "/portrait-wax.jpg",
-    badgeCategory: "Portrait & Beauté",
-    badgeLabel: "Séances en studio sur rendez-vous",
-  },
-  {
-    subtitle: "Événements, galas & culture",
-    titlePart1: "Les moments forts de vos ",
-    titleHighlight: "événements",
-    description:
-      "Galas, concerts, défilés et célébrations : un regard discret pour immortaliser chaque instant au Togo, en Afrique de l'Ouest et à l'international.",
-    image: "/togo-independance.jpg",
-    badgeCategory: "Événementiel",
-    badgeLabel: "Reportages au Togo et à l'international",
-  },
-];
-
-const bestOfGallery = [
-  {
-    src: "/portrait.jpg",
-    title: "Portrait fleuri",
-    category: "Portrait",
-  },
-  {
-    src: "/fashion-2.jpg",
-    title: "Élégance orange",
-    category: "Mode",
-  },
-  {
-    src: "/beaute-noir-blanc.jpg",
-    title: "Beauté en noir et blanc",
-    category: "Beauté",
-  },
-  {
-    src: "/concert-chorale.jpg",
-    title: "Concert annuel de la chorale",
-    category: "Événementiel",
-  },
+/** Offset composition, after the page layouts of the studio's printed portfolio. */
+const SELECTION = [
+  { slot: "a", src: "/robe-wax.jpg", width: 763, height: 1000, title: "Robe wax en studio" },
+  { slot: "b", src: "/portrait-afro.jpg", width: 763, height: 1024, title: "Un baiser au vent" },
+  { slot: "c", src: "/mariee-voile.jpg", width: 810, height: 554, title: "La mariée et son voile, Oshakati" },
+  { slot: "d", src: "/defile-raye.jpg", width: 698, height: 1160, title: "Soirée de la mode" },
+  { slot: "e", src: "/jarres.jpg", width: 763, height: 997, title: "La fontaine aux jarres" },
 ];
 
 export default function Home() {
-  const [currentSlide, setCurrentSlide] = useState(0);
-  const [paused, setPaused] = useState(false);
-
-  // Next slide after 6 seconds; the delay restarts after a manual change
-  // and autoplay pauses while the visitor hovers or focuses the slider
-  useEffect(() => {
-    if (paused) return;
-    const timer = setTimeout(() => {
-      setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
-    }, 6000);
-    return () => clearTimeout(timer);
-  }, [currentSlide, paused]);
-
-  const nextSlide = () => {
-    setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
-  };
-
-  const prevSlide = () => {
-    setCurrentSlide(
-      (prev) => (prev - 1 + heroSlides.length) % heroSlides.length
-    );
-  };
-
-  const slide = heroSlides[currentSlide];
-
   return (
     <>
-      {/* ===== HERO SECTION WITH DYNAMIC SLIDER ===== */}
-      <section
-        className="hero-slider-section"
-        id="hero"
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
-        onFocus={() => setPaused(true)}
-        onBlur={() => setPaused(false)}
-      >
-        <div className="container">
-          <div className="hero-slider-container">
-            {/* Slide Content */}
-            <div className="hero-slide-content animate-fade-in-up">
-              {/* key: the text fades in again on every slide change */}
-              <div key={currentSlide} className="hero-slide-text" aria-live="polite">
-                <p className="hero-subtitle">{slide.subtitle}</p>
-                <h1 className="hero-title">
-                  {slide.titlePart1}
-                  <span className="gradient-text">{slide.titleHighlight}</span>
-                </h1>
-                <p className="hero-description">{slide.description}</p>
-              </div>
-
-              <div className="hero-buttons">
-                <Link href="/contact" className="btn btn-primary" id="hero-cta-book">
-                  Réserver maintenant
-                </Link>
-                <Link
-                  href="/portfolio"
-                  className="btn btn-outline"
-                  id="hero-cta-portfolio"
-                >
-                  Voir le portfolio
-                </Link>
-              </div>
-
-              {/* Slider Dots & Arrows */}
-              <div className="hero-slider-controls">
-                <button
-                  onClick={prevSlide}
-                  className="slider-arrow-btn"
-                  aria-label="Diapositive précédente"
-                  type="button"
-                >
-                  <ChevronLeft size={18} />
-                </button>
-
-                <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
-                  {heroSlides.map((_, index) => (
-                    <button
-                      key={index}
-                      onClick={() => setCurrentSlide(index)}
-                      className={`slider-dot${currentSlide === index ? " active" : ""}`}
-                      aria-label={`Aller à la diapositive ${index + 1}`}
-                      aria-current={currentSlide === index ? "true" : undefined}
-                      type="button"
-                    />
-                  ))}
-                </div>
-
-                <button
-                  onClick={nextSlide}
-                  className="slider-arrow-btn"
-                  aria-label="Diapositive suivante"
-                  type="button"
-                >
-                  <ChevronRight size={18} />
-                </button>
-              </div>
-            </div>
-
-            {/* Slide Media */}
-            <div className="hero-slider-media animate-fade-in-up animate-delay-1">
-              <div className="hero-image-wrapper">
-                {/* All slides stay mounted and crossfade; the frame keeps a fixed ratio */}
-                {heroSlides.map((s, index) => (
-                  <Image
-                    key={s.image}
-                    src={s.image}
-                    alt={index === currentSlide ? s.subtitle : ""}
-                    aria-hidden={index !== currentSlide}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 45vw"
-                    priority={index === 0}
-                    className={`hero-slide-image${index === currentSlide ? " is-active" : ""}`}
-                  />
-                ))}
-                <div className="hero-badge-overlay" key={currentSlide}>
-                  <span className="hero-badge-category">
-                    {slide.badgeCategory}
-                  </span>
-                  <span>{slide.badgeLabel}</span>
-                </div>
-              </div>
-            </div>
+      <section className="hero" id="hero">
+        <div className="container hero-text">
+          <h1 className="display-1">Vivez l’instant présent.</h1>
+          <div className="hero-side">
+            <p>
+              Epsigate Photography, studio photo à Lomé. Nous gardons vos plus beaux moments,
+              au Togo et partout où vous allez.
+            </p>
+            <Link href="/contact" className="btn btn-primary" id="hero-cta-book">
+              Réserver une séance
+            </Link>
           </div>
         </div>
+        <Doors />
       </section>
 
-      {/* ===== ABOUT & VALUES TEASER ===== */}
-      <section className="about-teaser" id="about-teaser">
-        <div className="container">
-          <div className="about-teaser-grid">
-            <div className="about-teaser-image">
-              <Image
-                src="/about-photographer.jpg"
-                alt="Photographe Epsigate en studio à Lomé"
-                width={700}
-                height={500}
-              />
-            </div>
-
-            <div>
-              <p className="page-header-subtitle">L’esprit Epsigate</p>
-              <h2 className="section-title section-title-left">
-                La passion de l’image d’exception
-              </h2>
-              <p style={{ color: "var(--text-secondary)", lineHeight: "1.8", marginBottom: "18px" }}>
-                Fondé au cœur de <strong>Lomé, Togo</strong>, <strong>Epsigate Photography</strong> est
-                un studio dédié à l’excellence visuelle et au luxe contemporain. Nous croyons que la
-                lumière façonne les souvenirs et sublime les identités, qu’il
-                s’agisse d’un moment de vie ou d’une marque de prestige.
-              </p>
-
-              <div className="values-grid-4">
-                <div className="value-card-mini">
-                  <h3 className="value-card-title">
-                    <Sparkles size={18} color="var(--gold-text)" />
-                    <span>Créativité</span>
-                  </h3>
-                  <p className="value-card-desc">
-                    Direction artistique soignée et composition sur-mesure.
-                  </p>
-                </div>
-
-                <div className="value-card-mini">
-                  <h3 className="value-card-title">
-                    <Camera size={18} color="var(--gold-text)" />
-                    <span>Haute Précision</span>
-                  </h3>
-                  <p className="value-card-desc">
-                    Matériel moyen format & optiques de pointe.
-                  </p>
-                </div>
-
-                <div className="value-card-mini">
-                  <h3 className="value-card-title">
-                    <Layers size={18} color="var(--gold-text)" />
-                    <span>Post-Production</span>
-                  </h3>
-                  <p className="value-card-desc">
-                    Retouche colorimétrique minutieuse et fidèle.
-                  </p>
-                </div>
-
-                <div className="value-card-mini">
-                  <h3 className="value-card-title">
-                    <ShieldCheck size={18} color="var(--gold-text)" />
-                    <span>Discrétion</span>
-                  </h3>
-                  <p className="value-card-desc">
-                    Respect absolu de la confidentialité et de vos attentes.
-                  </p>
-                </div>
-              </div>
-
-              <div style={{ marginTop: "28px" }}>
-                <Link href="/a-propos" className="btn btn-outline" style={{ display: "inline-flex", gap: "8px", alignItems: "center" }}>
-                  <span>Découvrir notre histoire</span>
-                  <ArrowRight size={16} />
-                </Link>
-              </div>
-            </div>
+      <section className="lens" id="photographe">
+        <div className="container lens-inner">
+          <div className="lens-photo">
+            <Image
+              src="/photographe.jpg"
+              alt="Mawusse K. Felegnan, un genou à terre, l'œil dans le viseur"
+              width={743}
+              height={743}
+              sizes="(max-width: 900px) 86vw, 42vw"
+            />
           </div>
-        </div>
-      </section>
-
-      {/* ===== SERVICES PREVIEW ===== */}
-      <section className="services-preview-section" id="services-preview">
-        <div className="container">
-          <p className="page-header-subtitle" style={{ textAlign: "center" }}>
-            Prestations de prestige à Lomé
-          </p>
-          <h2 className="section-title">Nos expertises photographiques</h2>
-          <p className="section-intro-text">
-            Chaque shooting est pensé comme une création artistique unique,
-            adaptée à vos exigences et à votre univers.
-          </p>
-
-          <div className="services-preview-grid">
-            <div className="service-preview-card">
-              <div className="service-preview-thumb">
-                <Image
-                  src="/wedding.jpg"
-                  alt="Photographie de mariage"
-                  width={500}
-                  height={320}
-                />
-              </div>
-              <div className="service-preview-body">
-                <h3 className="service-preview-title">Mariages & Célébrations</h3>
-                <p className="service-preview-text">
-                  Reportage discret et élégant pour immortaliser votre grand
-                  jour avec une touche cinématique et intemporelle.
-                </p>
-                <Link href="/services" className="service-preview-link">
-                  <span>En savoir plus</span>
-                  <ArrowRight size={16} />
-                </Link>
-              </div>
-            </div>
-
-            <div className="service-preview-card">
-              <div className="service-preview-thumb">
-                <Image
-                  src="/fashion.jpg"
-                  alt="Photographie de mode"
-                  width={500}
-                  height={320}
-                />
-              </div>
-              <div className="service-preview-body">
-                <h3 className="service-preview-title">Mode & Lookbooks</h3>
-                <p className="service-preview-text">
-                  Shootings éditoriaux, catalogues et campagnes publicitaires
-                  pour créateurs, stylistes et marques.
-                </p>
-                <Link href="/services" className="service-preview-link">
-                  <span>En savoir plus</span>
-                  <ArrowRight size={16} />
-                </Link>
-              </div>
-            </div>
-
-            <div className="service-preview-card">
-              <div className="service-preview-thumb">
-                <Image
-                  src="/portrait.jpg"
-                  alt="Portrait corporate et artistique"
-                  width={500}
-                  height={320}
-                />
-              </div>
-              <div className="service-preview-body">
-                <h3 className="service-preview-title">Portraits & Corporate</h3>
-                <p className="service-preview-text">
-                  Mettez en valeur votre personnalité et votre image de marque
-                  avec des portraits soignés en studio ou sur site.
-                </p>
-                <Link href="/services" className="service-preview-link">
-                  <span>En savoir plus</span>
-                  <ArrowRight size={16} />
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          <div style={{ textAlign: "center" }}>
-            <Link href="/services" className="btn btn-primary" style={{ display: "inline-flex", gap: "8px", alignItems: "center" }}>
-              <span>Explorer toutes nos 7 prestations</span>
-              <ArrowRight size={18} />
+          <div className="lens-text">
+            <blockquote>
+              Mon appareil photo est mon outil de storytelling. Je voyage à travers les
+              événements, les entreprises et les visages pour capturer les moments qui inspirent
+              et qui marquent.
+            </blockquote>
+            <p className="lens-name">Mawusse K. Felegnan, photographe</p>
+            <Link href="/a-propos" className="text-link">
+              Découvrir le studio
             </Link>
           </div>
         </div>
       </section>
 
-      {/* ===== BEST-OF GALLERY PREVIEW ===== */}
-      <section className="home-gallery-section" id="best-of-gallery">
+      <section className="selection" id="selection">
         <div className="container">
-          <p className="page-header-subtitle" style={{ textAlign: "center" }}>
-            Portfolio sélectif
-          </p>
-          <h2 className="section-title">Nos meilleures réalisations</h2>
-          <p className="section-intro-text">
-            Un aperçu de notre travail à travers différents univers
-            photographiques au Togo et au-delà.
-          </p>
-
-          <div className="home-gallery-grid">
-            {bestOfGallery.map((item, index) => (
-              <Link
-                key={index}
-                href="/portfolio"
-                className="home-gallery-item"
-              >
+          <div className="section-head">
+            <h2 className="display-2">Chaque image est une histoire à raconter</h2>
+            <Link href="/portfolio" className="btn btn-outline">
+              Voir tout le portfolio
+            </Link>
+          </div>
+          <div className="selection-grid">
+            {SELECTION.map((photo) => (
+              <figure key={photo.slot} className={`selection-item slot-${photo.slot}`}>
                 <Image
-                  {...imageProps(item.src)}
-                  alt={item.title}
-                  width={400}
-                  height={400}
+                  src={photo.src}
+                  alt={photo.title}
+                  width={photo.width}
+                  height={photo.height}
+                  sizes="(max-width: 760px) 90vw, 42vw"
                 />
-                <div className="home-gallery-overlay">
-                  <div>
-                    <span className="home-gallery-item-cat">{item.category}</span>
-                    <h3 className="home-gallery-item-title">{item.title}</h3>
-                  </div>
-                </div>
-              </Link>
+                <figcaption>{photo.title}</figcaption>
+              </figure>
             ))}
           </div>
-
-          <div style={{ textAlign: "center" }}>
-            <Link href="/portfolio" className="btn btn-outline" style={{ display: "inline-flex", gap: "8px", alignItems: "center" }}>
-              <span>Voir la galerie complète & plein écran</span>
-              <ArrowRight size={16} />
-            </Link>
-          </div>
         </div>
       </section>
 
-      {/* ===== FINAL STRATEGIC CTA ===== */}
-      <section className="services-cta" id="final-cta">
+      <section className="services-section" id="prestations">
         <div className="container">
-          <h2 className="section-title">Prêt à donner vie à votre vision ?</h2>
-          <p className="services-cta-description">
-            Contactez notre studio à Lomé dès aujourd’hui pour échanger sur vos envies,
-            réserver une date ou obtenir un devis personnalisé sous 24h.
-          </p>
-          <div className="services-cta-buttons">
-            <Link href="/contact" className="btn btn-primary" id="cta-final-contact">
-              Demander un devis gratuit
-            </Link>
-            <Link href="/services" className="btn btn-outline" id="cta-final-services">
-              Consulter nos tarifs
-            </Link>
-          </div>
+          <h2 className="display-2">Prestations et tarifs</h2>
+          <ServiceIndex />
         </div>
       </section>
+
+      <section className="clients" id="references">
+        <div className="container clients-inner">
+          <h2>Ils nous ont confié leur image</h2>
+          <ul className="clients-list">
+            {CLIENTS.map((client) => (
+              <li key={client}>{client}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <ContactBand
+        title="Parlons de vos images"
+        text="Dites-nous la date, le lieu et ce que vous imaginez. Nous vous répondons sous 24 h ouvrées. Nous réalisons aussi vos projets vidéo."
+      />
     </>
   );
 }

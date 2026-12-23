@@ -28,12 +28,16 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Escape closes the mobile menu
+  // Mobile menu: the page behind stays still, Escape closes it
   useEffect(() => {
     if (!mobileNavOpen) return;
+    document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMobileNavOpen(false);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
   }, [mobileNavOpen]);
 
   // Ne pas afficher la navbar publique sur l'espace d'administration
@@ -46,7 +50,10 @@ export default function Header() {
   const isActive = (href: string) => pathname === href;
 
   return (
-    <header className={`header${scrolled ? " header-scrolled" : ""}`} id="header">
+    <header
+      className={`header${scrolled ? " header-scrolled" : ""}${mobileNavOpen ? " header-open" : ""}`}
+      id="header"
+    >
       <div className="container header-inner">
         <Link href="/" className="logo" id="logo">
           Epsigate

@@ -1,0 +1,363 @@
+/* Services, À propos, Contact, and the opening shared with Portfolio */
+
+.page-intro {
+  display: grid;
+  gap: clamp(18px, 2vw, 32px);
+  padding-top: calc(var(--header-height) + clamp(40px, 7vw, 112px));
+  padding-bottom: clamp(36px, 5vw, 76px);
+}
+
+.page-intro p {
+  max-width: 52ch;
+  font-size: clamp(1.05rem, 1.35vw, 1.3rem);
+  color: var(--text-secondary);
+}
+
+/* ===== SERVICES ===== */
+.service-sheet {
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  gap: clamp(28px, 6vw, 110px);
+  padding: clamp(28px, 4vw, 64px) 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.service-sheet-photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  max-height: 78vh;
+  width: 100%;
+}
+
+.service-sheet-photo img {
+  object-fit: cover;
+  object-position: 50% 22%;
+}
+
+.service-sheet-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.service-sheet h2 {
+  font-size: clamp(1.7rem, 3.3vw, 3.2rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1.06;
+}
+
+.service-sheet-description {
+  margin: 22px 0 28px;
+  max-width: 58ch;
+  font-size: 1.08rem;
+  color: var(--text-secondary);
+}
+
+.service-sheet-list {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  margin-bottom: 36px;
+}
+
+.service-sheet-list li {
+  position: relative;
+  padding-left: 30px;
+}
+
+.service-sheet-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.8em;
+  width: 16px;
+  height: 2px;
+  background: var(--gold);
+}
+
+.service-sheet-foot {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 32px;
+}
+
+.service-sheet-price {
+  font-size: clamp(1.2rem, 1.9vw, 1.7rem);
+  letter-spacing: -0.03em;
+}
+
+@media (max-width: 900px) {
+  .service-sheet {
+    grid-template-columns: 1fr;
+  }
+
+  .service-sheet-photo {
+    aspect-ratio: 1;
+  }
+}
+
+/* ===== À PROPOS: the staggered team strip of the printed portfolio ===== */
+.field-photos {
+  display: flex;
+  align-items: center;
+}
+
+.field-photo {
+  position: relative;
+  flex: 1 1 0;
+  aspect-ratio: 0.72;
+}
+
+.field-photo:nth-child(2),
+.field-photo:nth-child(4) {
+  flex-grow: 1.35;
+}
+
+.field-photo:nth-child(3) {
+  flex-grow: 1.85;
+  aspect-ratio: 1.08;
+}
+
+.field-photo img {
+  object-fit: cover;
+}
+
+@media (max-width: 760px) {
+  .field-photos {
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  .field-photo {
+    flex: 0 0 52vw;
+    scroll-snap-align: center;
+  }
+
+  .field-photo:nth-child(3) {
+    flex-basis: 78vw;
+  }
+}
+
+.story {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 32px clamp(32px, 6vw, 110px);
+  padding-block: var(--section-space);
+}
+
+.story-text {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+  max-width: 60ch;
+  font-size: 1.12rem;
+  color: var(--text-secondary);
+}
+
+.commitments {
+  background: var(--gold);
+  color: var(--on-gold);
+  padding: clamp(56px, 7vw, 112px) 0;
+}
+
+.commitments-inner {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 36px clamp(28px, 4vw, 72px);
+}
+
+.commitments h2 {
+  margin-bottom: 14px;
+  color: inherit;
+  font-size: clamp(1.4rem, 2.2vw, 2.1rem);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+}
+
+.team {
+  padding-top: var(--section-space);
+}
+
+.team-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 40px clamp(20px, 3vw, 48px);
+  margin-top: clamp(32px, 4vw, 64px);
+}
+
+.team-photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  margin-bottom: 16px;
+}
+
+.team-photo img {
+  object-fit: cover;
+}
+
+.team-role {
+  margin-bottom: 8px;
+  color: var(--gold-text);
+}
+
+@media (max-width: 900px) {
+  .story,
+  .commitments-inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== CONTACT ===== */
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 56px clamp(40px, 7vw, 130px);
+  align-items: start;
+  padding-bottom: var(--section-space);
+}
+
+/* Reserves the form's height while it loads */
+.contact-form {
+  min-height: 560px;
+}
+
+.form-group {
+  margin-bottom: 26px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 28px;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--text-primary) 45%, transparent);
+  border-radius: 4px;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font: inherit;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.form-textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.85;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--gold-text);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 45%, transparent);
+}
+
+[data-theme="dark"] .form-input,
+[data-theme="dark"] .form-select {
+  color-scheme: dark;
+}
+
+.form-error {
+  margin-bottom: 22px;
+  padding: 14px 16px;
+  border-left: 4px solid #b42318;
+  background: color-mix(in srgb, #b42318 12%, var(--bg-secondary));
+}
+
+.form-success {
+  display: grid;
+  gap: 18px;
+  font-size: 1.1rem;
+}
+
+.contact-details dl {
+  margin-top: 32px;
+}
+
+.contact-details dt {
+  font-weight: 700;
+}
+
+.contact-details dd {
+  margin-bottom: 20px;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.whatsapp-panel {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 24px;
+  background: var(--gold);
+  color: var(--on-gold);
+  text-decoration: none;
+  transition: background-color var(--transition-fast);
+}
+
+.whatsapp-panel:hover {
+  background: var(--gold-hover);
+}
+
+.whatsapp-panel strong {
+  display: block;
+  font-size: 1.15rem;
+}
+
+.studio-map {
+  display: grid;
+  grid-template-columns: 1fr 1.8fr;
+  background: var(--bg-secondary);
+}
+
+.studio-map-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 20px;
+  padding: 48px var(--gutter);
+}
+
+.studio-map iframe {
+  width: 100%;
+  height: clamp(340px, 42vw, 580px);
+  border: 0;
+}
+
+@media (max-width: 900px) {
+  .contact-layout,
+  .studio-map {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}

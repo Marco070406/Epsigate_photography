@@ -61,7 +61,7 @@ const CATEGORIES: Category[] = [
 ];
 
 const PRESET_IMAGES = [
-  { label: "Mariage Royal", value: "/wedding.jpg" },
+  { label: "Mariage à Oshakati", value: "/mariage-oshakati.jpg" },
   { label: "Mode Haute Couture", value: "/fashion.jpg" },
   { label: "Portrait Corporate", value: "/portrait.jpg" },
   { label: "Événement & Gala", value: "/event.jpg" },
@@ -107,7 +107,7 @@ export default function AdminPage() {
   const [photoForm, setPhotoForm] = useState({
     title: "",
     category: "Mariage" as Category,
-    src: "/wedding.jpg",
+    src: "/mariage-oshakati.jpg",
     customSrc: "",
     description: "",
     featured: false,
@@ -508,7 +508,7 @@ export default function AdminPage() {
     setPhotoForm({
       title: "",
       category: "Mariage",
-      src: "/wedding.jpg",
+      src: "/mariage-oshakati.jpg",
       customSrc: "",
       description: "",
       featured: false,
@@ -1210,7 +1210,7 @@ export default function AdminPage() {
                 <div key={item.id} className="admin-photo-card">
                   <div className="admin-photo-thumb">
                     <Image
-                      {...imageProps(item.src, "/wedding.jpg")}
+                      {...imageProps(item.src, "/mariage-oshakati.jpg")}
                       alt={item.title}
                       fill
                       sizes="300px"
@@ -2251,7 +2251,7 @@ export default function AdminPage() {
                   }}
                 >
                   <Image
-                    {...imageProps(photoForm.customSrc || photoForm.src, "/wedding.jpg")}
+                    {...imageProps(photoForm.customSrc || photoForm.src, "/mariage-oshakati.jpg")}
                     alt="Aperçu"
                     fill
                     sizes="400px"

@@ -1,218 +1,95 @@
-"use client";
-
-import { useState, useEffect } from "react";
+import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import {
-  Sparkles,
-  Award,
-  Heart,
-  Eye,
-  ArrowRight,
-} from "lucide-react";
-import type { TeamMember } from "@/lib/types";
-import { API_BASE_URL, imageProps } from "@/lib/api";
+import ContactBand from "../components/ContactBand";
+import Team from "./Team";
 
-const values = [
-  {
-    icon: Sparkles,
-    title: "Excellence Visuelle",
-    text: "Une exigence sans compromis sur la composition, le contraste et la colorimétrie pour un rendu cinématique et luxueux.",
-  },
-  {
-    icon: Eye,
-    title: "Sensibilité & Écoute",
-    text: "Comprendre votre univers et vos attentes pour créer des images qui vous ressemblent et transmettent une émotion authentique.",
-  },
-  {
-    icon: Award,
-    title: "Maîtrise Technique",
-    text: "Équipement haut de gamme moyen format, façonneurs de lumière professionnels et chaîne de traitement étalonnée.",
-  },
-  {
-    icon: Heart,
-    title: "Confidentialité & Discrétion",
-    text: "Un accompagnement respectueux et bienveillant, garantissant une discrétion absolue pour tous nos clients privés et corporate.",
-  },
+export const metadata: Metadata = {
+  title: "À propos",
+  description:
+    "Mawusse K. Felegnan et les photographes d'Epsigate : un studio de Lomé qui suit ses sujets partout.",
+};
+
+const FIELD_PHOTOS = [
+  { src: "/equipe-1.jpg", alt: "Photographe au téléobjectif pendant une conférence" },
+  { src: "/equipe-2.jpg", alt: "Photographe accrédité à la COP29 de Bakou, en Azerbaïdjan" },
+  { src: "/equipe-3.jpg", alt: "Photographe en reportage devant une voiture officielle" },
+  { src: "/equipe-4.jpg", alt: "Mawusse K. Felegnan, un genou à terre, en pleine prise de vue" },
+  { src: "/equipe-5.jpg", alt: "Photographe casqué sur un chantier" },
 ];
 
-const initialTeam: TeamMember[] = [
+const COMMITMENTS = [
   {
-    id: "member-1",
-    initials: "EP",
-    name: "Éléonore Puget",
-    role: "Fondatrice & Photographe Principale",
-    bio: "Formée aux techniques de pointe de la photographie internationale, 15 ans d'expérience en mode, éditorial et reportage de mariage d'exception.",
+    title: "Vous écouter d’abord",
+    text: "Nous partons de votre univers et de vos attentes, pour des images qui vous ressemblent.",
   },
   {
-    id: "member-2",
-    initials: "AL",
-    name: "Alexandre Laurent",
-    role: "Directeur Artistique & Studio",
-    bio: "Spécialiste de la scénographie lumineuse, il façonne des ambiances cinématographiques uniques pour chaque séance au studio de Lomé.",
+    title: "Soigner chaque image",
+    text: "Composition, lumière, couleur : rien n’est laissé au hasard, de la prise de vue à la retouche.",
   },
   {
-    id: "member-3",
-    initials: "MD",
-    name: "Marc Dupont",
-    role: "Expert Post-Production & Coloriste",
-    bio: "Maître du compositing et du grain argentique, il peaufine chaque cliché pour une finition digne des plus grands magazines.",
+    title: "Rester discrets",
+    text: "Familles, entreprises ou institutions, ce que nous voyons chez vous reste chez vous.",
   },
 ];
 
 export default function AboutPage() {
-  const [teamMembers, setTeamMembers] = useState<TeamMember[]>(initialTeam);
-
-  useEffect(() => {
-    fetch(`${API_BASE_URL}/team`)
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.success && Array.isArray(data.data) && data.data.length > 0) {
-          setTeamMembers(data.data);
-        }
-      })
-      .catch(() => {});
-  }, []);
-
   return (
     <>
-      {/* ===== PAGE HEADER ===== */}
-      <section className="page-header" id="about-header">
-        <div className="container">
-          <p className="page-header-subtitle">Notre Histoire & Philosophie</p>
-          <h1 className="page-header-title">L’Âme d’Epsigate</h1>
-          <p className="page-header-description">
-            Bienvenue dans notre univers à Lomé où l’art de la photographie
-            rencontre l’exigence du luxe et la spontanéité de l’émotion.
-          </p>
-        </div>
+      <section className="container page-intro">
+        <h1 className="display-1">Nos chasseurs d’images</h1>
+        <p>
+          D’une cérémonie à Lomé à la COP29 de Bakou, les photographes d’Epsigate vont là où
+          l’histoire se passe.
+        </p>
       </section>
 
-      {/* ===== FOUNDER & STORY HERO ===== */}
-      <section className="container" id="about-story">
-        <div className="about-hero-grid">
-          <div>
-            <p className="page-header-subtitle">Genèse du Studio</p>
-            <h2 className="section-title section-title-left">
-              Capturer la lumière, révéler l’intemporel
-            </h2>
-            <p style={{ color: "var(--text-secondary)", lineHeight: "1.8", marginBottom: "16px" }}>
-              Né d’une passion inconditionnelle pour le portrait et
-              les jeux de clair-obscur, <strong>Epsigate Photography</strong> s’est
-              imposé comme un studio de référence à <strong>Lomé, Togo</strong> et dans la sous-région ouest-africaine.
-            </p>
-            <p style={{ color: "var(--text-secondary)", lineHeight: "1.8" }}>
-              Notre démarche repose sur une alchimie subtile : une maîtrise
-              technique rigoureuse associée à une liberté créative totale. Nous
-              façonnons des images vibrantes, empreintes d’élégance et de
-              profondeur, destinées à traverser le temps.
-            </p>
-
-            <div className="founder-quote-box">
-              « Chaque photographie est un dialogue silencieux entre la lumière,
-              le sujet et l’instant suspendu. »
-              <span style={{ display: "block", marginTop: "8px", fontSize: "0.88rem", fontWeight: 600, color: "var(--gold-text)" }}>
-                - Éléonore Puget, Fondatrice
-              </span>
-            </div>
-          </div>
-
-          <div className="about-photo-wrapper">
+      <div className="field-photos">
+        {FIELD_PHOTOS.map((photo, index) => (
+          <div key={photo.src} className="field-photo">
             <Image
-              src="/about-photographer.jpg"
-              alt="Fondatrice et photographe d'Epsigate Photography à Lomé"
-              width={700}
-              height={520}
-              priority
+              src={photo.src}
+              alt={photo.alt}
+              fill
+              sizes="(max-width: 760px) 60vw, 24vw"
+              priority={index < 3}
             />
           </div>
+        ))}
+      </div>
+
+      <section className="container story">
+        <h2 className="display-2">L’appareil photo comme outil de storytelling</h2>
+        <div className="story-text">
+          <p>
+            Epsigate Photography est le studio de Mawusse K. Felegnan, installé à Djidjolé, à
+            Lomé. Il voyage à travers les événements, les entreprises et les visages pour capturer
+            les moments qui inspirent et qui marquent.
+          </p>
+          <p>
+            Mariages, portraits, défilés, concerts, sommets institutionnels, campagnes
+            publicitaires : le studio travaille au Togo, en Afrique de l’Ouest et plus loin quand
+            le projet le demande. Pour vos projets vidéo, nous sommes aussi disponibles.
+          </p>
         </div>
       </section>
 
-      {/* ===== VALUES SECTION ===== */}
-      <section className="values-detailed-section" id="about-values">
-        <div className="container">
-          <p className="page-header-subtitle" style={{ textAlign: "center" }}>
-            Nos Piliers Fondamentaux
-          </p>
-          <h2 className="section-title">Ce qui guide notre regard</h2>
-
-          <div className="values-detailed-grid">
-            {values.map((v, index) => {
-              const IconComp = v.icon;
-              return (
-                <div key={index} className="value-detailed-card">
-                  <div className="value-detailed-icon">
-                    <IconComp size={32} strokeWidth={1.8} color="var(--gold-text)" />
-                  </div>
-                  <h3 className="value-detailed-title">{v.title}</h3>
-                  <p className="value-detailed-text">{v.text}</p>
-                </div>
-              );
-            })}
-          </div>
+      <section className="commitments">
+        <div className="container commitments-inner">
+          {COMMITMENTS.map((commitment) => (
+            <div key={commitment.title}>
+              <h2>{commitment.title}</h2>
+              <p>{commitment.text}</p>
+            </div>
+          ))}
         </div>
       </section>
 
-      {/* ===== TEAM SECTION ===== */}
-      <section className="team-section" id="about-team">
-        <div className="container">
-          <p className="page-header-subtitle" style={{ textAlign: "center" }}>
-            Talents & Passion
-          </p>
-          <h2 className="section-title">L’Équipe du Studio</h2>
-          <p className="section-intro-text">
-            Des professionnels dévoués à la perfection de chaque projet, de la
-            prise de vue initiale jusqu’au tirage d’art final.
-          </p>
+      <Team />
 
-          <div className="team-grid">
-            {teamMembers.map((member) => (
-              <div key={member.id} className="team-member-card">
-                <div
-                  className="team-member-avatar"
-                  style={{ position: "relative", overflow: "hidden" }}
-                >
-                  {member.photo ? (
-                    <Image
-                      {...imageProps(member.photo, "/portrait.jpg")}
-                      alt={member.name}
-                      fill
-                      style={{ objectFit: "cover" }}
-                      sizes="80px"
-                    />
-                  ) : (
-                    member.initials || member.name.slice(0, 2).toUpperCase()
-                  )}
-                </div>
-                <h3 className="team-member-name">{member.name}</h3>
-                <p className="team-member-role">{member.role}</p>
-                <p className="team-member-bio">{member.bio}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ===== CTA FINAL ===== */}
-      <section className="services-cta" id="about-cta">
-        <div className="container">
-          <h2 className="section-title">Envie de travailler ensemble ?</h2>
-          <p className="services-cta-description">
-            Venez nous rencontrer à notre studio à Lomé ou échangeons autour de
-            votre projet photo sur mesure.
-          </p>
-          <div className="contact-buttons">
-            <Link href="/contact" className="btn btn-primary">
-              Prendre rendez-vous
-            </Link>
-            <Link href="/portfolio" className="btn btn-outline" style={{ display: "inline-flex", gap: "8px", alignItems: "center" }}>
-              <span>Découvrir notre portfolio</span>
-              <ArrowRight size={16} />
-            </Link>
-          </div>
-        </div>
-      </section>
+      <ContactBand
+        title="Venez nous voir au studio"
+        text="Nous recevons sur rendez-vous à Djidjolé, à côté de l’école des sourds."
+      />
     </>
   );
 }

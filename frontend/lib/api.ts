@@ -25,7 +25,7 @@ function authHeaders(): Record<string, string> {
 
 // ─── Image helpers ────────────────────────────────────────────────────────────
 
-export function resolveImageUrl(src: string | undefined | null, fallback = "/wedding.jpg"): string {
+export function resolveImageUrl(src: string | undefined | null, fallback = "/mariage-oshakati.jpg"): string {
   if (!src || src.trim() === "") return fallback;
   const trimmed = src.trim();
   if (

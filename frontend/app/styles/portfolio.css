@@ -1,0 +1,220 @@
+/* ===== GALLERY: justified rows, every photo in its own proportions ===== */
+.gallery-section {
+  padding: 0 var(--gutter);
+}
+
+.gallery-filters {
+  display: flex;
+  gap: 4px clamp(18px, 2.4vw, 38px);
+  margin-bottom: 24px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.gallery-filter {
+  flex-shrink: 0;
+  min-height: 48px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.gallery-filter:hover {
+  color: var(--text-primary);
+}
+
+.gallery-filter[aria-pressed="true"] {
+  color: var(--text-primary);
+  border-color: var(--gold);
+}
+
+.gallery-filter:focus-visible {
+  outline-offset: -3px;
+}
+
+.gallery-empty {
+  padding: 48px 0;
+}
+
+.gallery {
+  --row-height: clamp(230px, 27vw, 460px);
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Keeps the last row from stretching over the full width */
+.gallery::after {
+  content: "";
+  flex: 100 1 0;
+}
+
+.gallery-item {
+  flex: var(--ratio) 1 calc(var(--ratio) * var(--row-height));
+  aspect-ratio: var(--ratio);
+  max-width: calc(var(--ratio) * var(--row-height) * 1.7);
+}
+
+.gallery.is-sorting .gallery-item {
+  view-transition-name: var(--photo-name);
+}
+
+.photo-button {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: var(--border-color);
+  color: #ffffff;
+  font: inherit;
+  text-align: left;
+  cursor: zoom-in;
+}
+
+.photo-button img {
+  object-fit: cover;
+}
+
+.photo-button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.photo-title {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 56px 18px 16px;
+  background: linear-gradient(to top, rgba(26, 20, 8, 0.82), transparent);
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+  clip-path: inset(100% 0 0);
+  transition: clip-path 0.45s var(--ease-out);
+}
+
+.photo-button:hover .photo-title,
+.photo-button:focus-visible .photo-title {
+  clip-path: inset(0);
+}
+
+@media (max-width: 640px) {
+  .gallery-section {
+    padding: 0 12px;
+  }
+
+  .gallery {
+    --row-height: 210px;
+    gap: 6px;
+  }
+}
+
+/* ===== VIEWER ===== */
+.viewer {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  background: #14110a;
+  color: #f5f0eb;
+  overflow: hidden;
+}
+
+.viewer[open] {
+  display: grid;
+  grid-template-rows: 1fr auto;
+}
+
+html:has(.viewer[open]) {
+  overflow: hidden;
+}
+
+.viewer::backdrop {
+  background: #14110a;
+}
+
+.viewer-photo {
+  position: relative;
+  min-height: 0;
+  margin: 20px 20px 0;
+}
+
+.viewer-photo img {
+  object-fit: contain;
+  view-transition-name: active-photo;
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.5s;
+  animation-timing-function: var(--ease-out);
+}
+
+/* Thumbnail and enlarged photo keep their proportions while they morph */
+::view-transition-old(active-photo),
+::view-transition-new(active-photo) {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.viewer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px var(--gutter) 22px;
+}
+
+.viewer-caption h2 {
+  color: inherit;
+  font-size: 1.25rem;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+
+.viewer-caption p {
+  color: #c9c1b4;
+  font-size: 0.95rem;
+}
+
+.viewer-nav {
+  display: flex;
+  gap: 8px;
+}
+
+.viewer-nav button,
+.viewer-close {
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--on-gold);
+  cursor: pointer;
+}
+
+.viewer-nav button:hover,
+.viewer-close:hover {
+  background: var(--gold-light);
+}
+
+.viewer-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+
+.viewer :focus-visible {
+  outline: 2px solid #ffffff;
+}
+

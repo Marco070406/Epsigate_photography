@@ -1,46 +1,21 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { MapPin, Phone, Mail, Lock } from "lucide-react";
-import {
-  InstagramIcon,
-  FacebookIcon,
-  TikTokIcon,
-  WhatsAppIcon,
-} from "./Icons";
-import { API_BASE_URL } from "@/lib/api";
+import { DEFAULT_SETTINGS, INSTAGRAM_URL, telUrl, whatsappUrl } from "@/lib/site-data";
+import { useApiData } from "@/lib/useApiData";
+import { InstagramIcon, WhatsAppIcon } from "./Icons";
 
-const DEFAULT_ADDRESS = "Djidjolé, à côté de l'école des sourds, Lomé, Togo";
-const DEFAULT_PHONE = "+228 90 78 29 22";
-const DEFAULT_EMAIL = "contact@epsigate-photography.com";
-const DEFAULT_WHATSAPP = "+22890000000";
+const FOOTER_LINKS = [
+  { href: "/portfolio", label: "Portfolio" },
+  { href: "/services", label: "Services" },
+  { href: "/a-propos", label: "À propos" },
+  { href: "/contact", label: "Contact" },
+];
 
 export default function Footer() {
   const pathname = usePathname();
-  const [contact, setContact] = useState({
-    address: DEFAULT_ADDRESS,
-    phone: DEFAULT_PHONE,
-    email: DEFAULT_EMAIL,
-    whatsapp: DEFAULT_WHATSAPP,
-  });
-
-  useEffect(() => {
-    fetch(`${API_BASE_URL}/settings`)
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.success && data.data) {
-          setContact({
-            address: data.data.address || DEFAULT_ADDRESS,
-            phone: data.data.phone || DEFAULT_PHONE,
-            email: data.data.email || DEFAULT_EMAIL,
-            whatsapp: (data.data.whatsapp || DEFAULT_WHATSAPP).replace(/[^0-9]/g, ""),
-          });
-        }
-      })
-      .catch(() => {});
-  }, []);
+  const settings = useApiData("/settings", DEFAULT_SETTINGS);
 
   // Ne pas afficher le footer public sur l'espace d'administration
   if (pathname?.startsWith("/admin")) {
@@ -51,7 +26,7 @@ export default function Footer() {
     <>
       {/* Floating WhatsApp shortcut, on every public page */}
       <a
-        href={`https://wa.me/${contact.whatsapp}`}
+        href={whatsappUrl(settings.whatsapp)}
         target="_blank"
         rel="noopener noreferrer"
         className="whatsapp-float"
@@ -60,104 +35,32 @@ export default function Footer() {
         <WhatsAppIcon size={26} />
       </a>
       <footer className="footer" id="footer">
-        <div className="container">
-          <div className="footer-top">
-            <div>
-              <p className="footer-logo">Epsigate Photography</p>
-              <p className="footer-tagline">
-                Studio de photographie professionnelle & artistique à Lomé, Togo.
-                Excellence visuelle, maîtrise de la lumière & créativité.
-              </p>
-            </div>
-
-            <div className="footer-social-section">
-              <p className="footer-section-title">Suivez-nous</p>
-              <div className="footer-socials">
-                <a
-                  href="https://www.instagram.com/epsigate_photography"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="social-link"
-                  aria-label="Instagram Epsigate"
-                >
-                  <InstagramIcon size={18} />
-                </a>
-                <a
-                  href="https://facebook.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="social-link"
-                  aria-label="Facebook Epsigate"
-                >
-                  <FacebookIcon size={18} />
-                </a>
-                <a
-                  href="https://tiktok.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="social-link"
-                  aria-label="TikTok Epsigate"
-                >
-                  <TikTokIcon size={18} />
-                </a>
-                <a
-                  href={`https://wa.me/${contact.whatsapp}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="social-link"
-                  aria-label="WhatsApp Epsigate"
-                >
-                  <WhatsAppIcon size={18} />
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div className="footer-nav-grid">
-            <div className="footer-links">
-              <Link href="/" className="footer-link">
-                Accueil
+        <div className="container footer-grid">
+          <address className="footer-contact">
+            <a href={telUrl(settings.phone)}>{settings.phone}</a>
+            <a href={`mailto:${settings.email}`}>{settings.email}</a>
+            <span>{settings.address}</span>
+          </address>
+          <nav className="footer-links" aria-label="Pied de page">
+            {FOOTER_LINKS.map((link) => (
+              <Link key={link.href} href={link.href}>
+                {link.label}
               </Link>
-              <Link href="/services" className="footer-link">
-                Services
-              </Link>
-              <Link href="/portfolio" className="footer-link">
-                Portfolio
-              </Link>
-              <Link href="/a-propos" className="footer-link">
-                À propos
-              </Link>
-              <Link href="/contact" className="footer-link">
-                Contact & Devis
-              </Link>
-            </div>
-
-            <div className="footer-contact-mini">
-              <span>
-                <MapPin size={14} style={{ display: "inline", marginRight: "4px" }} />
-                {contact.address}
-              </span>
-              <span>
-                <Phone size={14} style={{ display: "inline", marginRight: "4px" }} />
-                {contact.phone}
-              </span>
-              <span>
-                <Mail size={14} style={{ display: "inline", marginRight: "4px" }} />
-                {contact.email}
-              </span>
-            </div>
-          </div>
-
-          <div className="footer-bottom">
-            <p className="footer-copy" suppressHydrationWarning>
-              © {new Date().getFullYear()} Epsigate Photography - Lomé, Togo. Tous droits
-              réservés. Studio de photographie d’art & commerciale.
-            </p>
-            <Link href="/admin" className="footer-admin-link" prefetch={false}>
-              <Lock size={12} aria-hidden="true" />
-              Espace administration
-            </Link>
-          </div>
+            ))}
+          </nav>
+          <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="footer-social">
+            <InstagramIcon size={20} />
+            @epsigate_photography
+          </a>
+        </div>
+        <p className="footer-wordmark" aria-hidden="true">
+          Epsigate
+        </p>
+        <div className="container footer-bottom">
+          <p suppressHydrationWarning>© {new Date().getFullYear()} Epsigate Photography, Lomé, Togo</p>
+          <Link href="/admin" prefetch={false}>
+            Espace administration
+          </Link>
         </div>
       </footer>
     </>
