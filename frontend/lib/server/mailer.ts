@@ -91,7 +91,7 @@ function layout(title: string, body: string): string {
   <meta name="viewport" content="width=device-width,initial-scale=1.0" />
   <title>${title}</title>
   <style>
-    body { margin:0; padding:0; background:#0f0d0e; font-family:'Segoe UI',Arial,sans-serif; color:#d1cbd0; }
+    body { margin:0; padding:0; background:#0f0d0e; font-family:'Century Gothic',CenturyGothic,'Segoe UI',Arial,sans-serif; color:#d1cbd0; }
     .wrap { max-width:600px; margin:40px auto; background:#1a1517; border-radius:12px; overflow:hidden; }
     .header { background:linear-gradient(135deg,#3a2f12 0%,#1a1517 100%); padding:32px 40px; text-align:center; border-bottom:2px solid #d4af37; }
     .header h1 { margin:0; font-size:1.5rem; color:#ffffff; letter-spacing:0.05em; }

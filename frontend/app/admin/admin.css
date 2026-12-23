@@ -6,7 +6,7 @@
   min-height: 100vh;
   background-color: #0b0709;
   color: #f3f3f5;
-  font-family: var(--font-jost, sans-serif);
+  font-family: var(--font-main);
 }
 
 /* ===== AUTH LOCK SCREEN ===== */
@@ -46,8 +46,8 @@
 }
 
 .admin-auth-title {
-  font-family: var(--font-cormorant, serif);
-  font-size: 1.9rem;
+  font-family: var(--font-main);
+  font-size: 1.48rem;
   font-weight: 600;
   color: #ffffff;
   margin-bottom: 8px;
@@ -111,9 +111,9 @@
   color: var(--on-gold);
   padding: 6px 12px;
   border-radius: 6px;
-  font-family: var(--font-cormorant, serif);
+  font-family: var(--font-main);
   font-weight: 700;
-  font-size: 1.1rem;
+  font-size: 0.95rem;
   letter-spacing: 1px;
   border: 1px solid rgba(212, 175, 55, 0.3);
 }
@@ -262,10 +262,10 @@
 }
 
 .kpi-value {
-  font-size: 1.7rem;
+  font-size: 1.33rem;
   font-weight: 700;
   color: #ffffff;
-  font-family: var(--font-cormorant, serif);
+  font-family: var(--font-main);
 }
 
 .kpi-sub {
@@ -299,7 +299,7 @@
 }
 
 .admin-card-title {
-  font-size: 1.15rem;
+  font-size: 0.99rem;
   font-weight: 600;
   color: #ffffff;
   display: flex;
@@ -567,7 +567,7 @@
 }
 
 .admin-photo-title {
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: 600;
   color: #ffffff;
   margin-bottom: 6px;
@@ -673,8 +673,8 @@
 }
 
 .admin-modal-title {
-  font-family: var(--font-cormorant, serif);
-  font-size: 1.4rem;
+  font-family: var(--font-main);
+  font-size: 1.09rem;
   font-weight: 600;
   color: #ffffff;
 }

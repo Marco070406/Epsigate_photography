@@ -1291,7 +1291,7 @@ export default function AdminPage() {
                         color: "var(--on-gold)",
                         fontWeight: 700,
                         fontSize: "1.1rem",
-                        fontFamily: "var(--font-cormorant, serif)",
+                        fontFamily: "var(--font-main)",
                         flexShrink: 0,
                         overflow: "hidden",
                         position: "relative",

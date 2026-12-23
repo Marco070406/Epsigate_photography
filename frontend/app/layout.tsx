@@ -1,22 +1,15 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Cormorant_Garamond, Jost } from "next/font/google";
+import { Outfit } from "next/font/google";
 import "./globals.css";
 import ThemeProvider, { themeInitScript } from "./components/ThemeProvider";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
+// Loaded for devices without Century Gothic (see --font-main in globals.css)
+const outfit = Outfit({
+  variable: "--font-outfit",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-const jost = Jost({
-  variable: "--font-jost",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -48,7 +41,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="fr"
-      className={`${cormorant.variable} ${jost.variable} antialiased`}
+      className={`${outfit.variable} antialiased`}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
