@@ -12,7 +12,6 @@ import {
   Sparkles,
   Camera,
   Layers,
-  Star,
 } from "lucide-react";
 import { InstagramIcon } from "./components/Icons";
 
@@ -92,9 +91,6 @@ const instagramPosts = [
   { src: "/defile-mode.jpg", alt: "Défilé de mode, costume brodé" },
   { src: "/commercial.jpg", alt: "Poteries et objets d'artisanat togolais" },
 ];
-
-// Google Maps listing of the studio (rating and review shown on the home page)
-const GOOGLE_REVIEWS_URL = "https://maps.app.goo.gl/rDQDhbmMX1nsQBkT9";
 
 export default function Home() {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -431,33 +427,6 @@ export default function Home() {
               <ArrowRight size={16} />
             </Link>
           </div>
-        </div>
-      </section>
-
-      {/* ===== GOOGLE REVIEW ===== */}
-      <section className="review-section" id="avis">
-        <div className="container">
-          <figure className="review-card">
-            <div className="review-stars" aria-label="Note de 4,7 sur 5">
-              {[0, 1, 2, 3, 4].map((i) => (
-                <Star key={i} size={20} fill="currentColor" strokeWidth={0} aria-hidden="true" />
-              ))}
-            </div>
-            <blockquote className="review-quote">
-              « Professionnel et bien au-delà. Il a un esprit de créativité hors pair. »
-            </blockquote>
-            <figcaption className="review-author">
-              Romaric B. · avis Google
-            </figcaption>
-            <a
-              href={GOOGLE_REVIEWS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="review-link"
-            >
-              <strong>4,7 / 5</strong> sur Google Maps · voir les avis
-            </a>
-          </figure>
         </div>
       </section>
 
