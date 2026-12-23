@@ -13,7 +13,6 @@ import {
   Camera,
   Layers,
 } from "lucide-react";
-import { InstagramIcon } from "./components/Icons";
 
 const heroSlides = [
   {
@@ -79,17 +78,6 @@ const bestOfGallery = [
     title: "Concert annuel de la chorale",
     category: "Événementiel",
   },
-];
-
-// Recent Instagram posts shown on the home page; each one links to the account
-const INSTAGRAM_URL = "https://www.instagram.com/epsigate_photography";
-const instagramPosts = [
-  { src: "/togo-independance.jpg", alt: "Portrait au drapeau du Togo pour la fête de l'indépendance" },
-  { src: "/portrait-wax.jpg", alt: "Portrait studio en tenue wax sur fond turquoise" },
-  { src: "/event.jpg", alt: "Intervenante au Gala des Entrepreneurs à Lomé" },
-  { src: "/fimo-haute-couture.jpg", alt: "Tenue haute couture au FIMO 228" },
-  { src: "/defile-mode.jpg", alt: "Défilé de mode, costume brodé" },
-  { src: "/commercial.jpg", alt: "Poteries et objets d'artisanat togolais" },
 ];
 
 export default function Home() {
@@ -426,49 +414,6 @@ export default function Home() {
               <span>Voir la galerie complète & plein écran</span>
               <ArrowRight size={16} />
             </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ===== INSTAGRAM ===== */}
-      <section className="instagram-section" id="instagram">
-        <div className="container">
-          <p className="page-header-subtitle" style={{ textAlign: "center" }}>
-            @epsigate_photography
-          </p>
-          <h2 className="section-title">Suivez-nous sur Instagram</h2>
-          <p className="section-intro-text">
-            Coulisses, séances récentes et événements : plus de 2 000 abonnés suivent déjà notre travail.
-          </p>
-
-          <div className="instagram-grid">
-            {instagramPosts.map((post) => (
-              <a
-                key={post.src}
-                href={INSTAGRAM_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="instagram-item"
-              >
-                <Image src={post.src} alt={post.alt} fill sizes="(max-width: 768px) 50vw, 16vw" />
-                <span className="instagram-item-overlay" aria-hidden="true">
-                  <InstagramIcon size={26} />
-                </span>
-              </a>
-            ))}
-          </div>
-
-          <div style={{ textAlign: "center" }}>
-            <a
-              href={INSTAGRAM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-outline"
-              style={{ display: "inline-flex", gap: "8px", alignItems: "center" }}
-            >
-              <InstagramIcon size={18} />
-              <span>Voir le compte Instagram</span>
-            </a>
           </div>
         </div>
       </section>
