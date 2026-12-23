@@ -93,7 +93,7 @@ function layout(title: string, body: string): string {
   <style>
     body { margin:0; padding:0; background:#0f0d0e; font-family:'Segoe UI',Arial,sans-serif; color:#d1cbd0; }
     .wrap { max-width:600px; margin:40px auto; background:#1a1517; border-radius:12px; overflow:hidden; }
-    .header { background:linear-gradient(135deg,#3d1a22 0%,#1a1517 100%); padding:32px 40px; text-align:center; border-bottom:2px solid #8b1a2e; }
+    .header { background:linear-gradient(135deg,#3a2f12 0%,#1a1517 100%); padding:32px 40px; text-align:center; border-bottom:2px solid #d4af37; }
     .header h1 { margin:0; font-size:1.5rem; color:#ffffff; letter-spacing:0.05em; }
     .header p  { margin:6px 0 0; font-size:0.85rem; color:#d4af37; letter-spacing:0.12em; text-transform:uppercase; }
     .body { padding:32px 40px; }
@@ -103,8 +103,8 @@ function layout(title: string, body: string): string {
     .field-table td { padding:9px 12px; font-size:0.88rem; border-bottom:1px solid rgba(255,255,255,0.07); vertical-align:top; }
     .field-table td:first-child { color:#a39ba2; width:36%; white-space:nowrap; }
     .field-table td:last-child  { color:#ffffff; font-weight:500; }
-    .message-box { background:rgba(0,0,0,0.25); border-left:3px solid #8b1a2e; border-radius:4px; padding:14px 16px; margin:16px 0; font-size:0.9rem; line-height:1.7; color:#e8e0e6; white-space:pre-wrap; }
-    .cta { display:inline-block; background:#8b1a2e; color:#ffffff!important; text-decoration:none; padding:12px 28px; border-radius:6px; font-size:0.9rem; font-weight:600; margin:16px 0; }
+    .message-box { background:rgba(0,0,0,0.25); border-left:3px solid #d4af37; border-radius:4px; padding:14px 16px; margin:16px 0; font-size:0.9rem; line-height:1.7; color:#e8e0e6; white-space:pre-wrap; }
+    .cta { display:inline-block; background:#d4af37; color:#1a1408!important; text-decoration:none; padding:12px 28px; border-radius:6px; font-size:0.9rem; font-weight:600; margin:16px 0; }
     .footer { background:#0f0d0e; padding:20px 40px; text-align:center; font-size:0.78rem; color:#6b6168; border-top:1px solid rgba(255,255,255,0.06); }
     .gold { color:#d4af37; }
     @media(max-width:480px){ .body,.header,.footer{padding:20px;} }

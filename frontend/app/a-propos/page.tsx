@@ -111,7 +111,7 @@ export default function AboutPage() {
             <div className="founder-quote-box">
               « Chaque photographie est un dialogue silencieux entre la lumière,
               le sujet et l’instant suspendu. »
-              <span style={{ display: "block", marginTop: "8px", fontSize: "0.88rem", fontWeight: 600, color: "var(--burgundy)" }}>
+              <span style={{ display: "block", marginTop: "8px", fontSize: "0.88rem", fontWeight: 600, color: "var(--gold-text)" }}>
                 - Éléonore Puget, Fondatrice
               </span>
             </div>
@@ -143,7 +143,7 @@ export default function AboutPage() {
               return (
                 <div key={index} className="value-detailed-card">
                   <div className="value-detailed-icon">
-                    <IconComp size={32} strokeWidth={1.8} color="var(--burgundy)" />
+                    <IconComp size={32} strokeWidth={1.8} color="var(--gold-text)" />
                   </div>
                   <h3 className="value-detailed-title">{v.title}</h3>
                   <p className="value-detailed-text">{v.text}</p>

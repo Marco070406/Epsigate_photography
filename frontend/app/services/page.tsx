@@ -174,7 +174,7 @@ export default function ServicesPage() {
                     <ul className="service-advantages-list">
                       {service.advantages.map((adv, i) => (
                         <li key={i} className="service-advantage-item">
-                          <Check size={16} strokeWidth={2.5} color="var(--burgundy)" />
+                          <Check size={16} strokeWidth={2.5} color="var(--gold-text)" />
                           <span>{adv}</span>
                         </li>
                       ))}

@@ -235,7 +235,7 @@ export default function Home() {
               <div className="values-grid-4">
                 <div className="value-card-mini">
                   <h3 className="value-card-title">
-                    <Sparkles size={18} color="var(--burgundy)" />
+                    <Sparkles size={18} color="var(--gold-text)" />
                     <span>Créativité</span>
                   </h3>
                   <p className="value-card-desc">
@@ -245,7 +245,7 @@ export default function Home() {
 
                 <div className="value-card-mini">
                   <h3 className="value-card-title">
-                    <Camera size={18} color="var(--burgundy)" />
+                    <Camera size={18} color="var(--gold-text)" />
                     <span>Haute Précision</span>
                   </h3>
                   <p className="value-card-desc">
@@ -255,7 +255,7 @@ export default function Home() {
 
                 <div className="value-card-mini">
                   <h3 className="value-card-title">
-                    <Layers size={18} color="var(--burgundy)" />
+                    <Layers size={18} color="var(--gold-text)" />
                     <span>Post-Production</span>
                   </h3>
                   <p className="value-card-desc">
@@ -265,7 +265,7 @@ export default function Home() {
 
                 <div className="value-card-mini">
                   <h3 className="value-card-title">
-                    <ShieldCheck size={18} color="var(--burgundy)" />
+                    <ShieldCheck size={18} color="var(--gold-text)" />
                     <span>Discrétion</span>
                   </h3>
                   <p className="value-card-desc">

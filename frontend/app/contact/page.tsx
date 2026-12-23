@@ -233,7 +233,7 @@ function ContactPageInner() {
             {submitted ? (
               <div className="form-success-msg" id="contact-success">
                 <div style={{ display: "flex", justifyContent: "center", marginBottom: "12px" }}>
-                  <CheckCircle2 size={36} strokeWidth={2} color="var(--burgundy)" />
+                  <CheckCircle2 size={36} strokeWidth={2} color="var(--gold-text)" />
                 </div>
                 <h3 style={{ fontSize: "1.2rem", marginBottom: "8px", fontWeight: 600 }}>
                   Votre demande a bien été transmise !
@@ -448,15 +448,15 @@ function ContactPageInner() {
                   width: "40px",
                   height: "40px",
                   borderRadius: "50%",
-                  background: "var(--burgundy)",
+                  background: "var(--gold)",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
                   flexShrink: 0,
-                  boxShadow: "0 4px 12px rgba(139, 29, 59, 0.4)",
+                  boxShadow: "0 4px 12px rgba(212, 175, 55, 0.4)",
                 }}
               >
-                <MapPin size={20} color="#ffffff" />
+                <MapPin size={20} color="var(--on-gold)" />
               </div>
               <div>
                 <strong style={{ fontSize: "1.05rem", color: "#ffffff", display: "block" }}>
