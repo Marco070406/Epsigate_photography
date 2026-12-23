@@ -25,7 +25,7 @@ export default function Team() {
             {member.photo && (
               <div className="team-photo">
                 <Photo
-                  {...imageProps(member.photo, "/portrait.jpg")}
+                  {...imageProps(member.photo, "/portrait-afro.jpg")}
                   alt={member.name}
                   fill
                   sizes="(max-width: 640px) 92vw, 30vw"

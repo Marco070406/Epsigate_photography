@@ -7,7 +7,7 @@ import { CLIENTS } from "@/lib/site-data";
 
 /** Offset composition, after the page layouts of the studio's printed portfolio. */
 const SELECTION = [
-  { slot: "a", src: "/robe-wax.jpg", width: 763, height: 1000, title: "Robe wax en studio" },
+  { slot: "a", src: "/tradi-pourpre.jpg", width: 596, height: 717, title: "Tenue traditionnelle" },
   { slot: "b", src: "/portrait-afro.jpg", width: 763, height: 1024, title: "Un baiser au vent" },
   { slot: "c", src: "/mariee-voile.jpg", width: 810, height: 554, title: "La mariée et son voile, Oshakati" },
   { slot: "d", src: "/defile-raye.jpg", width: 698, height: 1160, title: "Soirée de la mode" },

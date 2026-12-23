@@ -33,7 +33,7 @@ export default function ServiceIndex() {
         {services.map((service, index) => (
           <Photo
             key={service.id}
-            {...imageProps(service.image, "/hero-studio.jpg")}
+            {...imageProps(service.image, "/danse-rouge.jpg")}
             alt=""
             fill
             sizes="(max-width: 900px) 1px, 36vw"

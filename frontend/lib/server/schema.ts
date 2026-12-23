@@ -23,7 +23,7 @@ CREATE TABLE IF NOT EXISTS services (
   id          VARCHAR(100) PRIMARY KEY,
   title       VARCHAR(255) NOT NULL,
   badge       VARCHAR(100) DEFAULT '',
-  image       TEXT         DEFAULT '/hero-studio.jpg',
+  image       TEXT         DEFAULT '/danse-rouge.jpg',
   description TEXT         DEFAULT '',
   advantages  TEXT[]       DEFAULT '{}',
   price       VARCHAR(100) NOT NULL,
@@ -110,18 +110,11 @@ ALTER TABLE messages ADD COLUMN IF NOT EXISTS event_time VARCHAR(5);
 // Données de départ : insérées une seule fois, sur une base vide
 export const SEED_SQL = `INSERT INTO portfolio (title, category, src, description, featured) VALUES
   ('Mariage au Domaine des Étoiles',      'Mariage',       '/mariage-oshakati.jpg',           'Sortie de cérémonie sous les applaudissements des proches, émotion et élégance.',                true),
-  ('Collection Soie & Pourpre',            'Mode',          '/fashion.jpg',           'Shooting éditorial haute couture, drapé architectural et clair-obscur.',      true),
-  ('Portrait Dirigeante d''Entreprise',    'Portrait',      '/portrait.jpg',          'Éclairage doux et posture charismatique en boiseries d''époque.',              true),
-  ('Gala Prestige Lomé 2024',              'Événementiel',  '/event.jpg',             'Élégance des tenues et des foulards wax lors d''une soirée de prestige à Lomé.',       false),
-  ('Flacon Aurora — Eau de Parfum',        'Commercial',    '/commercial.jpg',        'Packshot publicitaire de luxe sur socle de marbre et rétroéclairage rubis.',   false),
-  ('Plateau Technique & Scénographie',     'Studio',        '/hero-studio.jpg',       'Mise en scène studio avec éclairages bordeaux et caméras cinéma.',             false),
-  ('Reportage en Coulisses',    'Studio',        '/about-photographer.jpg','Notre équipe en action pour saisir chaque instant, sur le vif.',     false),
-  ('Valse Nocturne & Féerie',              'Mariage',       '/mariee-voile.jpg',         'Complicité des mariés dans un jardin tropical, à la tombée du jour.',         false),
-  ('Campagne Hivernal Haute Joaillerie',   'Mode',          '/fashion-2.jpg',         'Mise en lumière des reflets et des matières nobles.',                          false)
+  ('Valse Nocturne & Féerie',              'Mariage',       '/mariee-voile.jpg',         'Complicité des mariés dans un jardin tropical, à la tombée du jour.',         false)
 ON CONFLICT DO NOTHING;
 
 INSERT INTO services (id, title, badge, image, description, advantages, price) VALUES
-  ('shooting-studio', 'Shooting Photo (Studio & Extérieur)', 'Prestation Studio & Plein Air', '/hero-studio.jpg',
+  ('shooting-studio', 'Shooting Photo (Studio & Extérieur)', 'Prestation Studio & Plein Air', '/danse-rouge.jpg',
    'Une séance sur-mesure conçue pour révéler votre univers.',
    ARRAY['Accompagnement stylistique et pose guidée','Plateau technique professionnel climatisé','Galerie privée sécurisée sous 72h','Tirages d''art haute définition inclus'],
    'À partir de 75 000 FCFA'),
@@ -129,23 +122,23 @@ INSERT INTO services (id, title, badge, image, description, advantages, price) V
    'Une couverture complète et discrète de votre journée inoubliable.',
    ARRAY['Séance d''engagement préalable offerte','Reportage complet (Cérémonie civile, religieuse, réception)','Coffret de luxe avec clé USB et tirages','Livre photo artisanal prestige'],
    'À partir de 450 000 FCFA'),
-  ('mode', 'Photographie de Mode & Lookbook', 'Haute Couture & Éditorial', '/fashion.jpg',
+  ('mode', 'Photographie de Mode & Lookbook', 'Haute Couture & Éditorial', '/robe-wax.jpg',
    'Sublimez vos collections de pagnes, haute couture, prêt-à-porter et joaillerie.',
    ARRAY['Direction artistique et moodboard personnalisés','Formats adaptés pour e-commerce et campagnes print','Gestion de la colorimétrie textile exacte','Cession de droits d''exploitation claire'],
    'Sur devis personnalisé'),
-  ('portrait', 'Portrait Professionnel & Corporate', 'Image de Marque & Personal Branding', '/portrait.jpg',
+  ('portrait', 'Portrait Professionnel & Corporate', 'Image de Marque & Personal Branding', '/avocat.jpg',
    'Donnez une dimension statutaire et humaine à votre communication d''entreprise.',
    ARRAY['Mise en confiance rapide et naturelle','Optimisation pour LinkedIn, presse et rapports annuels','Shooting au studio ou directement dans vos locaux','Retouche subtile respectant le naturel'],
    'À partir de 45 000 FCFA / pers.'),
-  ('evenementiel', 'Couverture Événementielle', 'Galas & Soirées Prestigieuses', '/event.jpg',
+  ('evenementiel', 'Couverture Événementielle', 'Galas & Soirées Prestigieuses', '/signature-partenariat.jpg',
    'Immortalisez l''ambiance de vos conférences, sommets internationaux, galas.',
    ARRAY['Livraison express pour vos relations presse / réseaux sociaux','Discrétion absolue et élégance en toutes circonstances','Option studio photocall / photocabine haut de gamme','Couverture multi-photographes possible'],
    'À partir de 250 000 FCFA / demi-journée'),
-  ('commercial', 'Photographie Produit & Commerciale', 'Packshot & Publicité', '/commercial.jpg',
+  ('commercial', 'Photographie Produit & Commerciale', 'Packshot & Publicité', '/cocktail.jpg',
    'Des visuels percutants pour vos packshots de prestige.',
    ARRAY['Éclairage macro haute précision','Détourage transparent et décors d''ambiance 3D/réels','Résolution ultra-haute pour affichage grand format','Déclinaisons réseaux sociaux & marketplace'],
    'Sur devis selon volume'),
-  ('retouche', 'Retouche & Traitement d''Images', 'Post-Production d''Excellence', '/about-photographer.jpg',
+  ('retouche', 'Retouche & Traitement d''Images', 'Post-Production d''Excellence', '/mariee-voile.jpg',
    'Un service dédié de retouche éditoriale, étalonnage couleur cinéma.',
    ARRAY['Retouche de peau High-End par séparation de fréquence','Harmonisation de palettes et Color Grading sur mesure','Nettoyage de fonds et suppression d''imperfections','Export sécurisé calibré pour l''impression fine art'],
    'À partir de 15 000 FCFA / image')

@@ -9,7 +9,7 @@ export const DEFAULT_SERVICES: ServiceItem[] = [
     id: "shooting-studio",
     badge: "Prestation Studio & Plein Air",
     title: "Shooting Photo (Studio & Extérieur)",
-    image: "/hero-studio.jpg",
+    image: "/danse-rouge.jpg",
     description:
       "Une séance sur-mesure conçue pour révéler votre univers. En studio climatisé équipé de modeleurs de lumière professionnels ou en décors extérieurs à Lomé et dans tout le Togo.",
     advantages: [
@@ -39,7 +39,7 @@ export const DEFAULT_SERVICES: ServiceItem[] = [
     id: "mode",
     badge: "Haute Couture & Éditorial",
     title: "Photographie de Mode & Lookbook",
-    image: "/fashion.jpg",
+    image: "/robe-wax.jpg",
     description:
       "Sublimez vos collections de pagnes, haute couture, prêt-à-porter et joaillerie. Nous collaborons avec vos stylistes et mannequins pour créer une identité visuelle saisissante.",
     advantages: [
@@ -54,7 +54,7 @@ export const DEFAULT_SERVICES: ServiceItem[] = [
     id: "portrait",
     badge: "Image de Marque & Personal Branding",
     title: "Portrait Professionnel & Corporate",
-    image: "/portrait.jpg",
+    image: "/avocat.jpg",
     description:
       "Donnez une dimension statutaire et humaine à votre communication d'entreprise, profils exécutifs, comités de direction ou trombinoscopes d'équipes à Lomé.",
     advantages: [
@@ -69,7 +69,7 @@ export const DEFAULT_SERVICES: ServiceItem[] = [
     id: "evenementiel",
     badge: "Galas & Soirées Prestigieuses",
     title: "Couverture Événementielle",
-    image: "/event.jpg",
+    image: "/signature-partenariat.jpg",
     description:
       "Immortalisez l'ambiance de vos conférences, sommets internationaux, galas, remises de prix, lancements de produits ou soirées privées au Togo.",
     advantages: [
@@ -84,7 +84,7 @@ export const DEFAULT_SERVICES: ServiceItem[] = [
     id: "commercial",
     badge: "Packshot & Publicité",
     title: "Photographie Produit & Commerciale",
-    image: "/commercial.jpg",
+    image: "/cocktail.jpg",
     description:
       "Des visuels percutants pour vos packshots de prestige (cosmétiques, mode, agroalimentaire de luxe, hôtellerie) mettant en valeur matières et textures.",
     advantages: [
@@ -99,7 +99,7 @@ export const DEFAULT_SERVICES: ServiceItem[] = [
     id: "retouche",
     badge: "Post-Production d'Excellence",
     title: "Retouche & Traitement d'Images",
-    image: "/about-photographer.jpg",
+    image: "/mariee-voile.jpg",
     description:
       "Un service dédié de retouche éditoriale, étalonnage couleur cinéma, compositing avancé et restauration de clichés précieux.",
     advantages: [

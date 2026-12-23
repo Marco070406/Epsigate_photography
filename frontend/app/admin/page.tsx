@@ -62,12 +62,12 @@ const CATEGORIES: Category[] = [
 
 const PRESET_IMAGES = [
   { label: "Mariage à Oshakati", value: "/mariage-oshakati.jpg" },
-  { label: "Mode Haute Couture", value: "/fashion.jpg" },
-  { label: "Portrait Corporate", value: "/portrait.jpg" },
-  { label: "Événement & Gala", value: "/event.jpg" },
-  { label: "Commercial & Packshot", value: "/commercial.jpg" },
-  { label: "Studio Scénographie", value: "/hero-studio.jpg" },
-  { label: "Laboratoire Retouche", value: "/about-photographer.jpg" },
+  { label: "Mode Haute Couture", value: "/robe-wax.jpg" },
+  { label: "Portrait Corporate", value: "/avocat.jpg" },
+  { label: "Événement & Gala", value: "/signature-partenariat.jpg" },
+  { label: "Commercial & Packshot", value: "/cocktail.jpg" },
+  { label: "Studio Scénographie", value: "/danse-rouge.jpg" },
+  { label: "Laboratoire Retouche", value: "/mariee-voile.jpg" },
 ];
 
 export default function AdminPage() {
@@ -120,7 +120,7 @@ export default function AdminPage() {
     title: "",
     badge: "",
     price: "",
-    image: "/hero-studio.jpg",
+    image: "/danse-rouge.jpg",
     customImage: "",
     description: "",
     advantagesText: "",
@@ -400,7 +400,7 @@ export default function AdminPage() {
       title: "",
       badge: "Prestation Studio",
       price: "",
-      image: "/hero-studio.jpg",
+      image: "/danse-rouge.jpg",
       customImage: "",
       description: "",
       advantagesText: "Accompagnement personnalisé\nMatériel professionnel\nLivraison galerie privée sécurisée",
@@ -1107,7 +1107,7 @@ export default function AdminPage() {
                 <div key={service.id} className="admin-photo-card">
                   <div className="admin-photo-thumb">
                     <Image
-                      {...imageProps(service.image, "/hero-studio.jpg")}
+                      {...imageProps(service.image, "/danse-rouge.jpg")}
                       alt={service.title}
                       fill
                       sizes="320px"
@@ -1299,7 +1299,7 @@ export default function AdminPage() {
                     >
                       {member.photo ? (
                         <Image
-                          {...imageProps(member.photo, "/portrait.jpg")}
+                          {...imageProps(member.photo, "/portrait-afro.jpg")}
                           alt={member.name}
                           fill
                           sizes="60px"
@@ -2062,7 +2062,7 @@ export default function AdminPage() {
                   }}
                 >
                   <Image
-                    {...imageProps(serviceForm.customImage || serviceForm.image, "/hero-studio.jpg")}
+                    {...imageProps(serviceForm.customImage || serviceForm.image, "/danse-rouge.jpg")}
                     alt="Aperçu"
                     fill
                     sizes="400px"
@@ -2410,7 +2410,7 @@ export default function AdminPage() {
                     }}
                   >
                     <Image
-                      {...imageProps(teamForm.photo, "/portrait.jpg")}
+                      {...imageProps(teamForm.photo, "/portrait-afro.jpg")}
                       alt="Portrait"
                       fill
                       sizes="80px"

@@ -15,7 +15,7 @@ export const POST = api(async (req: Request) => {
   if (!title || !price) return jsonError("Titre et tarif requis.", 400);
   const newService = await addService({
     title: String(title).trim(), badge: String(badge || "").trim(),
-    image: String(image || "/hero-studio.jpg").trim(),
+    image: String(image || "/danse-rouge.jpg").trim(),
     description: String(description || "").trim(),
     advantages: cleanList(advantages),
     price: String(price).trim(),

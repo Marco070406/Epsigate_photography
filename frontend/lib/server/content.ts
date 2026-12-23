@@ -5,10 +5,10 @@
  * original seed values, so anything edited in the admin is left alone.
  */
 
-import { PORTFOLIO_ITEMS } from "@/lib/portfolio-data";
+import { PORTFOLIO_ITEMS, REMOVED_PHOTOS } from "@/lib/portfolio-data";
 
 /** Bump when CONTENT_SQL changes: migrate.ts re-runs the migration once per version. */
-export const CONTENT_VERSION = "content-2026-12-portfolio-pdf-2";
+export const CONTENT_VERSION = "content-2026-12-portfolio-pdf-3";
 
 /** Studio details from its Google Maps listing. */
 export const STUDIO_PHONE = "+228 90 78 29 22";
@@ -31,6 +31,16 @@ const RENAMED_IMAGES = [
   ["/wedding-2.jpg", "/mariee-voile.jpg"],
 ] as const;
 
+/** Service photos that were not in the PDF portfolios. */
+const REPLACED_SERVICE_IMAGES = [
+  ["/hero-studio.jpg", "/danse-rouge.jpg"],
+  ["/fashion.jpg", "/robe-wax.jpg"],
+  ["/portrait.jpg", "/avocat.jpg"],
+  ["/event.jpg", "/signature-partenariat.jpg"],
+  ["/commercial.jpg", "/cocktail.jpg"],
+  ["/about-photographer.jpg", "/mariee-voile.jpg"],
+] as const;
+
 function portfolioStatement(item: (typeof PORTFOLIO_ITEMS)[number]): string {
   // Seed rows: matched on their original image and title (older databases had other images)
   if ("oldTitles" in item) {
@@ -49,6 +59,10 @@ export const CONTENT_SQL = [
     `UPDATE portfolio SET src = ${sql(to)} WHERE src = ${sql(from)};`,
     `UPDATE services SET image = ${sql(to)} WHERE image = ${sql(from)};`,
   ]),
+  `DELETE FROM portfolio WHERE src IN (${sqlList(REMOVED_PHOTOS)});`,
+  ...REPLACED_SERVICE_IMAGES.map(
+    ([from, to]) => `UPDATE services SET image = ${sql(to)} WHERE image = ${sql(from)};`
+  ),
   `UPDATE settings SET phone = ${sql(STUDIO_PHONE)} WHERE phone = ${sql(SEED_PHONE)};`,
   `UPDATE settings SET whatsapp = ${sql(STUDIO_PHONE)} WHERE whatsapp = ${sql(SEED_WHATSAPP)};`,
   `UPDATE settings SET email = ${sql(STUDIO_EMAIL)} WHERE email = ${sql(SEED_EMAIL)};`,

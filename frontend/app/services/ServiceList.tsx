@@ -15,7 +15,7 @@ export default function ServiceList() {
         <article key={service.id} id={service.id} className="service-sheet">
           <div className="service-sheet-photo">
             <Photo
-              {...imageProps(service.image, "/hero-studio.jpg")}
+              {...imageProps(service.image, "/danse-rouge.jpg")}
               alt={service.title}
               fill
               sizes="(max-width: 900px) 92vw, 42vw"

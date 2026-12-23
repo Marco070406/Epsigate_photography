@@ -17,7 +17,7 @@ interface Door {
 const DOORS: Door[] = [
   { category: "Mariage", label: "Mariages", src: "/mariage-oshakati.jpg", alt: "Mariés enlacés sous les arbres", focus: "48% 20%" },
   { category: "Portrait", label: "Portraits", src: "/coiffe-doree.jpg", alt: "Femme en tenue rouge et coiffe dorée", focus: "56% 15%" },
-  { category: "Mode", label: "Mode", src: "/fashion.jpg", alt: "Portrait mode en veste moutarde sur fond noir", focus: "50% 20%" },
+  { category: "Mode", label: "Mode", src: "/robe-wax.jpg", alt: "Modèle en longue robe wax bleu et orange", focus: "50% 12%" },
   { category: "Événementiel", label: "Événements", src: "/concert-scene.jpg", alt: "Chanteur sur scène en chemise rayée", focus: "50% 20%" },
   { category: "Commercial", label: "Publicité", src: "/cocktail.jpg", alt: "Cocktail glacé sur le comptoir d'un bar", focus: "50% 50%" },
 ];
