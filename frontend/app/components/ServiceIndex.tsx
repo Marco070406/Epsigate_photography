@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import Photo from "./Photo";
 import Link from "next/link";
 import { imageProps } from "@/lib/api";
 import { DEFAULT_SERVICES } from "@/lib/site-data";
@@ -31,7 +31,7 @@ export default function ServiceIndex() {
       </ul>
       <div className="service-index-photo" aria-hidden="true">
         {services.map((service, index) => (
-          <Image
+          <Photo
             key={service.id}
             {...imageProps(service.image, "/hero-studio.jpg")}
             alt=""

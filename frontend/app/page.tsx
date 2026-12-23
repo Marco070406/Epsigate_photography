@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Photo from "./components/Photo";
 import Link from "next/link";
 import Doors from "./components/Doors";
 import ServiceIndex from "./components/ServiceIndex";
@@ -36,7 +36,7 @@ export default function Home() {
       <section className="lens" id="photographe">
         <div className="container lens-inner">
           <div className="lens-photo">
-            <Image
+            <Photo
               src="/photographe.jpg"
               alt="Mawusse K. Felegnan, un genou à terre, l'œil dans le viseur"
               width={743}
@@ -69,7 +69,7 @@ export default function Home() {
           <div className="selection-grid">
             {SELECTION.map((photo) => (
               <figure key={photo.slot} className={`selection-item slot-${photo.slot}`}>
-                <Image
+                <Photo
                   src={photo.src}
                   alt={photo.title}
                   width={photo.width}

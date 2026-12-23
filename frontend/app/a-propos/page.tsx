@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Photo from "../components/Photo";
 import ContactBand from "../components/ContactBand";
 import Team from "./Team";
 
@@ -46,7 +46,7 @@ export default function AboutPage() {
       <div className="field-photos">
         {FIELD_PHOTOS.map((photo, index) => (
           <div key={photo.src} className="field-photo">
-            <Image
+            <Photo
               src={photo.src}
               alt={photo.alt}
               fill

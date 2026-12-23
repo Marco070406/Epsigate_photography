@@ -29,8 +29,8 @@ export const PORTFOLIO_ITEMS = [
   { src: "/commercial.jpg", oldTitles: ["Flacon Aurora — Eau de Parfum", "Flacon Aurora - Eau de Parfum"], category: "Commercial", title: "Artisanat togolais", description: "Poteries et objets d'art mis en valeur pour une présentation produit.", featured: false },
   { src: "/hero-studio.jpg", oldTitles: ["Plateau Technique & Scénographie"], category: "Studio", title: "Drapés colorés en studio", description: "Mise en scène sur drapés rouge, jaune et bleu, en lumière douce.", featured: false },
   { src: "/about-photographer.jpg", oldTitles: ["Reportage en Coulisses", "Laboratoire de Retouche Numérique"], category: "Studio", title: "Dans les coulisses", description: "L'équipe Epsigate en reportage, appareil en main, au Lac Easter Show.", featured: false },
-  { src: "/fashion-2.jpg", oldSrcs: ["/fashion.jpg"], oldTitles: ["Campagne Hivernal Haute Joaillerie"], category: "Mode", title: "Costume orange", description: "Look audacieux sur fond rose, lunettes et veste croisée.", featured: false },
   { src: "/mariee-voile.jpg", oldSrcs: ["/wedding.jpg", "/wedding-2.jpg"], oldTitles: ["Valse Nocturne & Féerie"], category: "Mariage", title: "La mariée et son voile", description: "La mariée sous un arbre centenaire, décor en noir et blanc. Oshakati, Namibie, mai 2022.", featured: false },
+  { src: "/fashion-2.jpg", oldSrcs: ["/fashion.jpg"], oldTitles: ["Campagne Hivernal Haute Joaillerie"], category: "Mode", title: "Costume orange", description: "Look audacieux sur fond rose, lunettes et veste croisée.", featured: false },
   { src: "/portrait-wax.jpg", category: "Portrait", title: "Sourire en wax", description: "Portrait studio en tenue wax sur fond turquoise.", featured: true },
   { src: "/beaute-noir-blanc.jpg", category: "Portrait", title: "Beauté en noir et blanc", description: "Gros plan, bijoux argentés et contraste profond.", featured: false },
   { src: "/portrait-noir-blanc.jpg", category: "Portrait", title: "Regard en noir et blanc", description: "Portrait intimiste, lumière douce et grain fin.", featured: false },
@@ -42,7 +42,11 @@ export const PORTFOLIO_ITEMS = [
   { src: "/defile-mode.jpg", category: "Mode", title: "Soirée mode & style", description: "Costume brodé sur le podium d'une soirée de mode à Lomé.", featured: false },
 ] as const;
 
-export const DEFAULT_PORTFOLIO: PortfolioItem[] = PORTFOLIO_ITEMS.map(
+/** In the order of the database, so the gallery does not move when it answers. */
+export const DEFAULT_PORTFOLIO: PortfolioItem[] = [
+  ...PORTFOLIO_ITEMS.filter((item) => !("oldTitles" in item)),
+  ...PORTFOLIO_ITEMS.filter((item) => "oldTitles" in item),
+].map(
   ({ src, title, category, description, featured }, index) => ({
     id: index + 1, src, title, category, description, featured,
   })

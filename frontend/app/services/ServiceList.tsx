@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Photo from "../components/Photo";
 import Link from "next/link";
 import { imageProps } from "@/lib/api";
 import { DEFAULT_SERVICES } from "@/lib/site-data";
@@ -14,7 +14,7 @@ export default function ServiceList() {
       {services.map((service, index) => (
         <article key={service.id} id={service.id} className="service-sheet">
           <div className="service-sheet-photo">
-            <Image
+            <Photo
               {...imageProps(service.image, "/hero-studio.jpg")}
               alt={service.title}
               fill

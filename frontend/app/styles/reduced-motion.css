@@ -21,8 +21,8 @@
 
   /* Doors: fade in on load, then at each opening */
   .door {
-    animation: soft-fade 0.7s ease-out backwards;
-    animation-duration: 0.7s !important;
+    animation: soft-fade 0.4s ease-out backwards;
+    animation-duration: 0.4s !important;
   }
 
   .door.is-open .door-photo,

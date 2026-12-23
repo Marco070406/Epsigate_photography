@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent } from "react";
-import Image from "next/image";
+import Photo from "./Photo";
 import Link from "next/link";
 import type { Category } from "@/lib/types";
 
@@ -59,12 +59,11 @@ export default function Doors() {
           draggable={false}
         >
           <span className="door-photo">
-            <Image
+            <Photo
               src={door.src}
               alt={door.alt}
               fill
               sizes="(max-width: 760px) 70vw, 46vw"
-              decoding="sync"
               priority={index === INITIAL_DOOR}
               loading={index === INITIAL_DOOR ? undefined : "eager"}
               style={{ objectPosition: door.focus }}

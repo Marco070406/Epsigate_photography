@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Photo from "../components/Photo";
 import type { TeamMember } from "@/lib/types";
 import { imageProps } from "@/lib/api";
 import { useApiData } from "@/lib/useApiData";
@@ -24,7 +24,7 @@ export default function Team() {
           <li key={member.id}>
             {member.photo && (
               <div className="team-photo">
-                <Image
+                <Photo
                   {...imageProps(member.photo, "/portrait.jpg")}
                   alt={member.name}
                   fill

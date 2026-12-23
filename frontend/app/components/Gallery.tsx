@@ -8,7 +8,7 @@ import {
   type KeyboardEvent,
 } from "react";
 import { flushSync } from "react-dom";
-import Image from "next/image";
+import Photo from "./Photo";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import type { Category } from "@/lib/types";
 import { imageProps } from "@/lib/api";
@@ -136,7 +136,8 @@ export default function Gallery({ initialCategory }: GalleryProps) {
       <ul className="gallery" ref={gridRef}>
         {photos.map((item, index) => (
           <li
-            key={item.id}
+            // Same key before and after the API answers: photos are not loaded twice
+            key={`${item.src} ${item.title}`}
             className="gallery-item"
             style={
               { "--ratio": photoRatio(item.src), "--photo-name": `photo-${item.id}` } as CSSProperties
@@ -148,7 +149,7 @@ export default function Gallery({ initialCategory }: GalleryProps) {
               onClick={() => openPhoto(index)}
               aria-label={`Agrandir : ${item.title}`}
             >
-              <Image
+              <Photo
                 {...imageProps(item.src)}
                 alt=""
                 fill
@@ -175,7 +176,7 @@ export default function Gallery({ initialCategory }: GalleryProps) {
         {current && (
           <>
             <div className="viewer-photo">
-              <Image
+              <Photo
                 key={current.id}
                 {...imageProps(current.src)}
                 alt={current.title}
