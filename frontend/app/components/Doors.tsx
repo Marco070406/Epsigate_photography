@@ -64,6 +64,7 @@ export default function Doors() {
               alt={door.alt}
               fill
               sizes="(max-width: 760px) 70vw, 46vw"
+              decoding="sync"
               priority={index === INITIAL_DOOR}
               loading={index === INITIAL_DOOR ? undefined : "eager"}
               style={{ objectPosition: door.focus }}

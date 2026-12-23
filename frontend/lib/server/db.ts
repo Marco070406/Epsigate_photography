@@ -5,6 +5,7 @@
  */
 import crypto from "crypto";
 import { query, queryOne } from "./database";
+import { DEFAULT_SERVICES } from "@/lib/site-data";
 
 /** Unique id: Date.now() alone collides when two requests arrive in the same millisecond. */
 function newId(prefix: string): string {
@@ -175,7 +176,7 @@ function mapSettings(row: any): SiteSettings {
 // ─── Portfolio ────────────────────────────────────────────────────────────────
 
 export async function getPortfolio(): Promise<PortfolioItem[]> {
-  const rows = await query("SELECT * FROM portfolio ORDER BY created_at DESC");
+  const rows = await query("SELECT * FROM portfolio ORDER BY created_at DESC, id");
   return rows.map(mapPortfolio);
 }
 
@@ -218,8 +219,14 @@ export async function deletePortfolioItem(id: number): Promise<boolean> {
 
 // ─── Services ─────────────────────────────────────────────────────────────────
 
+const ORIGINAL_SERVICE_IDS = DEFAULT_SERVICES.map((service) => service.id);
+
 export async function getServices(): Promise<ServiceItem[]> {
-  const rows = await query("SELECT * FROM services ORDER BY created_at ASC");
+  // The original services share one creation date: list them in a fixed order
+  const rows = await query(
+    "SELECT * FROM services ORDER BY created_at, array_position($1::text[], id::text), id",
+    [ORIGINAL_SERVICE_IDS]
+  );
   return rows.map(mapService);
 }
 
@@ -265,7 +272,7 @@ export async function deleteService(id: string): Promise<boolean> {
 // ─── Team ─────────────────────────────────────────────────────────────────────
 
 export async function getTeam(): Promise<TeamMember[]> {
-  const rows = await query("SELECT * FROM team ORDER BY created_at ASC");
+  const rows = await query("SELECT * FROM team ORDER BY created_at, id");
   return rows.map(mapTeam);
 }
 
