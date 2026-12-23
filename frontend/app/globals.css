@@ -3,6 +3,7 @@
 @import "./styles/home.css";
 @import "./styles/portfolio.css";
 @import "./styles/pages.css";
+@import "./styles/reduced-motion.css";
 
 /* ===== DESIGN TOKENS ===== */
 :root {
@@ -222,7 +223,7 @@ a {
   text-underline-offset: 9px;
 }
 
-/* ===== FOCUS & REDUCED MOTION ===== */
+/* ===== FOCUS ===== */
 :focus-visible {
   outline: 2px solid var(--gold-text);
   outline-offset: 3px;
@@ -232,22 +233,4 @@ a {
 .footer :focus-visible,
 .lens :focus-visible {
   outline-color: var(--on-gold);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after,
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    animation-delay: 0s !important;
-    transition-duration: 0.01ms !important;
-  }
 }
