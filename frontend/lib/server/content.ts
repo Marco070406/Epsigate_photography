@@ -7,11 +7,11 @@
 
 import { PORTFOLIO_ITEMS, REMOVED_PHOTOS } from "@/lib/portfolio-data";
 import { MORE_PORTFOLIO_ITEMS } from "@/lib/portfolio-more";
-import { DEFAULT_SERVICES } from "@/lib/site-data";
+import { DEFAULT_CLIENTS, DEFAULT_SERVICES } from "@/lib/site-data";
 import { PORTFOLIO_CATEGORIES } from "@/lib/types";
 
 /** Bump when CONTENT_SQL changes: migrate.ts re-runs the migration once per version. */
-export const CONTENT_VERSION = "content-2026-12-sans-equipe-7";
+export const CONTENT_VERSION = "content-2026-12-logos-8";
 
 /** Studio details from its Google Maps listing. */
 export const STUDIO_PHONE = "+228 90 78 29 22";
@@ -98,7 +98,24 @@ const REMOVE_EXAMPLE_TEAM = `DO $$ BEGIN
   END IF;
 END $$;`;
 
+/** Filled only when created: a logo taken off in the admin never comes back. */
+const CREATE_CLIENT_LOGOS = `DO $$ BEGIN
+  IF to_regclass('client_logos') IS NULL THEN
+    CREATE TABLE client_logos (
+      id        SERIAL PRIMARY KEY,
+      name      VARCHAR(255) NOT NULL,
+      src       TEXT         NOT NULL,
+      width     INTEGER      NOT NULL,
+      height    INTEGER      NOT NULL,
+      position  INTEGER      NOT NULL
+    );
+    INSERT INTO client_logos (name, src, width, height, position) VALUES
+      ${DEFAULT_CLIENTS.map(({ id, name, src, width, height }) => `(${sqlList([name, src])}, ${width}, ${height}, ${id})`).join(",\n      ")};
+  END IF;
+END $$;`;
+
 export const CONTENT_SQL = [
+  CREATE_CLIENT_LOGOS,
   REMOVE_EXAMPLE_TEAM,
   "ALTER TABLE portfolio DROP CONSTRAINT IF EXISTS portfolio_category_check;",
   ...PORTFOLIO_ITEMS.flatMap(portfolioStatements),

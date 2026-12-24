@@ -5,9 +5,10 @@
  * invalidate() in cache.ts), so the next visit gets a page with the new content.
  */
 import { DEFAULT_PORTFOLIO } from "@/lib/portfolio-data";
-import { DEFAULT_SERVICES, DEFAULT_SETTINGS } from "@/lib/site-data";
-import type { PortfolioItem, ServiceItem } from "@/lib/types";
-import { cachedPortfolio, cachedServices, cachedSettings } from "./cache";
+import { DEFAULT_CLIENTS, DEFAULT_SERVICES, DEFAULT_SETTINGS } from "@/lib/site-data";
+import type { ClientLogo, PortfolioItem, ServiceItem } from "@/lib/types";
+import { cachedClients, cachedPortfolio, cachedServices, cachedSettings } from "./cache";
+import { getClients } from "./clients";
 import { getPortfolio, getServices, getSiteSettings } from "./db";
 
 export type PublicSettings = typeof DEFAULT_SETTINGS;
@@ -37,6 +38,8 @@ export const sitePortfolio = (): Promise<PortfolioItem[]> =>
 
 export const siteServices = (): Promise<ServiceItem[]> =>
   read(cachedServices, getServices, DEFAULT_SERVICES);
+
+export const siteClients = (): Promise<ClientLogo[]> => read(cachedClients, getClients, DEFAULT_CLIENTS);
 
 export async function siteSettings(): Promise<PublicSettings> {
   return { ...DEFAULT_SETTINGS, ...(await read<Partial<PublicSettings>>(cachedSettings, getSiteSettings, DEFAULT_SETTINGS)) };

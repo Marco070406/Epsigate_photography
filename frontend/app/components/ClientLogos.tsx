@@ -1,13 +1,23 @@
 import Image from "next/image";
-import { CLIENTS } from "@/lib/site-data";
+import { resolveImageUrl } from "@/lib/api";
+import { siteClients } from "@/lib/server/site-content";
+
+/** Keeps the same speed whatever the number of logos. */
+const SECONDS_PER_LOGO = 3.9;
+/** With fewer logos, a round is still a whole screen wide. */
+const MIN_LOGOS_TIMED = 8;
 
 /**
  * Endless strip of client logos. It moves for everyone, even when animations
  * are reduced (the studio's choice), and stops under the mouse.
  */
-export default function ClientLogos() {
+export default async function ClientLogos() {
+  const clients = await siteClients();
+  if (clients.length === 0) return null;
+  const duration = Math.max(clients.length, MIN_LOGOS_TIMED) * SECONDS_PER_LOGO;
+
   return (
-    <>
+    <section className="clients" id="references">
       <div className="container clients-head">
         <h2 className="display-2">
           Des marques qui font la différence, des collaborations qui inspirent
@@ -18,14 +28,14 @@ export default function ClientLogos() {
         </p>
       </div>
       <div className="logos">
-        <div className="logos-track">
+        <div className="logos-track" style={{ animationDuration: `${duration}s` }}>
           {/* The second copy makes the loop seamless */}
           {[false, true].map((isCopy) => (
             <ul key={String(isCopy)} className="logos-group" aria-hidden={isCopy || undefined}>
-              {CLIENTS.map(({ name, logo, width, height }) => (
-                <li key={logo}>
+              {clients.map(({ id, name, src, width, height }) => (
+                <li key={id}>
                   <Image
-                    src={`/logos/${logo}.webp`}
+                    src={resolveImageUrl(src)}
                     alt={isCopy ? "" : name}
                     title={name}
                     width={width}
@@ -40,6 +50,6 @@ export default function ClientLogos() {
           ))}
         </div>
       </div>
-    </>
+    </section>
   );
 }

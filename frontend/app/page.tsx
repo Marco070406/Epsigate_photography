@@ -127,9 +127,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="clients" id="references">
-        <ClientLogos />
-      </section>
+      <ClientLogos />
 
       <ContactBand />
     </>

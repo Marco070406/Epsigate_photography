@@ -4,9 +4,10 @@
  */
 import { unstable_cache, revalidatePath, revalidateTag } from "next/cache";
 import { getPortfolio, getServices, getSiteSettings, getSiteStats } from "./db";
+import { getClients } from "./clients";
 import { CONTENT_VERSION } from "./content";
 
-export type CacheTag = "portfolio" | "services" | "settings" | "stats";
+export type CacheTag = "portfolio" | "services" | "settings" | "clients" | "stats";
 
 // Safety net: entries are refreshed at least once a day even without a write
 const DAY = 24 * 60 * 60;
@@ -18,6 +19,7 @@ const v = CONTENT_VERSION;
 export const cachedPortfolio = unstable_cache(getPortfolio, ["portfolio", v], { tags: ["portfolio"], revalidate: DAY });
 export const cachedServices = unstable_cache(getServices, ["services", v], { tags: ["services"], revalidate: DAY });
 export const cachedSettings = unstable_cache(getSiteSettings, ["settings", v], { tags: ["settings"], revalidate: DAY });
+export const cachedClients = unstable_cache(getClients, ["clients", v], { tags: ["clients"], revalidate: DAY });
 export const cachedStats = unstable_cache(getSiteStats, ["stats", v], { tags: ["stats"], revalidate: DAY });
 
 /** Expires cached reads and the pages showing them: the next visit gets the new content. */

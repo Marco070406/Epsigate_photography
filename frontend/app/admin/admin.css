@@ -231,6 +231,20 @@
   object-fit: contain;
 }
 
+/* On white, like the strip of the site */
+.admin-photo.admin-logo,
+.admin-image-preview.admin-logo {
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  background: #ffffff;
+}
+
+.admin-logo img {
+  max-width: 100%;
+  height: auto;
+}
+
 .admin-photo-name {
   margin-top: 10px;
   line-height: 1.4;

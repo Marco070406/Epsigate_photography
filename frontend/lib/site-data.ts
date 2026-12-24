@@ -1,4 +1,4 @@
-import type { ServiceItem } from "@/lib/types";
+import type { ClientLogo, ServiceItem } from "@/lib/types";
 
 /**
  * Content shown before the API answers (and if it is unreachable).
@@ -126,35 +126,26 @@ export const DEFAULT_SETTINGS = {
 export const INSTAGRAM_URL = "https://www.instagram.com/epsigate_photography";
 export const FACEBOOK_URL = "https://www.facebook.com/TheGate09";
 
-interface Client {
-  name: string;
-  /** File name in /public/logos */
-  logo: string;
-  /** Display size: every logo covers about the same area */
-  width: number;
-  height: number;
-}
-
-/** References listed in the studio's own portfolio. */
-export const CLIENTS: readonly Client[] = [
-  { name: "Présidence de la République togolaise", logo: "presidence-togo", width: 79, height: 92 },
-  { name: "Coris Bank International", logo: "coris-bank", width: 142, height: 67 },
-  { name: "Arise IIP", logo: "arise-iip", width: 158, height: 60 },
-  { name: "PIA, Plateforme industrielle d'Adétikopé", logo: "pia", width: 144, height: 66 },
-  { name: "Ministère de l'Environnement de Guinée", logo: "environnement-guinee", width: 164, height: 58 },
-  { name: "MIFA", logo: "mifa", width: 130, height: 73 },
-  { name: "Fondation Josita Kavege", logo: "fondation-josita-kavege", width: 145, height: 65 },
-  { name: "Sustainable Solutions for Africa", logo: "sustainable-solutions-africa", width: 164, height: 58 },
-  { name: "Stereo Africa Festival", logo: "stereo-africa", width: 131, height: 72 },
-  { name: "ANA-Bio Togo", logo: "ana-bio", width: 103, height: 92 },
-  { name: "Eco Impact Togo", logo: "eco-impact", width: 79, height: 92 },
-  { name: "Moi Jeu Tri", logo: "moi-jeu-tri", width: 183, height: 52 },
-  { name: "Expressia", logo: "expressia", width: 113, height: 44 },
-  { name: "IB Togo", logo: "ib-togo", width: 137, height: 69 },
-  { name: "Cmaïs Concept", logo: "cmais-concept", width: 113, height: 46 },
-  { name: "Dom's Restaurant", logo: "doms-restaurant", width: 142, height: 67 },
-  { name: "Mother Charity Orphelinat", logo: "mother-charity", width: 89, height: 92 },
-];
+/** References listed in the studio's own portfolio: they fill the database, then the admin manages them. */
+export const DEFAULT_CLIENTS: ClientLogo[] = [
+  { name: "Présidence de la République togolaise", src: "/logos/presidence-togo.webp", width: 79, height: 92 },
+  { name: "Coris Bank International", src: "/logos/coris-bank.webp", width: 142, height: 67 },
+  { name: "Arise IIP", src: "/logos/arise-iip.webp", width: 158, height: 60 },
+  { name: "PIA, Plateforme industrielle d'Adétikopé", src: "/logos/pia.webp", width: 144, height: 66 },
+  { name: "Ministère de l'Environnement de Guinée", src: "/logos/environnement-guinee.webp", width: 164, height: 58 },
+  { name: "MIFA", src: "/logos/mifa.webp", width: 130, height: 73 },
+  { name: "Fondation Josita Kavege", src: "/logos/fondation-josita-kavege.webp", width: 145, height: 65 },
+  { name: "Sustainable Solutions for Africa", src: "/logos/sustainable-solutions-africa.webp", width: 164, height: 58 },
+  { name: "Stereo Africa Festival", src: "/logos/stereo-africa.webp", width: 131, height: 72 },
+  { name: "ANA-Bio Togo", src: "/logos/ana-bio.webp", width: 103, height: 92 },
+  { name: "Eco Impact Togo", src: "/logos/eco-impact.webp", width: 79, height: 92 },
+  { name: "Moi Jeu Tri", src: "/logos/moi-jeu-tri.webp", width: 183, height: 52 },
+  { name: "Expressia", src: "/logos/expressia.webp", width: 113, height: 44 },
+  { name: "IB Togo", src: "/logos/ib-togo.webp", width: 137, height: 69 },
+  { name: "Cmaïs Concept", src: "/logos/cmais-concept.webp", width: 113, height: 46 },
+  { name: "Dom's Restaurant", src: "/logos/doms-restaurant.webp", width: 142, height: 67 },
+  { name: "Mother Charity Orphelinat", src: "/logos/mother-charity.webp", width: 89, height: 92 },
+].map((client, index) => ({ id: index + 1, ...client }));
 
 /** wa.me only accepts digits. */
 export function whatsappUrl(number: string): string {

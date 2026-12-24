@@ -54,6 +54,16 @@ export interface ServiceItem {
   createdAt?: string;
 }
 
+/** Logo of the strip on the home page. */
+export interface ClientLogo {
+  id: number;
+  name: string;
+  src: string;
+  /** Display size: every logo covers about the same area */
+  width: number;
+  height: number;
+}
+
 export interface SiteSettings {
   studioName: string;
   tagline: string;

@@ -1,14 +1,15 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Briefcase, ExternalLink, Images, LogOut, Mail, Settings } from "lucide-react";
+import { Briefcase, Building2, ExternalLink, Images, LogOut, Mail, Settings } from "lucide-react";
 import { useConfirm } from "../components/fields/useConfirm";
 import { clearAdminToken, getAdminToken } from "@/lib/api";
-import type { MessageItem, PortfolioItem, ServiceItem, SiteSettings } from "@/lib/types";
+import type { ClientLogo, MessageItem, PortfolioItem, ServiceItem, SiteSettings } from "@/lib/types";
 import { adminFetch, errorMessage, SessionExpiredError } from "./adminApi";
 import { AdminContext, type AdminTools } from "./AdminContext";
 import FullLoadLink from "../components/FullLoadLink";
 import Login from "./Login";
+import LogosTab from "./LogosTab";
 import MessagesTab from "./MessagesTab";
 import PortfolioTab from "./PortfolioTab";
 import ServicesTab from "./ServicesTab";
@@ -21,6 +22,7 @@ const TABS = [
   { id: "messages", label: "Messages", Icon: Mail },
   { id: "portfolio", label: "Portfolio", Icon: Images },
   { id: "services", label: "Services", Icon: Briefcase },
+  { id: "logos", label: "Logos", Icon: Building2 },
   { id: "settings", label: "Réglages", Icon: Settings },
 ] as const;
 
@@ -38,6 +40,7 @@ export default function AdminPage() {
   const [messages, setMessages] = useState<MessageItem[]>([]);
   const [portfolio, setPortfolio] = useState<PortfolioItem[]>([]);
   const [services, setServices] = useState<ServiceItem[]>([]);
+  const [clients, setClients] = useState<ClientLogo[]>([]);
   const [settings, setSettings] = useState<SiteSettings | null>(null);
 
   const askLogin = useCallback((reason: string) => {
@@ -50,15 +53,17 @@ export default function AdminPage() {
   const load = useCallback(async () => {
     try {
       // The messages need a valid session: the other lists are public
-      const [allMessages, photos, allServices, details] = await Promise.all([
+      const [allMessages, photos, allServices, allClients, details] = await Promise.all([
         adminFetch<MessageItem[]>("/messages"),
         adminFetch<PortfolioItem[]>("/portfolio"),
         adminFetch<ServiceItem[]>("/services"),
+        adminFetch<ClientLogo[]>("/clients"),
         adminFetch<SiteSettings>("/settings"),
       ]);
       setMessages(allMessages);
       setPortfolio(photos);
       setServices(allServices);
+      setClients(allClients);
       setSettings(details);
       setScreen("ready");
     } catch (error) {
@@ -140,6 +145,7 @@ export default function AdminPage() {
           {tab === "messages" && <MessagesTab items={messages} setItems={setMessages} />}
           {tab === "portfolio" && <PortfolioTab items={portfolio} setItems={setPortfolio} />}
           {tab === "services" && <ServicesTab items={services} setItems={setServices} photos={portfolio} />}
+          {tab === "logos" && <LogosTab items={clients} setItems={setClients} />}
           {tab === "settings" && settings && (
             <SettingsTab
               settings={settings}
