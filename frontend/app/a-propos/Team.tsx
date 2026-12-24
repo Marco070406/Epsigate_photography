@@ -3,15 +3,14 @@
 import Photo from "../components/Photo";
 import type { TeamMember } from "@/lib/types";
 import { imageProps } from "@/lib/api";
+import { EXAMPLE_TEAM_NAMES } from "@/lib/site-data";
 import { useApiData } from "@/lib/useApiData";
 
-/** Example members created with the site: hidden until replaced in the admin. */
-const EXAMPLE_NAMES = ["Éléonore Puget", "Alexandre Laurent", "Marc Dupont"];
 const NO_MEMBERS: TeamMember[] = [];
 
 export default function Team() {
   const members = useApiData("/team", NO_MEMBERS).filter(
-    (member) => !EXAMPLE_NAMES.includes(member.name)
+    (member) => !EXAMPLE_TEAM_NAMES.includes(member.name)
   );
 
   if (members.length === 0) return null;

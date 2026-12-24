@@ -20,6 +20,12 @@ CREATE TABLE IF NOT EXISTS portfolio (
   created_at  TIMESTAMPTZ  DEFAULT NOW()
 );
 
+-- Photos of the PDF portfolios taken off in the admin: content.ts never adds them back
+CREATE TABLE IF NOT EXISTS removed_photos (
+  src         TEXT         PRIMARY KEY,
+  removed_at  TIMESTAMPTZ  DEFAULT NOW()
+);
+
 -- Services
 CREATE TABLE IF NOT EXISTS services (
   id          VARCHAR(100) PRIMARY KEY,

@@ -108,6 +108,9 @@ export const DEFAULT_SERVICES: ServiceItem[] = [
   },
 ];
 
+/** Example members created with the site: hidden until replaced in the admin. */
+export const EXAMPLE_TEAM_NAMES = ["Éléonore Puget", "Alexandre Laurent", "Marc Dupont"];
+
 export const DEFAULT_SETTINGS = {
   studioName: "Epsigate Photography",
   address: "Djidjolé, à côté de l'école des sourds, Lomé, Togo",

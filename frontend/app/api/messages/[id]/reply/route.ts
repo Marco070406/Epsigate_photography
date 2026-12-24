@@ -23,4 +23,4 @@ export const POST = api(async (req: Request, { params }: IdContext) => {
   await updateMessageStatus(id, "traité");
 
   return Response.json({ success: true, message: `Réponse envoyée à ${msg.email}` });
-}, "Erreur lors de l'envoi de la réponse. Vérifiez la configuration SMTP.");
+}, "L'email n'a pas pu partir. Réessayez dans un instant, ou écrivez sur WhatsApp.");

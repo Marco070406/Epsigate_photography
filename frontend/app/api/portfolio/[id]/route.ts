@@ -10,15 +10,18 @@ export const PUT = api(async (req: Request, { params }: IdContext) => {
   if (denied) return denied;
   const id = parseId((await params).id);
   if (id === null) return jsonError("Photo introuvable.", 404);
-  const { title, category, src, description, featured } = (await readJson(req)) ?? {};
+  const { title, category, src, description, featured, moveFirst } = (await readJson(req)) ?? {};
   if (category !== undefined && !PORTFOLIO_CATEGORIES.includes(category))
     return jsonError("Catégorie invalide.", 400);
+  if ((title !== undefined && !String(title).trim()) || (src !== undefined && !String(src).trim()))
+    return jsonError("Titre et image requis.", 400);
   const updated = await updatePortfolioItem(id, {
     ...(title !== undefined && { title: String(title).trim() }),
     ...(category !== undefined && { category }),
     ...(src !== undefined && { src: String(src).trim() }),
     ...(description !== undefined && { description: String(description).trim() }),
     ...(featured !== undefined && { featured: Boolean(featured) }),
+    moveFirst: moveFirst === true,
   });
   if (!updated) return jsonError("Photo introuvable.", 404);
   invalidate("portfolio");

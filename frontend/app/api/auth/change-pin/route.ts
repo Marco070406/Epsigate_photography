@@ -21,7 +21,7 @@ export const POST = api(async (req: Request) => {
   const trimmedNew = String(newPin).trim();
 
   if (!safeEqual(trimmedCurrent, await getAdminPin())) {
-    return jsonError("Code actuel incorrect.", 401);
+    return jsonError("Code actuel incorrect.", 403);
   }
 
   // Validate new PIN (6–64 chars, no whitespace)
@@ -33,6 +33,6 @@ export const POST = api(async (req: Request) => {
 
   return Response.json({
     success: true,
-    message: "Code PIN mis à jour. Reconnectez-vous avec votre nouveau code.",
+    message: "Code mis à jour. Reconnectez-vous avec votre nouveau code.",
   });
 }, "Erreur lors du changement de code.");

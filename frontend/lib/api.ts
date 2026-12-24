@@ -62,34 +62,6 @@ export function imageProps(src: string | undefined | null, fallback?: string): {
   return { src: resolved, unoptimized: !canOptimizeImage(resolved) };
 }
 
-// ─── Generic fetch wrapper ────────────────────────────────────────────────────
-
-export async function fetchApi<T = unknown>(
-  endpoint: string,
-  options?: RequestInit
-): Promise<{ ok: boolean; data?: T; error?: string }> {
-  try {
-    const url = `${API_BASE_URL}${endpoint.startsWith("/") ? endpoint : `/${endpoint}`}`;
-    const res = await fetch(url, {
-      ...options,
-      headers: {
-        "Content-Type": "application/json",
-        ...authHeaders(),
-        ...(options?.headers || {}),
-      },
-    });
-
-    const json = await res.json().catch(() => ({}));
-    if (!res.ok) {
-      return { ok: false, error: json.error || `Erreur HTTP ${res.status}` };
-    }
-    return { ok: true, data: json.data || json };
-  } catch (err) {
-    console.error(`API Fetch Error on ${endpoint}:`, err);
-    return { ok: false, error: "Impossible de communiquer avec le backend." };
-  }
-}
-
 // ─── Upload helper ────────────────────────────────────────────────────────────
 
 // The server accepts up to 4 MB (Vercel limit): bigger photos are shrunk in the browser

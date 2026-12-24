@@ -131,6 +131,13 @@ function mapTeam(row: any): TeamMember {
   };
 }
 
+/** "YYYY-MM-DD": pg reads a DATE column as midnight in the server's own time zone. */
+function toIsoDay(value: unknown): string | undefined {
+  if (!(value instanceof Date)) return value ? String(value).slice(0, 10) : undefined;
+  const twoDigits = (part: number) => String(part).padStart(2, "0");
+  return `${value.getFullYear()}-${twoDigits(value.getMonth() + 1)}-${twoDigits(value.getDate())}`;
+}
+
 function mapMessage(row: any): MessageItem {
   return {
     id: row.id,
@@ -139,7 +146,7 @@ function mapMessage(row: any): MessageItem {
     phone: row.phone,
     purpose: row.purpose,
     service: row.service,
-    date: row.date ? String(row.date).split("T")[0] : undefined,
+    date: toIsoDay(row.date),
     time: row.event_time || undefined,
     message: row.message,
     status: row.status as MessageStatus,
@@ -187,7 +194,7 @@ export async function addPortfolioItem(
 
 export async function updatePortfolioItem(
   id: number,
-  updates: Partial<PortfolioItem>
+  updates: Partial<PortfolioItem> & { moveFirst?: boolean }
 ): Promise<PortfolioItem | null> {
   const fields: string[] = [];
   const values: any[] = [];
@@ -197,7 +204,17 @@ export async function updatePortfolioItem(
   if (updates.src         !== undefined) { fields.push(`src=$${i++}`);         values.push(updates.src); }
   if (updates.description !== undefined) { fields.push(`description=$${i++}`); values.push(updates.description); }
   if (updates.featured    !== undefined) { fields.push(`featured=$${i++}`);    values.push(updates.featured); }
+  // The gallery shows the most recent photos first
+  if (updates.moveFirst) fields.push("created_at=NOW()");
   if (fields.length === 0) return null;
+  if (updates.src !== undefined) {
+    // The replaced photo must not come back at the next content update
+    await query(
+      `INSERT INTO removed_photos (src) SELECT src FROM portfolio WHERE id=$1 AND src<>$2
+       ON CONFLICT DO NOTHING`,
+      [id, updates.src]
+    );
+  }
   values.push(id);
   const rows = await query(
     `UPDATE portfolio SET ${fields.join(", ")} WHERE id=$${i} RETURNING *`,
@@ -207,7 +224,12 @@ export async function updatePortfolioItem(
 }
 
 export async function deletePortfolioItem(id: number): Promise<boolean> {
-  const rows = await query("DELETE FROM portfolio WHERE id=$1 RETURNING id", [id]);
+  const rows = await query(
+    `WITH deleted AS (DELETE FROM portfolio WHERE id=$1 RETURNING src)
+     INSERT INTO removed_photos (src) SELECT src FROM deleted
+     ON CONFLICT (src) DO UPDATE SET removed_at=NOW() RETURNING src`,
+    [id]
+  );
   return rows.length > 0;
 }
 

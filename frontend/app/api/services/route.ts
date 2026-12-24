@@ -12,13 +12,14 @@ export const POST = api(async (req: Request) => {
   const denied = await requireAdmin(req);
   if (denied) return denied;
   const { title, badge, image, description, advantages, price } = (await readJson(req)) ?? {};
-  if (!title || !price) return jsonError("Titre et tarif requis.", 400);
+  if (!title) return jsonError("Titre requis.", 400);
   const newService = await addService({
     title: String(title).trim(), badge: String(badge || "").trim(),
     image: String(image || "/danse-rouge.jpg").trim(),
     description: String(description || "").trim(),
     advantages: cleanList(advantages),
-    price: String(price).trim(),
+    // Not shown on the site, but the column is required
+    price: String(price || "Sur devis").trim(),
   });
   invalidate("services");
   return Response.json({ success: true, data: newService }, { status: 201 });

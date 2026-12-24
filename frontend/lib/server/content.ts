@@ -11,7 +11,7 @@ import { DEFAULT_SERVICES } from "@/lib/site-data";
 import { PORTFOLIO_CATEGORIES } from "@/lib/types";
 
 /** Bump when CONTENT_SQL changes: migrate.ts re-runs the migration once per version. */
-export const CONTENT_VERSION = "content-2026-12-toutes-photos-5";
+export const CONTENT_VERSION = "content-2026-12-photos-retirees-6";
 
 /** Studio details from its Google Maps listing. */
 export const STUDIO_PHONE = "+228 90 78 29 22";
@@ -62,6 +62,11 @@ const OLD_SERVICE_TITLES: Record<string, string> = {
   retouche: "Retouche & Traitement d'Images",
 };
 
+/** Skips photos already listed, and those the studio took off the site in the admin. */
+const isWanted = (src: string): string =>
+  `NOT EXISTS (SELECT 1 FROM portfolio WHERE src = ${sql(src)})
+    AND NOT EXISTS (SELECT 1 FROM removed_photos WHERE src = ${sql(src)})`;
+
 function portfolioStatements(item: (typeof PORTFOLIO_ITEMS)[number]): string[] {
   const isSeed = "oldTitles" in item;
   const srcs = [item.src, ...("oldSrcs" in item ? item.oldSrcs : [])];
@@ -73,7 +78,7 @@ function portfolioStatements(item: (typeof PORTFOLIO_ITEMS)[number]): string[] {
     update,
     `INSERT INTO portfolio (title, category, src, description, featured)
   SELECT ${sql(item.title)}, ${sql(item.category)}, ${sql(item.src)}, ${sql(item.description)}, ${sql(item.featured)}
-  WHERE NOT EXISTS (SELECT 1 FROM portfolio WHERE src = ${sql(item.src)});`,
+  WHERE ${isWanted(item.src)};`,
   ];
 }
 
@@ -83,7 +88,7 @@ const ADDED_PHOTOS_DATE = "2020-01-01";
 function addedPhotoStatement(item: (typeof MORE_PORTFOLIO_ITEMS)[number]): string {
   return `INSERT INTO portfolio (title, category, src, description, featured, created_at)
   SELECT ${sql(item.title)}, ${sql(item.category)}, ${sql(item.src)}, ${sql(item.description)}, false, ${sql(ADDED_PHOTOS_DATE)}
-  WHERE NOT EXISTS (SELECT 1 FROM portfolio WHERE src = ${sql(item.src)});`;
+  WHERE ${isWanted(item.src)};`;
 }
 
 export const CONTENT_SQL = [
