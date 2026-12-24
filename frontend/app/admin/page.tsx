@@ -1970,7 +1970,7 @@ export default function AdminPage() {
               </div>
 
               <div className="form-group-admin">
-                <label className="form-label-admin">Tarif indicatif *</label>
+                <label className="form-label-admin">Tarif indicatif * (non affiché sur le site)</label>
                 <input
                   type="text"
                   required

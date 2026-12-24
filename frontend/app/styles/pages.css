@@ -88,11 +88,6 @@
   gap: 18px 32px;
 }
 
-.service-sheet-price {
-  font-size: clamp(1.2rem, 1.9vw, 1.7rem);
-  letter-spacing: -0.03em;
-}
-
 @media (max-width: 900px) {
   .service-sheet {
     grid-template-columns: 1fr;
@@ -146,11 +141,21 @@
   }
 }
 
+.story-band {
+  margin-top: clamp(48px, 6vw, 92px);
+  background: var(--gold);
+  color: var(--on-gold);
+}
+
 .story {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
   gap: 32px clamp(32px, 6vw, 110px);
-  padding-block: var(--section-space);
+  padding-block: clamp(56px, 7vw, 112px);
+}
+
+.story h2 {
+  color: inherit;
 }
 
 .story-text {
@@ -159,7 +164,6 @@
   align-content: start;
   max-width: 60ch;
   font-size: 1.12rem;
-  color: var(--text-secondary);
 }
 
 .team {

@@ -7,7 +7,7 @@ import { imageProps } from "@/lib/api";
 import { DEFAULT_SERVICES } from "@/lib/site-data";
 import { useApiData } from "@/lib/useApiData";
 
-/** Services and prices as a list; the photo beside it follows the pointed row. */
+/** Services as a list; the photo beside it follows the pointed row. */
 export default function ServiceIndex() {
   const services = useApiData("/services", DEFAULT_SERVICES);
   const [active, setActive] = useState(0);
@@ -24,7 +24,6 @@ export default function ServiceIndex() {
               onFocus={() => setActive(index)}
             >
               <span className="service-row-title">{service.title}</span>
-              <span className="service-row-price">{service.price}</span>
             </Link>
           </li>
         ))}

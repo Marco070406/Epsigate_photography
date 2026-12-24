@@ -35,7 +35,6 @@ export default function ServiceList() {
               </ul>
             )}
             <div className="service-sheet-foot">
-              <p className="service-sheet-price">{service.price}</p>
               <Link
                 href={`/contact?service=${encodeURIComponent(service.id)}`}
                 className="btn btn-primary"

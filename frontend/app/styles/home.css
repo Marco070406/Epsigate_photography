@@ -296,7 +296,7 @@
   }
 }
 
-/* ===== SERVICES AND PRICES ===== */
+/* ===== SERVICES ===== */
 .services-section {
   padding: var(--section-space) 0;
   background: var(--bg-secondary);
@@ -345,12 +345,6 @@
   font-size: clamp(1.15rem, 1.85vw, 1.8rem);
   letter-spacing: -0.03em;
   line-height: 1.2;
-}
-
-.service-row-price {
-  flex-shrink: 0;
-  font-size: 0.95rem;
-  color: var(--text-secondary);
 }
 
 .service-index-photo {

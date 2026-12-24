@@ -38,18 +38,20 @@ export default function AboutPage() {
         ))}
       </div>
 
-      <section className="container story">
-        <h2 className="display-2">Mon appareil photo est mon outil de storytelling.</h2>
-        <div className="story-text">
-          <p>
-            En tant que photographe, je voyage à travers les événements, les entreprises et les
-            visages pour capturer les moments qui inspirent et qui marquent.
-          </p>
-          <p>
-            Découvrez mon univers visuel, où chaque image est une histoire à raconter, et
-            laissez-vous emporter par la beauté et l’émotion qui se dégagent de mes photos.
-          </p>
-          <p>Mawusse K. Felegnan</p>
+      <section className="story-band">
+        <div className="container story">
+          <h2 className="display-2">Mon appareil photo est mon outil de storytelling.</h2>
+          <div className="story-text">
+            <p>
+              En tant que photographe, je voyage à travers les événements, les entreprises et les
+              visages pour capturer les moments qui inspirent et qui marquent.
+            </p>
+            <p>
+              Découvrez mon univers visuel, où chaque image est une histoire à raconter, et
+              laissez-vous emporter par la beauté et l’émotion qui se dégagent de mes photos.
+            </p>
+            <p>Mawusse K. Felegnan</p>
+          </div>
         </div>
       </section>
 

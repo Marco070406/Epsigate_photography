@@ -86,7 +86,7 @@ export default function Home() {
 
       <section className="services-section" id="prestations">
         <div className="container">
-          <h2 className="display-2">Prestations et tarifs</h2>
+          <h2 className="display-2">Services</h2>
           <ServiceIndex />
         </div>
       </section>
