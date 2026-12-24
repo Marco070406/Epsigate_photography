@@ -11,7 +11,7 @@ import { DEFAULT_SERVICES } from "@/lib/site-data";
 import { PORTFOLIO_CATEGORIES } from "@/lib/types";
 
 /** Bump when CONTENT_SQL changes: migrate.ts re-runs the migration once per version. */
-export const CONTENT_VERSION = "content-2026-12-photos-retirees-6";
+export const CONTENT_VERSION = "content-2026-12-sans-equipe-7";
 
 /** Studio details from its Google Maps listing. */
 export const STUDIO_PHONE = "+228 90 78 29 22";
@@ -91,7 +91,15 @@ function addedPhotoStatement(item: (typeof MORE_PORTFOLIO_ITEMS)[number]): strin
   WHERE ${isWanted(item.src)};`;
 }
 
+/** Members invented when the site was created. Newer databases have no team table. */
+const REMOVE_EXAMPLE_TEAM = `DO $$ BEGIN
+  IF to_regclass('team') IS NOT NULL THEN
+    DELETE FROM team WHERE (id, name) IN (('member-1', 'Éléonore Puget'), ('member-2', 'Alexandre Laurent'), ('member-3', 'Marc Dupont'));
+  END IF;
+END $$;`;
+
 export const CONTENT_SQL = [
+  REMOVE_EXAMPLE_TEAM,
   "ALTER TABLE portfolio DROP CONSTRAINT IF EXISTS portfolio_category_check;",
   ...PORTFOLIO_ITEMS.flatMap(portfolioStatements),
   ...RENAMED_CATEGORIES.map(
