@@ -54,11 +54,12 @@ const PURPOSE_LABELS: Record<string, string> = {
 
 const SERVICE_LABELS: Record<string, string> = {
   mariage: "Mariage",
-  mode: "Mode & Fashion",
-  portrait: "Portrait",
-  evenementiel: "Événementiel",
-  commercial: "Commercial",
-  studio: "Studio",
+  mode: "Soirée de la mode",
+  portrait: "Photo professionnelle",
+  evenementiel: "Événements",
+  commercial: "Publicité",
+  studio: "Séance photo / Model",
+  retouche: "Retouche",
   autre: "Autre / Non précisé",
 };
 

@@ -3,15 +3,16 @@ import Link from "next/link";
 import Doors from "./components/Doors";
 import ServiceIndex from "./components/ServiceIndex";
 import ContactBand from "./components/ContactBand";
+import { photoAlt } from "@/lib/portfolio-data";
 import ClientLogos from "./components/ClientLogos";
 
 /** Offset composition, after the page layouts of the studio's printed portfolio. */
 const SELECTION = [
-  { slot: "a", src: "/tradi-pourpre.jpg", width: 596, height: 717, title: "Tenue traditionnelle" },
-  { slot: "b", src: "/portrait-afro.jpg", width: 763, height: 1024, title: "Un baiser au vent" },
-  { slot: "c", src: "/mariee-voile.jpg", width: 810, height: 554, title: "La mariée et son voile, Oshakati" },
+  { slot: "a", src: "/tradi-pourpre.jpg", width: 596, height: 717, title: "Tradi photos" },
+  { slot: "b", src: "/coiffe-doree.jpg", width: 763, height: 1030, title: "Séance photo / Model" },
+  { slot: "c", src: "/mariee-voile.jpg", width: 810, height: 554, title: "Mariage" },
   { slot: "d", src: "/defile-raye.jpg", width: 698, height: 1160, title: "Soirée de la mode" },
-  { slot: "e", src: "/jarres.jpg", width: 763, height: 997, title: "La fontaine aux jarres" },
+  { slot: "e", src: "/jarres.jpg", width: 763, height: 997, title: "Nature morte" },
 ];
 
 export default function Home() {
@@ -22,8 +23,8 @@ export default function Home() {
           <h1 className="display-1">Vivez l’instant présent.</h1>
           <div className="hero-side">
             <p>
-              Epsigate Photography, studio photo à Lomé. Nous gardons vos plus beaux moments,
-              au Togo et partout où vous allez.
+              Découvrez mon univers visuel, où chaque image est une histoire à raconter, et
+              laissez-vous emporter par la beauté et l’émotion qui se dégagent de mes photos.
             </p>
             <Link href="/contact" className="btn btn-primary" id="hero-cta-book">
               Réserver une séance
@@ -46,11 +47,11 @@ export default function Home() {
           </div>
           <div className="lens-text">
             <blockquote>
-              Mon appareil photo est mon outil de storytelling. Je voyage à travers les
-              événements, les entreprises et les visages pour capturer les moments qui inspirent
-              et qui marquent.
+              Mon appareil photo est mon outil de storytelling. En tant que photographe, je voyage
+              à travers les événements, les entreprises et les visages pour capturer les moments
+              qui inspirent et qui marquent.
             </blockquote>
-            <p className="lens-name">Mawusse K. Felegnan, photographe</p>
+            <p className="lens-name">Mawusse K. Felegnan</p>
             <Link href="/a-propos" className="text-link">
               Découvrir le studio
             </Link>
@@ -61,7 +62,7 @@ export default function Home() {
       <section className="selection" id="selection">
         <div className="container">
           <div className="section-head">
-            <h2 className="display-2">Chaque image est une histoire à raconter</h2>
+            <h2 className="display-2">Portfolio</h2>
             <Link href="/portfolio" className="btn btn-outline">
               Voir tout le portfolio
             </Link>
@@ -71,7 +72,7 @@ export default function Home() {
               <figure key={photo.slot} className={`selection-item slot-${photo.slot}`}>
                 <Photo
                   src={photo.src}
-                  alt={photo.title}
+                  alt={photoAlt(photo)}
                   width={photo.width}
                   height={photo.height}
                   sizes="(max-width: 760px) 90vw, 42vw"
@@ -94,10 +95,7 @@ export default function Home() {
         <ClientLogos />
       </section>
 
-      <ContactBand
-        title="Parlons de vos images"
-        text="Dites-nous la date, le lieu et ce que vous imaginez. Nous vous répondons sous 24 h ouvrées. Nous réalisons aussi vos projets vidéo."
-      />
+      <ContactBand />
     </>
   );
 }

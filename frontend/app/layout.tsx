@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     template: "%s | Epsigate Photography",
   },
   description:
-    "Epsigate Photography est un studio haut de gamme spécialisé en photographie de mariage, mode, portrait, événementiel et commercial. Excellence visuelle et créativité à votre service.",
+    "Epsigate Photography, Lomé, Togo. Découvrez mon univers visuel, où chaque image est une histoire à raconter.",
   keywords: [
     "photographie",
     "studio photo",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Epsigate Photography",
     description:
-      "Studio de photographie professionnelle - Excellence visuelle & créativité",
+      "Vivez l'instant présent.",
     type: "website",
   },
 };

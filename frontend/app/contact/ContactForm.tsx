@@ -170,14 +170,14 @@ export default function ContactForm() {
               setFormData({ ...formData, service: e.target.value })
             }
           >
-            <option value="studio">Shooting Photo (Studio & Extérieur)</option>
-            <option value="mariage">Photographie de Mariage</option>
-            <option value="mode">Photographie de Mode & Lookbook</option>
-            <option value="portrait">Portrait Professionnel & Corporate</option>
-            <option value="evenementiel">Couverture Événementielle</option>
-            <option value="commercial">Photographie Produit & Packshot</option>
-            <option value="retouche">Retouche & Post-Production</option>
-            <option value="autre">Autre projet sur mesure</option>
+            <option value="studio">Séance photo / Model</option>
+            <option value="mariage">Mariage</option>
+            <option value="mode">Soirée de la mode</option>
+            <option value="portrait">Photo professionnelle</option>
+            <option value="evenementiel">Événements</option>
+            <option value="commercial">Publicité</option>
+            <option value="retouche">Retouche</option>
+            <option value="autre">Autre projet</option>
           </select>
         </div>
       </div>

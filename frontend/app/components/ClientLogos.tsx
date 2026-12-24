@@ -8,7 +8,15 @@ import { CLIENTS } from "@/lib/site-data";
 export default function ClientLogos() {
   return (
     <>
-      <h2 className="container">Ils nous ont confié leur image</h2>
+      <div className="container clients-head">
+        <h2 className="display-2">
+          Des marques qui font la différence, des collaborations qui inspirent
+        </h2>
+        <p>
+          Nous sommes reconnaissants envers les entreprises qui ont choisi de travailler avec
+          nous pour capturer leur essence.
+        </p>
+      </div>
       <div className="logos">
         <div className="logos-track">
           {/* The second copy makes the loop seamless */}

@@ -24,7 +24,9 @@ export default function ServiceList() {
           </div>
           <div className="service-sheet-text">
             <h2>{service.title}</h2>
-            <p className="service-sheet-description">{service.description}</p>
+            {service.description && (
+              <p className="service-sheet-description">{service.description}</p>
+            )}
             {service.advantages?.length > 0 && (
               <ul className="service-sheet-list">
                 {service.advantages.map((advantage) => (

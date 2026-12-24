@@ -7,7 +7,7 @@ import PortfolioGallery from "./PortfolioGallery";
 export const metadata: Metadata = {
   title: "Portfolio",
   description:
-    "Mariages, portraits, mode, événements et publicité : les photos d'Epsigate Photography, à Lomé et ailleurs.",
+    "Découvrez mon univers visuel, où chaque image est une histoire à raconter. Epsigate Photography, Lomé.",
 };
 
 export default function PortfolioPage() {
@@ -15,17 +15,14 @@ export default function PortfolioPage() {
     <>
       <section className="container page-intro">
         <h1 className="display-1">Portfolio</h1>
-        <p>Découvrez notre univers visuel, où chaque image est une histoire à raconter.</p>
+        <p>Chaque image est une histoire à raconter.</p>
       </section>
       <section className="gallery-section" aria-label="Photos">
         <Suspense fallback={<Gallery initialCategory="Tous" />}>
           <PortfolioGallery />
         </Suspense>
       </section>
-      <ContactBand
-        title="Et si la prochaine était la vôtre ?"
-        text="Racontez-nous votre projet. Nous vous répondons sous 24 h ouvrées avec un devis."
-      />
+      <ContactBand />
     </>
   );
 }

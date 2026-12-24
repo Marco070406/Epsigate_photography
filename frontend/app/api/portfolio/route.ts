@@ -2,7 +2,7 @@ import { api, publicJson, jsonError, readJson } from "@/lib/server/http";
 import { addPortfolioItem } from "@/lib/server/db";
 import { cachedPortfolio, invalidate } from "@/lib/server/cache";
 import { requireAdmin } from "@/lib/server/auth";
-import { PORTFOLIO_CATEGORIES } from "@/lib/server/validation";
+import { PORTFOLIO_CATEGORIES } from "@/lib/types";
 
 export const GET = api(async (req: Request) => {
   return publicJson(req, await cachedPortfolio());

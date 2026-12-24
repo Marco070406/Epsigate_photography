@@ -3,6 +3,8 @@
  * En TypeScript (et non en .sql) pour être inclus dans la fonction Vercel.
  */
 
+import { PORTFOLIO_CATEGORIES } from "@/lib/types";
+
 export const SCHEMA_SQL = `-- ============================================================
 -- EPSIGATE PHOTOGRAPHY — Schema PostgreSQL
 -- ============================================================
@@ -11,7 +13,7 @@ export const SCHEMA_SQL = `-- ==================================================
 CREATE TABLE IF NOT EXISTS portfolio (
   id          SERIAL PRIMARY KEY,
   title       VARCHAR(255) NOT NULL,
-  category    VARCHAR(50)  NOT NULL CHECK (category IN ('Mariage','Mode','Portrait','Événementiel','Commercial','Studio')),
+  category    VARCHAR(50)  NOT NULL CHECK (category IN (${PORTFOLIO_CATEGORIES.map((name) => `'${name}'`).join(", ")})),
   src         TEXT         NOT NULL,
   description TEXT         DEFAULT '',
   featured    BOOLEAN      DEFAULT FALSE,

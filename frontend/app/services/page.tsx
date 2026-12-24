@@ -5,7 +5,7 @@ import ServiceList from "./ServiceList";
 export const metadata: Metadata = {
   title: "Services et tarifs",
   description:
-    "Mariage, portrait, mode, événementiel, produit et retouche : les prestations et tarifs du studio photo Epsigate à Lomé.",
+    "Mariage, événements, séance photo, photo professionnelle, soirée de la mode et publicité : les services et tarifs d'Epsigate Photography à Lomé.",
 };
 
 export default function ServicesPage() {
@@ -13,13 +13,9 @@ export default function ServicesPage() {
     <>
       <section className="container page-intro">
         <h1 className="display-1">Services et tarifs</h1>
-        <p>En studio à Lomé ou chez vous, voici ce que comprend chaque prestation.</p>
       </section>
       <ServiceList />
-      <ContactBand
-        title="Votre projet sort du cadre ?"
-        text="Nous préparons aussi des devis sur mesure, photo et vidéo, au Togo comme à l’étranger."
-      />
+      <ContactBand />
     </>
   );
 }

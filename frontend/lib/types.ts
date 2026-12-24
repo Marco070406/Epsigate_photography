@@ -1,13 +1,20 @@
 // Shared TypeScript types for Epsigate Photography
 
-export type Category =
-  | "Tous"
-  | "Mariage"
-  | "Mode"
-  | "Portrait"
-  | "Événementiel"
-  | "Commercial"
-  | "Studio";
+/** Chapter titles of the studio's PDF portfolios (stored in the database). */
+export const PORTFOLIO_CATEGORIES = [
+  "Mariage",
+  "Portrait",
+  "Séance photo / Model",
+  "Soirée de la mode",
+  "Événements",
+  "Commercial",
+  "Tradi photos",
+  "Nature photos",
+  "Nature morte",
+] as const;
+
+/** "Tous" is only a filter of the gallery. */
+export type Category = "Tous" | (typeof PORTFOLIO_CATEGORIES)[number];
 
 export interface PortfolioItem {
   id: number;

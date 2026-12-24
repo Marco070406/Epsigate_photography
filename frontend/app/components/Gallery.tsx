@@ -10,20 +10,12 @@ import {
 import { flushSync } from "react-dom";
 import Photo from "./Photo";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
-import type { Category } from "@/lib/types";
+import { PORTFOLIO_CATEGORIES, type Category } from "@/lib/types";
 import { imageProps } from "@/lib/api";
-import { DEFAULT_PORTFOLIO, photoRatio } from "@/lib/portfolio-data";
+import { DEFAULT_PORTFOLIO, photoAlt, photoRatio } from "@/lib/portfolio-data";
 import { useApiData } from "@/lib/useApiData";
 
-const CATEGORIES: Category[] = [
-  "Tous",
-  "Mariage",
-  "Portrait",
-  "Mode",
-  "Événementiel",
-  "Commercial",
-  "Studio",
-];
+const CATEGORIES: Category[] = ["Tous", ...PORTFOLIO_CATEGORIES];
 
 /** view-transition-name shared by a thumbnail and its enlarged version */
 const ACTIVE_PHOTO = "active-photo";
@@ -147,7 +139,7 @@ export default function Gallery({ initialCategory }: GalleryProps) {
               type="button"
               className="photo-button"
               onClick={() => openPhoto(index)}
-              aria-label={`Agrandir : ${item.title}`}
+              aria-label={`Agrandir : ${photoAlt(item)}`}
             >
               <Photo
                 {...imageProps(item.src)}
@@ -179,7 +171,7 @@ export default function Gallery({ initialCategory }: GalleryProps) {
               <Photo
                 key={current.id}
                 {...imageProps(current.src)}
-                alt={current.title}
+                alt={photoAlt(current)}
                 fill
                 sizes="100vw"
                 loading="eager"
@@ -188,7 +180,7 @@ export default function Gallery({ initialCategory }: GalleryProps) {
             <div className="viewer-bar">
               <div className="viewer-caption" aria-live="polite">
                 <h2>{current.title}</h2>
-                <p>{current.description}</p>
+                {current.description && <p>{current.description}</p>}
               </div>
               {photos.length > 1 && (
                 <div className="viewer-nav">

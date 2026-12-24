@@ -53,6 +53,10 @@
   color: var(--text-secondary);
 }
 
+.service-sheet h2 + .service-sheet-list {
+  margin-top: 26px;
+}
+
 .service-sheet-list {
   list-style: none;
   display: grid;
@@ -158,26 +162,6 @@
   color: var(--text-secondary);
 }
 
-.commitments {
-  background: var(--gold);
-  color: var(--on-gold);
-  padding: clamp(56px, 7vw, 112px) 0;
-}
-
-.commitments-inner {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 36px clamp(28px, 4vw, 72px);
-}
-
-.commitments h2 {
-  margin-bottom: 14px;
-  color: inherit;
-  font-size: clamp(1.4rem, 2.2vw, 2.1rem);
-  font-weight: 400;
-  letter-spacing: -0.04em;
-}
-
 .team {
   padding-top: var(--section-space);
 }
@@ -206,8 +190,7 @@
 }
 
 @media (max-width: 900px) {
-  .story,
-  .commitments-inner {
+  .story {
     grid-template-columns: 1fr;
   }
 }

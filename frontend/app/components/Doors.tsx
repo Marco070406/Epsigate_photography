@@ -15,11 +15,11 @@ interface Door {
 }
 
 const DOORS: Door[] = [
-  { category: "Mariage", label: "Mariages", src: "/mariage-oshakati.jpg", alt: "Mariés enlacés sous les arbres", focus: "48% 20%" },
-  { category: "Portrait", label: "Portraits", src: "/coiffe-doree.jpg", alt: "Femme en tenue rouge et coiffe dorée", focus: "56% 15%" },
-  { category: "Mode", label: "Mode", src: "/robe-wax.jpg", alt: "Modèle en longue robe wax bleu et orange", focus: "50% 12%" },
-  { category: "Événementiel", label: "Événements", src: "/concert-scene.jpg", alt: "Chanteur sur scène en chemise rayée", focus: "50% 20%" },
-  { category: "Commercial", label: "Publicité", src: "/cocktail.jpg", alt: "Cocktail glacé sur le comptoir d'un bar", focus: "50% 50%" },
+  { category: "Mariage", label: "Mariage", src: "/mariage-oshakati.jpg", alt: "Mariés enlacés sous les arbres", focus: "48% 20%" },
+  { category: "Portrait", label: "Portrait", src: "/portrait-afro.jpg", alt: "Femme aux cheveux afro, la main tendue", focus: "50% 30%" },
+  { category: "Séance photo / Model", label: "Séance photo", src: "/robe-wax.jpg", alt: "Modèle en longue robe wax bleu et orange", focus: "50% 12%" },
+  { category: "Événements", label: "Événements", src: "/concert-scene.jpg", alt: "Chanteur sur scène en chemise rayée", focus: "50% 20%" },
+  { category: "Commercial", label: "Commercial", src: "/cocktail.jpg", alt: "Cocktail glacé sur le comptoir d'un bar", focus: "50% 50%" },
 ];
 
 const INITIAL_DOOR = 2;

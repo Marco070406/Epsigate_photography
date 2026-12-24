@@ -39,6 +39,7 @@ import type {
   Category,
   MessageStatus,
 } from "@/lib/types";
+import { PORTFOLIO_CATEGORIES } from "@/lib/types";
 
 import { API_BASE_URL, uploadImage, saveAdminToken, clearAdminToken, getAdminToken, imageProps } from "@/lib/api";
 
@@ -50,15 +51,7 @@ function writeHeaders(): Record<string, string> {
   };
 }
 
-const CATEGORIES: Category[] = [
-  "Tous",
-  "Mariage",
-  "Mode",
-  "Portrait",
-  "Événementiel",
-  "Commercial",
-  "Studio",
-];
+const CATEGORIES: Category[] = ["Tous", ...PORTFOLIO_CATEGORIES];
 
 const PRESET_IMAGES = [
   { label: "Mariage à Oshakati", value: "/mariage-oshakati.jpg" },

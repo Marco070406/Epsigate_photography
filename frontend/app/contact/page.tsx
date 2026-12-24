@@ -13,8 +13,8 @@ export default function ContactPage() {
   return (
     <>
       <section className="container page-intro">
-        <h1 className="display-1">Parlons de votre projet</h1>
-        <p>Une date, un lieu, une envie : quelques lignes suffisent pour commencer.</p>
+        <h1 className="display-1">Contact</h1>
+        <p>Pour vos projets vidéos, nous sommes aussi disponibles.</p>
       </section>
       <section className="container contact-layout">
         <div className="contact-form">

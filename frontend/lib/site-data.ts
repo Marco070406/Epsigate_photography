@@ -8,10 +8,9 @@ export const DEFAULT_SERVICES: ServiceItem[] = [
   {
     id: "shooting-studio",
     badge: "Prestation Studio & Plein Air",
-    title: "Shooting Photo (Studio & Extérieur)",
-    image: "/danse-rouge.jpg",
-    description:
-      "Une séance sur-mesure conçue pour révéler votre univers. En studio climatisé équipé de modeleurs de lumière professionnels ou en décors extérieurs à Lomé et dans tout le Togo.",
+    title: "Séance photo / Model",
+    image: "/robe-wax.jpg",
+    description: "",
     advantages: [
       "Accompagnement stylistique et pose guidée",
       "Plateau technique professionnel climatisé",
@@ -23,10 +22,9 @@ export const DEFAULT_SERVICES: ServiceItem[] = [
   {
     id: "mariage",
     badge: "Célébration d'Exception",
-    title: "Photographie de Mariage",
+    title: "Mariage",
     image: "/mariage-oshakati.jpg",
-    description:
-      "Une couverture complète et discrète de votre journée inoubliable. Des préparatifs matinaux à la soirée de gala, chaque émotion est immortalisée avec poésie et raffinement.",
+    description: "Vivez l'instant présent.",
     advantages: [
       "Séance d'engagement préalable offerte",
       "Reportage complet (Cérémonie civile, religieuse, réception)",
@@ -38,10 +36,10 @@ export const DEFAULT_SERVICES: ServiceItem[] = [
   {
     id: "mode",
     badge: "Haute Couture & Éditorial",
-    title: "Photographie de Mode & Lookbook",
-    image: "/robe-wax.jpg",
+    title: "Soirée de la mode",
+    image: "/defile-raye.jpg",
     description:
-      "Sublimez vos collections de pagnes, haute couture, prêt-à-porter et joaillerie. Nous collaborons avec vos stylistes et mannequins pour créer une identité visuelle saisissante.",
+      "Chaque défilé est une aventure qui lui permet de se reconnecter et de transmettre la beauté des cultures africaines à travers ses démarches.",
     advantages: [
       "Direction artistique et moodboard personnalisés",
       "Formats adaptés pour e-commerce et campagnes print",
@@ -53,10 +51,10 @@ export const DEFAULT_SERVICES: ServiceItem[] = [
   {
     id: "portrait",
     badge: "Image de Marque & Personal Branding",
-    title: "Portrait Professionnel & Corporate",
-    image: "/avocat.jpg",
+    title: "Photo professionnelle",
+    image: "/portrait-executif.jpg",
     description:
-      "Donnez une dimension statutaire et humaine à votre communication d'entreprise, profils exécutifs, comités de direction ou trombinoscopes d'équipes à Lomé.",
+      "Portrait exécutif réalisé pour un professeur d'université. Un éclairage soigné et une posture affirmée pour refléter la confiance et la crédibilité indispensables à son domaine.",
     advantages: [
       "Mise en confiance rapide et naturelle",
       "Optimisation pour LinkedIn, presse et rapports annuels",
@@ -68,10 +66,9 @@ export const DEFAULT_SERVICES: ServiceItem[] = [
   {
     id: "evenementiel",
     badge: "Galas & Soirées Prestigieuses",
-    title: "Couverture Événementielle",
+    title: "Événements",
     image: "/signature-partenariat.jpg",
-    description:
-      "Immortalisez l'ambiance de vos conférences, sommets internationaux, galas, remises de prix, lancements de produits ou soirées privées au Togo.",
+    description: "",
     advantages: [
       "Livraison express pour vos relations presse / réseaux sociaux",
       "Discrétion absolue et élégance en toutes circonstances",
@@ -83,10 +80,10 @@ export const DEFAULT_SERVICES: ServiceItem[] = [
   {
     id: "commercial",
     badge: "Packshot & Publicité",
-    title: "Photographie Produit & Commerciale",
-    image: "/cocktail.jpg",
+    title: "Publicité",
+    image: "/diplomes.jpg",
     description:
-      "Des visuels percutants pour vos packshots de prestige (cosmétiques, mode, agroalimentaire de luxe, hôtellerie) mettant en valeur matières et textures.",
+      "Portrait réalisé pour les égéries d'une école supérieure d'informatique et de gestion. Cette image dégage une atmosphère de fierté, de réussite et de célébration des accomplissements des étudiants.",
     advantages: [
       "Éclairage macro haute précision",
       "Détourage transparent et décors d'ambiance 3D/réels",
@@ -100,8 +97,7 @@ export const DEFAULT_SERVICES: ServiceItem[] = [
     badge: "Post-Production d'Excellence",
     title: "Retouche & Traitement d'Images",
     image: "/mariee-voile.jpg",
-    description:
-      "Un service dédié de retouche éditoriale, étalonnage couleur cinéma, compositing avancé et restauration de clichés précieux.",
+    description: "",
     advantages: [
       "Retouche de peau High-End par séparation de fréquence",
       "Harmonisation de palettes et Color Grading sur mesure",

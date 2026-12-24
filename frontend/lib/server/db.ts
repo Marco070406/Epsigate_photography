@@ -3,6 +3,7 @@
  * db.ts — Data access layer (PostgreSQL)
  * All functions are async and use the shared connection pool.
  */
+import type { Category } from "@/lib/types";
 import crypto from "crypto";
 import { query, queryOne } from "./database";
 import { DEFAULT_SERVICES } from "@/lib/site-data";
@@ -14,14 +15,7 @@ function newId(prefix: string): string {
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
-export type Category =
-  | "Tous"
-  | "Mariage"
-  | "Mode"
-  | "Portrait"
-  | "Événementiel"
-  | "Commercial"
-  | "Studio";
+export type { Category };
 
 export interface PortfolioItem {
   id: number;

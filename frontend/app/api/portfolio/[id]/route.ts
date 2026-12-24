@@ -2,7 +2,8 @@ import { api, jsonError, readJson, type IdContext } from "@/lib/server/http";
 import { updatePortfolioItem, deletePortfolioItem } from "@/lib/server/db";
 import { requireAdmin } from "@/lib/server/auth";
 import { invalidate } from "@/lib/server/cache";
-import { PORTFOLIO_CATEGORIES, parseId } from "@/lib/server/validation";
+import { PORTFOLIO_CATEGORIES } from "@/lib/types";
+import { parseId } from "@/lib/server/validation";
 
 export const PUT = api(async (req: Request, { params }: IdContext) => {
   const denied = await requireAdmin(req);

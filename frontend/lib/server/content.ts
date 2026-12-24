@@ -6,9 +6,11 @@
  */
 
 import { PORTFOLIO_ITEMS, REMOVED_PHOTOS } from "@/lib/portfolio-data";
+import { DEFAULT_SERVICES } from "@/lib/site-data";
+import { PORTFOLIO_CATEGORIES } from "@/lib/types";
 
 /** Bump when CONTENT_SQL changes: migrate.ts re-runs the migration once per version. */
-export const CONTENT_VERSION = "content-2026-12-portfolio-pdf-3";
+export const CONTENT_VERSION = "content-2026-12-mots-pdf-4";
 
 /** Studio details from its Google Maps listing. */
 export const STUDIO_PHONE = "+228 90 78 29 22";
@@ -41,20 +43,46 @@ const REPLACED_SERVICE_IMAGES = [
   ["/about-photographer.jpg", "/mariee-voile.jpg"],
 ] as const;
 
-function portfolioStatement(item: (typeof PORTFOLIO_ITEMS)[number]): string {
-  // Seed rows: matched on their original image and title (older databases had other images)
-  if ("oldTitles" in item) {
-    const srcs = [item.src, ...("oldSrcs" in item ? item.oldSrcs : [])];
-    return `UPDATE portfolio SET src = ${sql(item.src)}, title = ${sql(item.title)}, description = ${sql(item.description)}
-  WHERE src IN (${sqlList(srcs)}) AND title IN (${sqlList(item.oldTitles)});`;
-  }
-  return `INSERT INTO portfolio (title, category, src, description, featured)
+/** Categories before the site took the chapter titles of the PDFs. */
+const RENAMED_CATEGORIES = [
+  ["Mode", "Soirée de la mode"],
+  ["Événementiel", "Événements"],
+  ["Studio", "Séance photo / Model"],
+] as const;
+
+/** Service titles before the words of the PDFs: a title edited in the admin is left alone. */
+const OLD_SERVICE_TITLES: Record<string, string> = {
+  "shooting-studio": "Shooting Photo (Studio & Extérieur)",
+  mariage: "Photographie de Mariage",
+  mode: "Photographie de Mode & Lookbook",
+  portrait: "Portrait Professionnel & Corporate",
+  evenementiel: "Couverture Événementielle",
+  commercial: "Photographie Produit & Commerciale",
+  retouche: "Retouche & Traitement d'Images",
+};
+
+function portfolioStatements(item: (typeof PORTFOLIO_ITEMS)[number]): string[] {
+  const isSeed = "oldTitles" in item;
+  const srcs = [item.src, ...("oldSrcs" in item ? item.oldSrcs : [])];
+  const titles = [item.alt, ...(isSeed ? item.oldTitles : [])];
+  const update = `UPDATE portfolio SET src = ${sql(item.src)}, title = ${sql(item.title)}, category = ${sql(item.category)}, description = ${sql(item.description)}
+  WHERE src IN (${sqlList(srcs)}) AND title IN (${sqlList(titles)});`;
+  if (isSeed) return [update];
+  return [
+    update,
+    `INSERT INTO portfolio (title, category, src, description, featured)
   SELECT ${sql(item.title)}, ${sql(item.category)}, ${sql(item.src)}, ${sql(item.description)}, ${sql(item.featured)}
-  WHERE NOT EXISTS (SELECT 1 FROM portfolio WHERE src = ${sql(item.src)});`;
+  WHERE NOT EXISTS (SELECT 1 FROM portfolio WHERE src = ${sql(item.src)});`,
+  ];
 }
 
 export const CONTENT_SQL = [
-  ...PORTFOLIO_ITEMS.map(portfolioStatement),
+  "ALTER TABLE portfolio DROP CONSTRAINT IF EXISTS portfolio_category_check;",
+  ...PORTFOLIO_ITEMS.flatMap(portfolioStatements),
+  ...RENAMED_CATEGORIES.map(
+    ([from, to]) => `UPDATE portfolio SET category = ${sql(to)} WHERE category = ${sql(from)};`
+  ),
+  `ALTER TABLE portfolio ADD CONSTRAINT portfolio_category_check CHECK (category IN (${sqlList(PORTFOLIO_CATEGORIES)}));`,
   ...RENAMED_IMAGES.flatMap(([from, to]) => [
     `UPDATE portfolio SET src = ${sql(to)} WHERE src = ${sql(from)};`,
     `UPDATE services SET image = ${sql(to)} WHERE image = ${sql(from)};`,
@@ -62,6 +90,11 @@ export const CONTENT_SQL = [
   `DELETE FROM portfolio WHERE src IN (${sqlList(REMOVED_PHOTOS)});`,
   ...REPLACED_SERVICE_IMAGES.map(
     ([from, to]) => `UPDATE services SET image = ${sql(to)} WHERE image = ${sql(from)};`
+  ),
+  ...DEFAULT_SERVICES.map(
+    ({ id, title, image, description }) =>
+      `UPDATE services SET title = ${sql(title)}, image = ${sql(image)}, description = ${sql(description)}
+  WHERE id = ${sql(id)} AND title = ${sql(OLD_SERVICE_TITLES[id])};`
   ),
   `UPDATE settings SET phone = ${sql(STUDIO_PHONE)} WHERE phone = ${sql(SEED_PHONE)};`,
   `UPDATE settings SET whatsapp = ${sql(STUDIO_PHONE)} WHERE whatsapp = ${sql(SEED_WHATSAPP)};`,
