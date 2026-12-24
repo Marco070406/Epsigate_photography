@@ -5,7 +5,7 @@
  * invalidate() in cache.ts), so the next visit gets a page with the new content.
  */
 import { DEFAULT_PORTFOLIO } from "@/lib/portfolio-data";
-import { DEFAULT_CLIENTS, DEFAULT_SERVICES, DEFAULT_SETTINGS } from "@/lib/site-data";
+import { DEFAULT_CLIENTS, DEFAULT_SERVICES, DEFAULT_SETTINGS, isPhoneComplete } from "@/lib/site-data";
 import type { ClientLogo, PortfolioItem, ServiceItem } from "@/lib/types";
 import { cachedClients, cachedPortfolio, cachedServices, cachedSettings } from "./cache";
 import { getClients } from "./clients";
@@ -42,5 +42,7 @@ export const siteServices = (): Promise<ServiceItem[]> =>
 export const siteClients = (): Promise<ClientLogo[]> => read(cachedClients, getClients, DEFAULT_CLIENTS);
 
 export async function siteSettings(): Promise<PublicSettings> {
-  return { ...DEFAULT_SETTINGS, ...(await read<Partial<PublicSettings>>(cachedSettings, getSiteSettings, DEFAULT_SETTINGS)) };
+  const settings = { ...DEFAULT_SETTINGS, ...(await read<Partial<PublicSettings>>(cachedSettings, getSiteSettings, DEFAULT_SETTINGS)) };
+  // Without a usable WhatsApp number, the buttons open the studio's phone number
+  return isPhoneComplete(settings.whatsapp) ? settings : { ...settings, whatsapp: settings.phone };
 }

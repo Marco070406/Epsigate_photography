@@ -147,6 +147,13 @@ export const DEFAULT_CLIENTS: ClientLogo[] = [
   { name: "Mother Charity Orphelinat", src: "/logos/mother-charity.webp", width: 89, height: 92 },
 ].map((client, index) => ({ id: index + 1, ...client }));
 
+/** Togolese numbers have 8 digits, without the country code. */
+const MIN_PHONE_DIGITS = 8;
+
+export function isPhoneComplete(number: string): boolean {
+  return number.replace(/[^0-9]/g, "").length >= MIN_PHONE_DIGITS;
+}
+
 /** wa.me only accepts digits. */
 export function whatsappUrl(number: string): string {
   return `https://wa.me/${number.replace(/[^0-9]/g, "")}`;

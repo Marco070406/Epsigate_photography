@@ -16,8 +16,8 @@ interface SettingField {
 
 /** Only the details shown on the site. */
 const FIELDS: SettingField[] = [
-  { key: "phone", label: "Téléphone", maxLength: 100 },
-  { key: "whatsapp", label: "WhatsApp", maxLength: 50, hint: "Avec l'indicatif, par exemple +228." },
+  { key: "phone", label: "Téléphone", maxLength: 100, hint: "Affiché en bas de toutes les pages et sur la page Contact." },
+  { key: "whatsapp", label: "WhatsApp", maxLength: 50, hint: "Ouvert par les boutons WhatsApp. Avec l'indicatif +228. Laissez vide pour utiliser le téléphone." },
   { key: "email", label: "Email", type: "email", maxLength: 255 },
   { key: "address", label: "Adresse" },
   { key: "zone", label: "Zone d'intervention" },
