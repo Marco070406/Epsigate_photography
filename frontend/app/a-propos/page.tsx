@@ -15,6 +15,7 @@ const FIELD_PHOTOS = [
   { src: "/equipe-3.jpg", alt: "Photographe en reportage devant une voiture officielle" },
   { src: "/equipe-4.jpg", alt: "Mawusse K. Felegnan, un genou à terre, en pleine prise de vue" },
   { src: "/equipe-5.jpg", alt: "Photographe casqué sur un chantier" },
+  { src: "/equipe-6.jpg", alt: "Photographe en costume filmant un panneau NewDeal" },
 ];
 
 export default function AboutPage() {

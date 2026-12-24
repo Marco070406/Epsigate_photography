@@ -10,12 +10,19 @@ import {
 import { flushSync } from "react-dom";
 import Photo from "./Photo";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
-import { PORTFOLIO_CATEGORIES, type Category } from "@/lib/types";
+import { PORTFOLIO_CATEGORIES, type Category, type PortfolioItem } from "@/lib/types";
 import { imageProps } from "@/lib/api";
-import { DEFAULT_PORTFOLIO, photoAlt, photoRatio } from "@/lib/portfolio-data";
+import { DEFAULT_PORTFOLIO, photoAlt } from "@/lib/portfolio-data";
+import { isSmallPhoto, maxViewerWidth, thumbnailRatio } from "@/lib/photos";
 import { useApiData } from "@/lib/useApiData";
 
 const CATEGORIES: Category[] = ["Tous", ...PORTFOLIO_CATEGORIES];
+
+const PRIORITY_PHOTOS = 3;
+/** Photos shown at first, then added by each click on the button */
+const BATCH_SIZE = 30;
+const LARGE_SIZES = "(max-width: 640px) 94vw, (max-width: 1100px) 50vw, 34vw";
+const SMALL_SIZES = "(max-width: 640px) 50vw, 380px";
 
 /** view-transition-name shared by a thumbnail and its enlarged version */
 const ACTIVE_PHOTO = "active-photo";
@@ -43,11 +50,16 @@ interface GalleryProps {
 export default function Gallery({ initialCategory }: GalleryProps) {
   const items = useApiData("/portfolio", DEFAULT_PORTFOLIO);
   const [category, setCategory] = useState(initialCategory);
+  const [shownCount, setShownCount] = useState(BATCH_SIZE);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
-  const gridRef = useRef<HTMLUListElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
-  const photos = category === "Tous" ? items : items.filter((item) => item.category === category);
+  const chosen = category === "Tous" ? items : items.filter((item) => item.category === category);
+  const large = chosen.filter((item) => !isSmallPhoto(item.src));
+  const small = chosen.filter((item) => isSmallPhoto(item.src));
+  // Small photos come last, in lower rows where they stay sharp
+  const photos = [...large, ...small];
   const current = openIndex === null ? null : photos[openIndex];
   const isOpen = Boolean(current);
 
@@ -65,11 +77,20 @@ export default function Gallery({ initialCategory }: GalleryProps) {
     const grid = gridRef.current;
     grid?.classList.add("is-sorting");
     withTransition(
-      () => setCategory(next),
+      () => {
+        setCategory(next);
+        setShownCount(BATCH_SIZE);
+      },
       () => grid?.classList.remove("is-sorting")
     );
     const query = next === "Tous" ? "" : `?categorie=${encodeURIComponent(next)}`;
     window.history.replaceState(null, "", `/portfolio${query}`);
+  };
+
+  const showMore = () => {
+    flushSync(() => setShownCount((count) => count + BATCH_SIZE));
+    // Keyboard and screen reader users carry on from the first new photo
+    thumbnailAt(shownCount)?.focus({ preventScroll: true });
   };
 
   const openPhoto = (index: number) => {
@@ -103,6 +124,33 @@ export default function Gallery({ initialCategory }: GalleryProps) {
     if (event.key === "ArrowLeft") step(-1);
   };
 
+  const renderPhoto = (item: PortfolioItem, index: number) => (
+    <li
+      // Same key before and after the API answers: photos are not loaded twice
+      key={`${item.src} ${item.title}`}
+      className="gallery-item"
+      style={
+        { "--ratio": thumbnailRatio(item.src), "--photo-name": `photo-${item.id}` } as CSSProperties
+      }
+    >
+      <button
+        type="button"
+        className="photo-button"
+        onClick={() => openPhoto(index)}
+        aria-label={`Agrandir : ${photoAlt(item)}`}
+      >
+        <Photo
+          {...imageProps(item.src)}
+          alt=""
+          fill
+          sizes={isSmallPhoto(item.src) ? SMALL_SIZES : LARGE_SIZES}
+          priority={index < PRIORITY_PHOTOS}
+        />
+        <span className="photo-title">{item.title}</span>
+      </button>
+    </li>
+  );
+
   return (
     <>
       <div className="gallery-filters" role="group" aria-label="Filtrer les photos">
@@ -125,34 +173,29 @@ export default function Gallery({ initialCategory }: GalleryProps) {
         </p>
       )}
 
-      <ul className="gallery" ref={gridRef}>
-        {photos.map((item, index) => (
-          <li
-            // Same key before and after the API answers: photos are not loaded twice
-            key={`${item.src} ${item.title}`}
-            className="gallery-item"
-            style={
-              { "--ratio": photoRatio(item.src), "--photo-name": `photo-${item.id}` } as CSSProperties
-            }
-          >
-            <button
-              type="button"
-              className="photo-button"
-              onClick={() => openPhoto(index)}
-              aria-label={`Agrandir : ${photoAlt(item)}`}
-            >
-              <Photo
-                {...imageProps(item.src)}
-                alt=""
-                fill
-                sizes="(max-width: 640px) 94vw, (max-width: 1100px) 50vw, 34vw"
-                priority={index < 3}
-              />
-              <span className="photo-title">{item.title}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
+      <div ref={gridRef}>
+        {large.length > 0 && (
+          <ul className="gallery">{large.slice(0, shownCount).map(renderPhoto)}</ul>
+        )}
+        {shownCount > large.length && small.length > 0 && (
+          <ul className="gallery is-small">
+            {small
+              .slice(0, shownCount - large.length)
+              .map((item, index) => renderPhoto(item, large.length + index))}
+          </ul>
+        )}
+      </div>
+
+      {shownCount < photos.length && (
+        <div className="gallery-more">
+          <button type="button" className="btn btn-primary" onClick={showMore}>
+            Voir plus de photos
+          </button>
+          <p>
+            {shownCount} photos sur {photos.length}
+          </p>
+        </div>
+      )}
 
       <dialog
         ref={dialogRef}
@@ -167,7 +210,7 @@ export default function Gallery({ initialCategory }: GalleryProps) {
       >
         {current && (
           <>
-            <div className="viewer-photo">
+            <div className="viewer-photo" style={{ maxWidth: maxViewerWidth(current.src) }}>
               <Photo
                 key={current.id}
                 {...imageProps(current.src)}

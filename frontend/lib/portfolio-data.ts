@@ -1,3 +1,4 @@
+import { MORE_PORTFOLIO_ITEMS } from "@/lib/portfolio-more";
 import type { PortfolioItem } from "@/lib/types";
 
 /**
@@ -52,15 +53,20 @@ export const PORTFOLIO_ITEMS = [
 export const DEFAULT_PORTFOLIO: PortfolioItem[] = [
   ...PORTFOLIO_ITEMS.filter((item) => !("oldTitles" in item)),
   ...PORTFOLIO_ITEMS.filter((item) => "oldTitles" in item),
+  ...MORE_PORTFOLIO_ITEMS.map((item) => ({ ...item, featured: false })),
 ].map(
   ({ src, title, category, description, featured }, index) => ({
     id: index + 1, src, title, category, description, featured,
   })
 );
 
+const ALT_TEXTS = new Map<string, string>(
+  [...PORTFOLIO_ITEMS, ...MORE_PORTFOLIO_ITEMS].map(({ src, alt }) => [src, alt])
+);
+
 /** What the photo shows; its title (often a chapter name) for photos added in the admin. */
 export function photoAlt({ src, title }: Pick<PortfolioItem, "src" | "title">): string {
-  return PORTFOLIO_ITEMS.find((item) => item.src === src)?.alt ?? title;
+  return ALT_TEXTS.get(src) ?? title;
 }
 
 /** Photos that are not in the PDF portfolios: the migration takes them off the site. */
@@ -81,51 +87,3 @@ export const REMOVED_PHOTOS = [
   "/portrait-wax.jpg",
   "/portrait.jpg",
 ] as const;
-
-/** Width / height of the photos in /public: the gallery reserves their exact space. */
-const PHOTO_RATIOS: Record<string, number> = {
-  "/arbre-solitaire.jpg": 1.394,
-  "/avocat.jpg": 0.800,
-  "/ballet-scene.jpg": 0.789,
-  "/barman.jpg": 1.597,
-  "/burger.jpg": 1.505,
-  "/collier-ambre.jpg": 0.780,
-  "/crepuscule.jpg": 0.803,
-  "/diplomes.jpg": 1.537,
-  "/duo-podium.jpg": 1.452,
-  "/enfants-cortege.jpg": 1.349,
-  "/fete-rue.jpg": 1.484,
-  "/gateau-anniversaire.jpg": 1.514,
-  "/panier-fruits.jpg": 1.352,
-  "/piscine.jpg": 0.669,
-  "/saut-tresses.jpg": 1.280,
-  "/table-fete.jpg": 1.511,
-  "/tradi-blanc.jpg": 0.797,
-  "/tradi-bleu.jpg": 0.810,
-  "/trois-hommes.jpg": 1.285,
-  "/argile.jpg": 0.744,
-  "/chanteur.jpg": 1.560,
-  "/cocktail.jpg": 0.744,
-  "/coiffe-doree.jpg": 0.741,
-  "/concert-scene.jpg": 0.801,
-  "/danse-rouge.jpg": 0.986,
-  "/defile-raye.jpg": 0.602,
-  "/foulard.jpg": 0.823,
-  "/four-pizza.jpg": 1.613,
-  "/jarres.jpg": 0.765,
-  "/portrait-afro.jpg": 0.745,
-  "/portrait-executif.jpg": 0.828,
-  "/reine-podium.jpg": 1.018,
-  "/robe-wax.jpg": 0.763,
-  "/signature-partenariat.jpg": 1.506,
-  "/togo-independance.jpg": 1.000,
-  "/tradi-pourpre.jpg": 0.831,
-  "/mariee-voile.jpg": 1.462,
-  "/mariage-oshakati.jpg": 0.819,
-};
-
-const DEFAULT_RATIO = 0.8;
-
-export function photoRatio(src: string): number {
-  return PHOTO_RATIOS[src] ?? DEFAULT_RATIO;
-}

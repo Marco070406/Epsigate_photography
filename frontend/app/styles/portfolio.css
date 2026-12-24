@@ -1,4 +1,4 @@
-/* ===== GALLERY: justified rows, every photo in its own proportions ===== */
+/* ===== GALLERY: justified rows, photos in their own proportions ===== */
 .gallery-section {
   padding: 0 var(--gutter);
 }
@@ -48,7 +48,7 @@
 }
 
 .gallery {
-  --row-height: clamp(230px, 27vw, 460px);
+  --row-height: clamp(220px, 22vw, 400px);
   list-style: none;
   display: flex;
   flex-wrap: wrap;
@@ -64,10 +64,28 @@
 .gallery-item {
   flex: var(--ratio) 1 calc(var(--ratio) * var(--row-height));
   aspect-ratio: var(--ratio);
-  max-width: calc(var(--ratio) * var(--row-height) * 1.7);
+  max-width: calc(var(--ratio) * var(--row-height) * 1.8);
 }
 
-.gallery.is-sorting .gallery-item {
+.gallery-more {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding-top: 40px;
+  color: var(--text-secondary);
+}
+
+/* Photos too small for the large rows */
+.gallery.is-small {
+  --row-height: clamp(170px, 17vw, 270px);
+  margin-top: 8px;
+}
+
+.gallery.is-small .gallery-item {
+  max-width: calc(var(--ratio) * var(--row-height) * 1.55);
+}
+
+.is-sorting .gallery-item {
   view-transition-name: var(--photo-name);
 }
 
@@ -120,6 +138,11 @@
     --row-height: 210px;
     gap: 6px;
   }
+
+  .gallery.is-small {
+    --row-height: 150px;
+    margin-top: 6px;
+  }
 }
 
 /* ===== VIEWER ===== */
@@ -150,7 +173,8 @@ html:has(.viewer[open]) {
 .viewer-photo {
   position: relative;
   min-height: 0;
-  margin: 20px 20px 0;
+  width: calc(100% - 40px);
+  margin: 20px auto 0;
 }
 
 .viewer-photo img {

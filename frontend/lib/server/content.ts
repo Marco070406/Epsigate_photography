@@ -6,11 +6,12 @@
  */
 
 import { PORTFOLIO_ITEMS, REMOVED_PHOTOS } from "@/lib/portfolio-data";
+import { MORE_PORTFOLIO_ITEMS } from "@/lib/portfolio-more";
 import { DEFAULT_SERVICES } from "@/lib/site-data";
 import { PORTFOLIO_CATEGORIES } from "@/lib/types";
 
 /** Bump when CONTENT_SQL changes: migrate.ts re-runs the migration once per version. */
-export const CONTENT_VERSION = "content-2026-12-mots-pdf-4";
+export const CONTENT_VERSION = "content-2026-12-toutes-photos-5";
 
 /** Studio details from its Google Maps listing. */
 export const STUDIO_PHONE = "+228 90 78 29 22";
@@ -76,6 +77,15 @@ function portfolioStatements(item: (typeof PORTFOLIO_ITEMS)[number]): string[] {
   ];
 }
 
+/** The site lists the newest photos first: this date keeps the added ones after the others. */
+const ADDED_PHOTOS_DATE = "2020-01-01";
+
+function addedPhotoStatement(item: (typeof MORE_PORTFOLIO_ITEMS)[number]): string {
+  return `INSERT INTO portfolio (title, category, src, description, featured, created_at)
+  SELECT ${sql(item.title)}, ${sql(item.category)}, ${sql(item.src)}, ${sql(item.description)}, false, ${sql(ADDED_PHOTOS_DATE)}
+  WHERE NOT EXISTS (SELECT 1 FROM portfolio WHERE src = ${sql(item.src)});`;
+}
+
 export const CONTENT_SQL = [
   "ALTER TABLE portfolio DROP CONSTRAINT IF EXISTS portfolio_category_check;",
   ...PORTFOLIO_ITEMS.flatMap(portfolioStatements),
@@ -83,6 +93,7 @@ export const CONTENT_SQL = [
     ([from, to]) => `UPDATE portfolio SET category = ${sql(to)} WHERE category = ${sql(from)};`
   ),
   `ALTER TABLE portfolio ADD CONSTRAINT portfolio_category_check CHECK (category IN (${sqlList(PORTFOLIO_CATEGORIES)}));`,
+  ...MORE_PORTFOLIO_ITEMS.map(addedPhotoStatement),
   ...RENAMED_IMAGES.flatMap(([from, to]) => [
     `UPDATE portfolio SET src = ${sql(to)} WHERE src = ${sql(from)};`,
     `UPDATE services SET image = ${sql(to)} WHERE image = ${sql(from)};`,

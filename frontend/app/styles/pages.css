@@ -115,7 +115,8 @@
   flex-grow: 1.35;
 }
 
-.field-photo:nth-child(3) {
+.field-photo:nth-child(3),
+.field-photo:nth-child(6) {
   flex-grow: 1.85;
   aspect-ratio: 1.08;
 }
@@ -136,7 +137,8 @@
     scroll-snap-align: center;
   }
 
-  .field-photo:nth-child(3) {
+  .field-photo:nth-child(3),
+  .field-photo:nth-child(6) {
     flex-basis: 78vw;
   }
 }

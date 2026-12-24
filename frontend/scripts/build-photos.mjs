@@ -1,6 +1,6 @@
 /**
  * Prepares the photos of /public for the web: light WebP copies in several
- * widths (public/photos) and a tiny blurred preview (lib/photo-manifest.json).
+ * widths (public/photos), their size and a tiny blurred preview (lib/photo-manifest.json).
  * Run `npm run photos` after adding or replacing a photo in /public.
  */
 import { createHash } from "node:crypto";
@@ -19,7 +19,7 @@ async function buildPhoto(file) {
   // The hash changes with the photo or the settings: browsers can cache for good
   const hash = createHash("sha256").update(source).update(`${WIDTHS}${QUALITY}`).digest("hex").slice(0, 8);
   const base = `${file.replace(/\.jpg$/, "")}.${hash}`;
-  const { width: original } = await sharp(source).metadata();
+  const { width: original, height } = await sharp(source).metadata();
   const widths = [...WIDTHS.filter((width) => width < original), Math.min(original, WIDTHS.at(-1))];
 
   await Promise.all(
@@ -28,7 +28,7 @@ async function buildPhoto(file) {
     )
   );
   const preview = await sharp(source).resize({ width: PREVIEW_WIDTH }).webp({ quality: 40 }).toBuffer();
-  return [`/${file}`, { base, widths: [...new Set(widths)], blur: `data:image/webp;base64,${preview.toString("base64")}` }];
+  return [`/${file}`, { base, width: original, height, widths: [...new Set(widths)], blur: `data:image/webp;base64,${preview.toString("base64")}` }];
 }
 
 await rm(OUTPUT, { recursive: true, force: true });
