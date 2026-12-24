@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent } from "react";
 import Photo from "./Photo";
 import Link from "next/link";
 import type { Category } from "@/lib/types";
@@ -23,13 +23,29 @@ const DOORS: Door[] = [
 ];
 
 const INITIAL_DOOR = 2;
+const NEXT_DOOR_MS = 3500;
 
 /**
- * The studio's worlds as five doors standing ajar: pointing at one, focusing it
- * or tapping it opens it; an open door leads to its photos.
+ * The studio's worlds as five doors standing ajar. They open one after the
+ * other by themselves; pointing at one, focusing it or tapping it opens it, and
+ * the round waits while the mouse or the keyboard is on them. An open door
+ * leads to its photos.
  */
 export default function Doors() {
   const [open, setOpen] = useState(INITIAL_DOOR);
+  const [held, setHeld] = useState(false);
+  const doorsRef = useRef<HTMLElement>(null);
+
+  // Restarts at each opening, so a door opened by hand stays its full time
+  useEffect(() => {
+    if (held) return;
+    const timer = setInterval(() => {
+      const isOnScreen = (doorsRef.current?.getBoundingClientRect().bottom ?? 0) > 0;
+      if (isOnScreen && !document.hidden) setOpen((open + 1) % DOORS.length);
+    }, NEXT_DOOR_MS);
+    return () => clearInterval(timer);
+  }, [open, held]);
+
   // On touch screens the first tap only opens the door
   const tapOpensDoor = useRef(false);
 
@@ -45,7 +61,15 @@ export default function Doors() {
   };
 
   return (
-    <nav className="doors" aria-label="Portfolio par univers">
+    <nav
+      ref={doorsRef}
+      className="doors"
+      aria-label="Portfolio par univers"
+      onPointerEnter={(event) => event.pointerType === "mouse" && setHeld(true)}
+      onPointerLeave={() => setHeld(false)}
+      onFocus={(event) => event.target.matches(":focus-visible") && setHeld(true)}
+      onBlur={() => setHeld(false)}
+    >
       {DOORS.map((door, index) => (
         <Link
           key={door.category}
