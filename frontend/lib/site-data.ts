@@ -126,9 +126,6 @@ export const DEFAULT_SETTINGS = {
   googleMapsLink: "https://maps.app.goo.gl/3oND2H3hZHEffikQ8",
 };
 
-export const INSTAGRAM_URL = "https://www.instagram.com/epsigate_photography";
-export const FACEBOOK_URL = "https://www.facebook.com/TheGate09";
-
 /** References listed in the studio's own portfolio: they fill the database, then the admin manages them. */
 export const DEFAULT_CLIENTS: ClientLogo[] = [
   { name: "Présidence de la République togolaise", src: "/logos/presidence-togo.webp", width: 79, height: 92 },

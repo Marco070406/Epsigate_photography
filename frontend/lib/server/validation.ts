@@ -7,6 +7,11 @@ export function cleanList(value: unknown): string[] {
   return Array.isArray(value) ? value.map((a) => String(a).trim()).filter(Boolean) : [];
 }
 
+/** Address of an image: a file of the site, or one on https. */
+export function isImageAddress(src: string): boolean {
+  return /^(\/(?!\/)|https:\/\/)\S+$/.test(src);
+}
+
 /** Largest display size of a client logo, in CSS pixels (see logoSize in lib/logos.ts). */
 const MAX_LOGO_SIDE = 400;
 
@@ -15,6 +20,6 @@ export function parseLogo(body: Record<string, unknown>): { src: string; width: 
   const src = String(body.src ?? "").trim();
   const [width, height] = [Number(body.width), Number(body.height)];
   const isSide = (side: number) => Number.isInteger(side) && side > 0 && side <= MAX_LOGO_SIDE;
-  if (!/^(\/(?!\/)|https:\/\/)/.test(src) || !isSide(width) || !isSide(height)) return null;
+  if (!isImageAddress(src) || !isSide(width) || !isSide(height)) return null;
   return { src, width, height };
 }

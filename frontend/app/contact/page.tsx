@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ContactDetails, StudioMap } from "./ContactDetails";
 import ContactForm from "./ContactForm";
-import { siteServices } from "@/lib/server/site-content";
+import { siteServices, siteTexts } from "@/lib/server/site-content";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
@@ -12,13 +12,14 @@ export const metadata: Metadata = {
 };
 
 export default async function ContactPage() {
-  const services = (await siteServices()).map(({ id, title }) => ({ id, title }));
+  const [allServices, texts] = await Promise.all([siteServices(), siteTexts()]);
+  const services = allServices.map(({ id, title }) => ({ id, title }));
 
   return (
     <>
       <section className="container page-intro">
         <h1 className="display-1">Contact</h1>
-        <p>Pour vos projets vidéos, nous sommes aussi disponibles.</p>
+        {texts.bandText && <p>{texts.bandText}</p>}
       </section>
       <section className="container contact-layout">
         <div className="contact-form">

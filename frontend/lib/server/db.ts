@@ -216,12 +216,20 @@ export async function deletePortfolioItem(id: number): Promise<boolean> {
 const ORIGINAL_SERVICE_IDS = DEFAULT_SERVICES.map((service) => service.id);
 
 export async function getServices(): Promise<ServiceItem[]> {
-  // The original services share one creation date: list them in a fixed order
+  // The order chosen in the admin, new services last. Before any choice, the original
+  // services share one creation date: list them in a fixed order. to_jsonb: a build
+  // can read a database that does not have the position column yet.
   const rows = await query(
-    "SELECT * FROM services ORDER BY created_at, array_position($1::text[], id::text), id",
+    "SELECT * FROM services ORDER BY (to_jsonb(services)->>'position')::int NULLS LAST, created_at, array_position($1::text[], id::text), id",
     [ORIGINAL_SERVICE_IDS]
   );
   return rows.map(mapService);
+}
+
+/** Services left out of `ids` (added meanwhile) go last. */
+export async function orderServices(ids: string[]): Promise<ServiceItem[]> {
+  await query("UPDATE services SET position = array_position($1::text[], id::text)", [ids]);
+  return getServices();
 }
 
 export async function addService(

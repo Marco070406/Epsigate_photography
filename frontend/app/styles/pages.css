@@ -102,11 +102,14 @@
 .field-photos {
   display: flex;
   align-items: center;
+  justify-content: center;
 }
 
 .field-photo {
   position: relative;
   flex: 1 1 0;
+  /* Keeps the usual size when there are few photos */
+  max-width: 34vw;
   aspect-ratio: 0.72;
 }
 
@@ -127,6 +130,7 @@
 
 @media (max-width: 760px) {
   .field-photos {
+    justify-content: flex-start;
     overflow-x: auto;
     scroll-snap-type: x proximity;
     scrollbar-width: none;
@@ -134,6 +138,7 @@
 
   .field-photo {
     flex: 0 0 52vw;
+    max-width: none;
     scroll-snap-align: center;
   }
 

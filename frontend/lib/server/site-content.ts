@@ -7,9 +7,11 @@
 import { DEFAULT_PORTFOLIO } from "@/lib/portfolio-data";
 import { DEFAULT_CLIENTS, DEFAULT_SERVICES, DEFAULT_SETTINGS, isPhoneComplete } from "@/lib/site-data";
 import type { ClientLogo, PortfolioItem, ServiceItem } from "@/lib/types";
-import { cachedClients, cachedPortfolio, cachedServices, cachedSettings } from "./cache";
+import { DEFAULT_SITE_TEXTS, type SiteTexts } from "@/lib/site-texts";
+import { cachedClients, cachedPortfolio, cachedServices, cachedSettings, cachedTexts } from "./cache";
 import { getClients } from "./clients";
 import { getPortfolio, getServices, getSiteSettings } from "./db";
+import { getSiteTexts } from "./texts";
 
 export type PublicSettings = typeof DEFAULT_SETTINGS;
 
@@ -40,6 +42,8 @@ export const siteServices = (): Promise<ServiceItem[]> =>
   read(cachedServices, getServices, DEFAULT_SERVICES);
 
 export const siteClients = (): Promise<ClientLogo[]> => read(cachedClients, getClients, DEFAULT_CLIENTS);
+
+export const siteTexts = (): Promise<SiteTexts> => read(cachedTexts, getSiteTexts, DEFAULT_SITE_TEXTS);
 
 export async function siteSettings(): Promise<PublicSettings> {
   const settings = { ...DEFAULT_SETTINGS, ...(await read<Partial<PublicSettings>>(cachedSettings, getSiteSettings, DEFAULT_SETTINGS)) };

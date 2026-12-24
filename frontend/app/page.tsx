@@ -8,7 +8,7 @@ import ContactBand from "./components/ContactBand";
 import { imageProps } from "@/lib/api";
 import { homePhoto } from "@/lib/home-photos";
 import { photoAlt } from "@/lib/portfolio-data";
-import { sitePortfolio, siteServices } from "@/lib/server/site-content";
+import { sitePortfolio, siteServices, siteTexts } from "@/lib/server/site-content";
 import type { Category } from "@/lib/types";
 import ClientLogos from "./components/ClientLogos";
 
@@ -41,7 +41,7 @@ const SELECTION: { slot: string; src: string; width: number; height: number; cat
 ];
 
 export default async function Home() {
-  const [photos, services] = await Promise.all([sitePortfolio(), siteServices()]);
+  const [photos, services, texts] = await Promise.all([sitePortfolio(), siteServices(), siteTexts()]);
 
   const doors = DOORS.flatMap(({ category, label, src, focus }): Door[] => {
     const photo = homePhoto(photos, category, src);
@@ -59,12 +59,9 @@ export default async function Home() {
     <>
       <section className="hero" id="hero">
         <div className="container hero-text">
-          <h1 className="display-1">Vivez l’instant présent.</h1>
+          <h1 className="display-1">{texts.homeTitle}</h1>
           <div className="hero-side">
-            <p>
-              Découvrez mon univers visuel, où chaque image est une histoire à raconter, et
-              laissez-vous emporter par la beauté et l’émotion qui se dégagent de mes photos.
-            </p>
+            <p>{texts.homeIntro}</p>
             <Link href="/contact" className="btn btn-primary" id="hero-cta-book">
               Réserver une séance
             </Link>
@@ -77,20 +74,16 @@ export default async function Home() {
         <div className="container lens-inner">
           <div className="lens-photo">
             <Photo
-              src="/photographe.jpg"
-              alt="Mawusse K. Felegnan, un genou à terre, l'œil dans le viseur"
+              {...imageProps(texts.photographerPhoto)}
+              alt={texts.photographerName}
               width={743}
               height={743}
               sizes="(max-width: 900px) 86vw, 42vw"
             />
           </div>
           <div className="lens-text">
-            <blockquote>
-              Mon appareil photo est mon outil de storytelling. En tant que photographe, je voyage
-              à travers les événements, les entreprises et les visages pour capturer les moments
-              qui inspirent et qui marquent.
-            </blockquote>
-            <p className="lens-name">Mawusse K. Felegnan</p>
+            <blockquote>{texts.homeQuote}</blockquote>
+            <p className="lens-name">{texts.photographerName}</p>
             <Link href="/a-propos" className="text-link">
               Découvrir le studio
             </Link>

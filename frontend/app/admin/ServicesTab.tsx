@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Pencil, Plus, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUp, Pencil, Plus, Trash2 } from "lucide-react";
 import Photo from "../components/Photo";
 import { imageProps } from "@/lib/api";
 import type { PortfolioItem, ServiceItem } from "@/lib/types";
@@ -10,7 +10,7 @@ import { useAdmin, useSubmit } from "./AdminContext";
 import { FormEnd, TextField } from "./fields";
 import ImageField from "./ImageField";
 import Modal from "./Modal";
-import type { TabProps } from "./shared";
+import { moveItem, type TabProps } from "./shared";
 
 interface ServicesTabProps extends TabProps<ServiceItem> {
   photos: PortfolioItem[];
@@ -19,6 +19,7 @@ interface ServicesTabProps extends TabProps<ServiceItem> {
 export default function ServicesTab({ items, setItems, photos }: ServicesTabProps) {
   const { notify, confirm, handleError } = useAdmin();
   const [editing, setEditing] = useState<ServiceItem | "new" | null>(null);
+  const [moving, setMoving] = useState(false);
 
   const remove = async (service: ServiceItem) => {
     if (!(await confirm(`Supprimer le service « ${service.title} » ? Cette action est définitive.`))) return;
@@ -28,6 +29,19 @@ export default function ServicesTab({ items, setItems, photos }: ServicesTabProp
       notify("Service supprimé.");
     } catch (error) {
       handleError(error);
+    }
+  };
+
+  const move = async (index: number, step: -1 | 1) => {
+    const ids = moveItem(items, index, step).map(({ id }) => id);
+    setMoving(true);
+    try {
+      setItems(await adminFetch<ServiceItem[]>("/services/order", { method: "PUT", body: { ids } }));
+      notify("Ordre enregistré.");
+    } catch (error) {
+      handleError(error);
+    } finally {
+      setMoving(false);
     }
   };
 
@@ -48,8 +62,9 @@ export default function ServicesTab({ items, setItems, photos }: ServicesTabProp
           <Plus size={18} aria-hidden="true" /> Ajouter un service
         </button>
       </div>
+      <p className="admin-count">Dans l&apos;ordre du site.</p>
       <ul className="admin-list">
-        {items.map((service) => (
+        {items.map((service, index) => (
           <li key={service.id}>
             <div className="admin-thumb">
               <Photo {...imageProps(service.image)} alt="" fill sizes="120px" />
@@ -64,6 +79,12 @@ export default function ServicesTab({ items, setItems, photos }: ServicesTabProp
               </p>
             </div>
             <div className="admin-row-actions">
+              <button type="button" className="admin-icon-btn" title="Monter" aria-label={`Monter ${service.title}`} disabled={moving || index === 0} onClick={() => move(index, -1)}>
+                <ArrowUp size={18} />
+              </button>
+              <button type="button" className="admin-icon-btn" title="Descendre" aria-label={`Descendre ${service.title}`} disabled={moving || index === items.length - 1} onClick={() => move(index, 1)}>
+                <ArrowDown size={18} />
+              </button>
               <button type="button" className="admin-icon-btn" title="Modifier" aria-label={`Modifier ${service.title}`} onClick={() => setEditing(service)}>
                 <Pencil size={18} />
               </button>

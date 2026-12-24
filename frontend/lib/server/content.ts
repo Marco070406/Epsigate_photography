@@ -12,7 +12,7 @@ import { DEFAULT_CLIENTS, DEFAULT_SERVICES } from "@/lib/site-data";
 import { PORTFOLIO_CATEGORIES } from "@/lib/types";
 
 /** Bump when CONTENT_SQL changes: migrate.ts re-runs the migration once per version. */
-export const CONTENT_VERSION = "content-2026-12-textes-9";
+export const CONTENT_VERSION = "content-2026-12-pages-10";
 
 /** Studio details from its Google Maps listing. */
 export const STUDIO_PHONE = "+228 90 78 29 22";

@@ -1,18 +1,18 @@
 import Link from "next/link";
 import { whatsappUrl } from "@/lib/site-data";
-import { siteSettings } from "@/lib/server/site-content";
+import { siteSettings, siteTexts } from "@/lib/server/site-content";
 import { WhatsAppIcon } from "./Icons";
 
 /** Closing invitation shared by every public page. */
 export default async function ContactBand() {
-  const settings = await siteSettings();
+  const [settings, texts] = await Promise.all([siteSettings(), siteTexts()]);
 
   return (
     <section className="contact-band">
       <div className="container contact-band-inner">
-        <h2 className="display-2">Retrouvez-nous</h2>
+        <h2 className="display-2">{texts.bandTitle}</h2>
         <div className="contact-band-side">
-          <p>Pour vos projets vidéos, nous sommes aussi disponibles.</p>
+          {texts.bandText && <p>{texts.bandText}</p>}
           <div className="btn-row">
             <Link href="/contact" className="btn btn-primary">
               Demander un devis

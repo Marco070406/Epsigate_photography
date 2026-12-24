@@ -6,7 +6,7 @@ import ThemeProvider, { themeInitScript } from "./components/ThemeProvider";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import { SITE_URL } from "@/lib/seo";
-import { siteSettings } from "@/lib/server/site-content";
+import { siteSettings, siteTexts } from "@/lib/server/site-content";
 
 /** Longest time, in seconds, a page can stay behind the database (see site-content.ts). */
 export const revalidate = 60;
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
-  const settings = await siteSettings();
+  const [settings, texts] = await Promise.all([siteSettings(), siteTexts()]);
 
   return (
     <html
@@ -57,7 +57,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <ThemeProvider>
           <Header />
           <main className="main-content">{children}</main>
-          <Footer settings={settings} />
+          <Footer settings={settings} facebookUrl={texts.facebookUrl} instagramUrl={texts.instagramUrl} />
         </ThemeProvider>
       </body>
     </html>

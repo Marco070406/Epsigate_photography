@@ -73,6 +73,12 @@ CREATE TABLE IF NOT EXISTS settings (
   google_maps_link TEXT         DEFAULT ''
 );
 
+-- Texts and photos of the pages changed in the admin (single row, see texts.ts)
+CREATE TABLE IF NOT EXISTS site_texts (
+  id    INTEGER PRIMARY KEY DEFAULT 1 CHECK (id = 1),
+  data  JSONB   NOT NULL DEFAULT '{}'
+);
+
 -- Stats (single row)
 CREATE TABLE IF NOT EXISTS stats (
   id                      SERIAL PRIMARY KEY,
@@ -102,6 +108,7 @@ CREATE TABLE IF NOT EXISTS rate_limits (
 -- Columns added after the first release: existing databases get them here
 -- (bump CONTENT_VERSION in content.ts after adding one).
 ALTER TABLE messages ADD COLUMN IF NOT EXISTS event_time VARCHAR(5);
+ALTER TABLE services ADD COLUMN IF NOT EXISTS position INTEGER;
 `;
 
 // Données de départ : insérées une seule fois, sur une base vide

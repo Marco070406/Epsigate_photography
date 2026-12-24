@@ -3,6 +3,7 @@ import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
 import { parseOpeningHours, studioJsonLd } from "@/lib/seo";
 import { DEFAULT_SETTINGS } from "@/lib/site-data";
+import { DEFAULT_SITE_TEXTS } from "@/lib/site-texts";
 
 const WEEK = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
 
@@ -27,7 +28,7 @@ describe("horaires pour Google", () => {
 
 describe("fiche du studio", () => {
   test("reprend l'adresse, le téléphone, la position et les deux horaires", () => {
-    const studio = studioJsonLd(DEFAULT_SETTINGS);
+    const studio = studioJsonLd(DEFAULT_SETTINGS, DEFAULT_SITE_TEXTS);
 
     expect(studio).toMatchObject({
       "@type": "LocalBusiness",
@@ -39,7 +40,7 @@ describe("fiche du studio", () => {
   });
 
   test("laisse de côté ce qui manque", () => {
-    const studio = studioJsonLd({ ...DEFAULT_SETTINGS, weekdayHours: "", saturdayHours: "", mapEmbedUrl: "" });
+    const studio = studioJsonLd({ ...DEFAULT_SETTINGS, weekdayHours: "", saturdayHours: "", mapEmbedUrl: "" }, DEFAULT_SITE_TEXTS);
 
     expect(studio).not.toHaveProperty("openingHoursSpecification");
     expect(studio).not.toHaveProperty("geo");

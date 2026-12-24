@@ -1,5 +1,7 @@
-import { FACEBOOK_URL, INSTAGRAM_URL, telUrl } from "@/lib/site-data";
+import { resolveImageUrl } from "@/lib/api";
+import { telUrl } from "@/lib/site-data";
 import type { PublicSettings } from "@/lib/server/site-content";
+import type { SiteTexts } from "@/lib/site-texts";
 
 /** Vercel gives the main domain of the site, so this follows a change of domain name. */
 const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || "epsigate-photography.vercel.app";
@@ -57,7 +59,7 @@ function parseCoordinates(mapUrl: string) {
 }
 
 /** The studio as Google understands it (schema.org), from the details of the admin. */
-export function studioJsonLd(settings: PublicSettings): Record<string, unknown> {
+export function studioJsonLd(settings: PublicSettings, texts: SiteTexts): Record<string, unknown> {
   const hours = [settings.weekdayHours, settings.saturdayHours].map(parseOpeningHours).filter((day) => day !== null);
   const geo = parseCoordinates(settings.mapEmbedUrl);
   return {
@@ -67,7 +69,7 @@ export function studioJsonLd(settings: PublicSettings): Record<string, unknown> 
     name: settings.studioName,
     description: "Studio de photographie à Lomé, Togo : mariage, portrait, événements, mode et publicité.",
     url: SITE_URL,
-    image: `${SITE_URL}/photographe.jpg`,
+    image: new URL(resolveImageUrl(texts.photographerPhoto), SITE_URL).href,
     telephone: telUrl(settings.phone).replace("tel:", ""),
     email: settings.email,
     address: {
@@ -79,6 +81,6 @@ export function studioJsonLd(settings: PublicSettings): Record<string, unknown> 
     ...(geo && { geo }),
     ...(settings.googleMapsLink && { hasMap: settings.googleMapsLink }),
     ...(hours.length > 0 && { openingHoursSpecification: hours }),
-    sameAs: [FACEBOOK_URL, INSTAGRAM_URL],
+    sameAs: [texts.facebookUrl, texts.instagramUrl].filter(Boolean),
   };
 }

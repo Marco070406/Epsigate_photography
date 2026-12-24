@@ -83,4 +83,14 @@ describe.skipIf(!url)("mise à jour de la base", () => {
     const { rows } = await client.query("SELECT DISTINCT description FROM services WHERE id IN ('retouche', 'mariage')");
     expect(rows).toEqual([{ description: "Mon service" }]);
   });
+
+  test("garde les textes des pages et l'ordre des services", async () => {
+    await client.query(`INSERT INTO site_texts (id, data) VALUES (1, '{"homeTitle":"Mon titre"}')`);
+    await client.query("UPDATE services SET position = 1 WHERE id = 'retouche'");
+    await migrate();
+
+    expect((await client.query("SELECT data FROM site_texts")).rows).toEqual([{ data: { homeTitle: "Mon titre" } }]);
+    const { rows } = await client.query("SELECT position FROM services WHERE id = 'retouche'");
+    expect(rows[0].position).toBe(1);
+  });
 });

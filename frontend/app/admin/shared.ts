@@ -14,3 +14,13 @@ export function matches(search: string, ...texts: (string | undefined)[]): boole
   const content = simplify(texts.join(" "));
   return simplify(search).split(/\s+/).every((word) => content.includes(word));
 }
+
+/** Copy of the list with one item moved by `step` places. */
+export function moveItem<T>(items: readonly T[], index: number, step: -1 | 1): T[] {
+  const target = index + step;
+  if (target < 0 || target >= items.length) return [...items];
+  return items.map((item, place) => {
+    if (place === index) return items[target];
+    return place === target ? items[index] : item;
+  });
+}

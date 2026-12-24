@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FACEBOOK_URL, INSTAGRAM_URL, telUrl, whatsappUrl } from "@/lib/site-data";
+import { telUrl, whatsappUrl } from "@/lib/site-data";
 import type { PublicSettings } from "@/lib/server/site-content";
 import FullLoadLink from "./FullLoadLink";
 import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "./Icons";
@@ -14,7 +14,13 @@ const FOOTER_LINKS = [
   { href: "/contact", label: "Contact" },
 ];
 
-export default function Footer({ settings }: { settings: PublicSettings }) {
+interface FooterProps {
+  settings: PublicSettings;
+  facebookUrl: string;
+  instagramUrl: string;
+}
+
+export default function Footer({ settings, facebookUrl, instagramUrl }: FooterProps) {
   const pathname = usePathname();
 
   // Ne pas afficher le footer public sur l'espace d'administration
@@ -49,22 +55,16 @@ export default function Footer({ settings }: { settings: PublicSettings }) {
             ))}
           </nav>
           <div className="footer-social">
-            <a
-              href={FACEBOOK_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Epsigate Photography sur Facebook"
-            >
-              <FacebookIcon size={26} />
-            </a>
-            <a
-              href={INSTAGRAM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Epsigate Photography sur Instagram"
-            >
-              <InstagramIcon size={26} />
-            </a>
+            {facebookUrl && (
+              <a href={facebookUrl} target="_blank" rel="noopener noreferrer" aria-label="Epsigate Photography sur Facebook">
+                <FacebookIcon size={26} />
+              </a>
+            )}
+            {instagramUrl && (
+              <a href={instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Epsigate Photography sur Instagram">
+                <InstagramIcon size={26} />
+              </a>
+            )}
           </div>
         </div>
         <p className="footer-wordmark" aria-hidden="true">
