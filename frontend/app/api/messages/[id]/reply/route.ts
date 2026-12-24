@@ -17,7 +17,7 @@ export const POST = api(async (req: Request, { params }: IdContext) => {
   const msg = await getMessageById(id);
   if (!msg) return jsonError("Message introuvable.", 404);
 
-  await sendReply(msg.email, msg.name, String(replyText).trim());
+  await sendReply(msg, String(replyText).trim());
 
   // Passer automatiquement le message en statut "traité"
   await updateMessageStatus(id, "traité");
