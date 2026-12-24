@@ -6,7 +6,7 @@ import { siteTexts } from "@/lib/server/site-content";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/a-propos" },
-  title: "À propos",
+  title: "Mawusse K. Felegnan, photographe à Lomé",
   description:
     "Mawusse K. Felegnan, Epsigate Photography, Lomé : mon appareil photo est mon outil de storytelling.",
 };

@@ -7,9 +7,9 @@ import PortfolioGallery from "./PortfolioGallery";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/portfolio" },
-  title: "Portfolio",
+  title: "Portfolio photo : mariage, portrait, mode",
   description:
-    "Découvrez mon univers visuel, où chaque image est une histoire à raconter. Epsigate Photography, Lomé.",
+    "Photos de mariage, portrait, événements et publicité par Epsigate Photography, photographe à Lomé, Togo. Chaque image est une histoire à raconter.",
 };
 
 export default async function PortfolioPage() {

@@ -21,11 +21,11 @@ const outfit = Outfit({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Epsigate Photography - Studio de photographie professionnelle",
+    default: "Photographe à Lomé, Togo | Epsigate Photography",
     template: "%s | Epsigate Photography",
   },
   description:
-    "Epsigate Photography, Lomé, Togo. Découvrez mon univers visuel, où chaque image est une histoire à raconter.",
+    "Studio de photographie à Lomé, Togo : mariage, portrait, événements, mode et publicité. Découvrez mon univers visuel, où chaque image est une histoire à raconter.",
   keywords: [
     "photographie",
     "studio photo",

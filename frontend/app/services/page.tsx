@@ -4,7 +4,7 @@ import ServiceList from "./ServiceList";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/services" },
-  title: "Services",
+  title: "Photographe mariage et événements à Lomé",
   description:
     "Mariage, événements, séance photo, photo professionnelle, soirée de la mode et publicité : les services d'Epsigate Photography à Lomé.",
 };

@@ -6,7 +6,7 @@ import { siteServices, siteTexts } from "@/lib/server/site-content";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
-  title: "Contact et réservation",
+  title: "Réserver une séance photo à Lomé",
   description:
     "Demandez un devis ou réservez une séance photo avec Epsigate Photography, à Lomé et partout au Togo.",
 };
