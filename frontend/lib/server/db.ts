@@ -73,15 +73,6 @@ export interface SiteSettings {
   googleMapsLink?: string;
 }
 
-export interface SiteStats {
-  monthlyVisits: number;
-  totalQuotes: number;
-  responseRatePercent: number;
-  activeProjects: number;
-  trafficHistory: { month: string; visits: number; inquiries: number }[];
-  categoryBreakdown: { category: string; count: number }[];
-}
-
 // ─── Row mappers ──────────────────────────────────────────────────────────────
 
 function mapPortfolio(row: any): PortfolioItem {
@@ -376,21 +367,4 @@ export async function updateSiteSettings(
     row = rows[0];
   }
   return mapSettings(row);
-}
-
-// ─── Stats ────────────────────────────────────────────────────────────────────
-
-export async function getSiteStats(): Promise<SiteStats> {
-  const [statsRow, totalRow] = await Promise.all([
-    queryOne("SELECT * FROM stats LIMIT 1"),
-    queryOne<{ count: string }>("SELECT COUNT(*) FROM messages"),
-  ]);
-  return {
-    monthlyVisits:        statsRow?.monthly_visits ?? 0,
-    totalQuotes:          Number(totalRow?.count ?? 0),
-    responseRatePercent:  statsRow?.response_rate_percent ?? 98,
-    activeProjects:       statsRow?.active_projects ?? 0,
-    trafficHistory:       statsRow?.traffic_history ?? [],
-    categoryBreakdown:    statsRow?.category_breakdown ?? [],
-  };
 }

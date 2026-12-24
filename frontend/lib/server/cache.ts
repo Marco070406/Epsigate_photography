@@ -3,12 +3,12 @@
  * Every admin write calls invalidate() so visitors see changes immediately.
  */
 import { unstable_cache, revalidatePath, revalidateTag } from "next/cache";
-import { getPortfolio, getServices, getSiteSettings, getSiteStats } from "./db";
+import { getPortfolio, getServices, getSiteSettings } from "./db";
 import { getClients } from "./clients";
 import { getSiteTexts } from "./texts";
 import { CONTENT_VERSION } from "./content";
 
-export type CacheTag = "portfolio" | "services" | "settings" | "clients" | "texts" | "stats";
+export type CacheTag = "portfolio" | "services" | "settings" | "clients" | "texts";
 
 // Safety net: entries are refreshed at least once a day even without a write
 const DAY = 24 * 60 * 60;
@@ -22,11 +22,10 @@ export const cachedServices = unstable_cache(getServices, ["services", v], { tag
 export const cachedSettings = unstable_cache(getSiteSettings, ["settings", v], { tags: ["settings"], revalidate: DAY });
 export const cachedClients = unstable_cache(getClients, ["clients", v], { tags: ["clients"], revalidate: DAY });
 export const cachedTexts = unstable_cache(getSiteTexts, ["texts", v], { tags: ["texts"], revalidate: DAY });
-export const cachedStats = unstable_cache(getSiteStats, ["stats", v], { tags: ["stats"], revalidate: DAY });
 
 /** Expires cached reads and the pages showing them: the next visit gets the new content. */
 export function invalidate(...tags: CacheTag[]): void {
   for (const tag of tags) revalidateTag(tag, { expire: 0 });
   // Pages made during the build read the database directly: they carry no tag
-  if (tags.some((tag) => tag !== "stats")) revalidatePath("/", "layout");
+  revalidatePath("/", "layout");
 }

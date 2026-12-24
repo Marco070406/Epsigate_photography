@@ -81,12 +81,3 @@ export interface SiteSettings {
   mapEmbedUrl?: string;
   googleMapsLink?: string;
 }
-
-export interface SiteStats {
-  monthlyVisits: number;
-  totalQuotes: number;
-  responseRatePercent: number;
-  activeProjects: number;
-  trafficHistory: { month: string; visits: number; inquiries: number }[];
-  categoryBreakdown: { category: string; count: number }[];
-}

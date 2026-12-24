@@ -57,6 +57,7 @@ export default function Doors({ doors }: { doors: Door[] }) {
     <nav
       ref={doorsRef}
       className="doors"
+      style={{ "--count": doors.length } as CSSProperties}
       aria-label="Portfolio par univers"
       onPointerEnter={(event) => event.pointerType === "mouse" && setHeld(true)}
       onPointerLeave={() => setHeld(false)}
@@ -68,7 +69,13 @@ export default function Doors({ doors }: { doors: Door[] }) {
           key={door.category}
           href={`/portfolio?categorie=${encodeURIComponent(door.category)}`}
           className={`door${index === open ? " is-open" : ""}`}
-          style={{ "--order": Math.abs(index - INITIAL_DOOR) } as CSSProperties}
+          style={
+            {
+              "--index": index,
+              "--after-open": index > open ? 1 : 0,
+              "--order": Math.abs(index - INITIAL_DOOR),
+            } as CSSProperties
+          }
           onPointerEnter={(event) => event.pointerType === "mouse" && setOpen(index)}
           onPointerDown={(event) => handlePointerDown(event, index)}
           onClick={(event) => handleClick(event, index)}
@@ -80,9 +87,11 @@ export default function Doors({ doors }: { doors: Door[] }) {
               {...imageProps(door.src)}
               alt={door.alt}
               fill
-              sizes="(max-width: 760px) 70vw, 46vw"
+              sizes="(max-width: 760px) 54vw, 56vw"
               priority={index === INITIAL_DOOR}
+              // Ready before their turn, but after the styles and the open photo
               loading={index === INITIAL_DOOR ? undefined : "eager"}
+              fetchPriority={index === INITIAL_DOOR ? undefined : "low"}
               style={{ objectPosition: door.focus }}
             />
           </span>

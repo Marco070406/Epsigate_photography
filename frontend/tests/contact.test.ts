@@ -9,7 +9,6 @@ const { addMessage, hit, sendContactConfirmation, sendAdminNotification } = vi.h
 
 vi.mock("next/server", () => ({ after: (task: () => Promise<void>) => task() }));
 vi.mock("@/lib/server/db", () => ({ addMessage }));
-vi.mock("@/lib/server/cache", () => ({ invalidate: vi.fn() }));
 vi.mock("@/lib/server/rateLimit", () => ({ hit }));
 vi.mock("@/lib/server/mailer", () => ({ sendContactConfirmation, sendAdminNotification }));
 

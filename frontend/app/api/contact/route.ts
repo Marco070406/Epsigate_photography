@@ -1,7 +1,6 @@
 import { after } from "next/server";
 import { api, jsonError, readJson } from "@/lib/server/http";
 import { addMessage } from "@/lib/server/db";
-import { invalidate } from "@/lib/server/cache";
 import { clientIp } from "@/lib/server/auth";
 import { hit } from "@/lib/server/rateLimit";
 import { sendContactConfirmation, sendAdminNotification } from "@/lib/server/mailer";
@@ -63,9 +62,6 @@ export const POST = api(async (req: Request) => {
     time:    TIME_RE.test(trimmedTime) ? trimmedTime : undefined,
     message: String(message).trim(),
   });
-
-  // The stats count messages
-  invalidate("stats");
 
   // Emails sent after the response; after() keeps the function alive until they finish
   after(async () => {

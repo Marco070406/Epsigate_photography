@@ -29,28 +29,41 @@
   flex-shrink: 0;
 }
 
+/*
+ * Every door has the width of an open one. Moving and clipping them, instead of
+ * resizing them, spares the browser a new layout at each frame.
+ */
 .doors {
-  --open-width: 46vw;
+  --grow: 5;
+  --gap: 6px;
   flex: 1;
   min-height: 380px;
-  display: flex;
-  gap: 6px;
+  position: relative;
+  overflow: hidden;
+  container-type: inline-size;
 }
 
 .door {
-  position: relative;
-  flex: 1 1 0;
-  min-width: 0;
+  --closed: calc((100cqw - (var(--count) - 1) * var(--gap)) / (var(--count) - 1 + var(--grow)));
+  --opened: calc(var(--closed) * var(--grow));
+  --hidden: calc(var(--opened) - var(--closed));
+  /* Part of the door left out of sight */
+  --cut: var(--hidden);
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--opened);
   overflow: hidden;
   background: #1a1408;
   color: #ffffff;
   text-decoration: none;
-  transition: flex-grow 0.8s var(--ease-out);
+  transform: translateX(calc(var(--index) * (var(--closed) + var(--gap)) + var(--after-open) * var(--hidden)));
+  clip-path: inset(0 var(--cut) 0 0);
+  transition: transform 0.8s var(--ease-out), clip-path 0.8s var(--ease-out);
   animation: door-open 1.1s var(--ease-out) calc(var(--order) * 110ms) backwards;
 }
 
 .door.is-open {
-  flex-grow: 5;
+  --cut: 0px;
 }
 
 .door:focus-visible {
@@ -58,12 +71,12 @@
   outline-offset: -3px;
 }
 
-/* The photo keeps the size it has when open: the door only uncovers it */
+/* A closed door shows the middle of its photo */
 .door-photo {
   position: absolute;
-  inset: 0 auto 0 50%;
-  width: max(100%, var(--open-width));
-  transform: translateX(-50%);
+  inset: 0;
+  transform: translateX(calc(var(--cut) / -2));
+  transition: transform 0.8s var(--ease-out);
 }
 
 .door-photo img {
@@ -88,37 +101,25 @@
 .door-label {
   position: absolute;
   z-index: 1;
-  left: 50%;
-  /* Above the floating WhatsApp button */
-  bottom: 92px;
+  left: 0;
+  bottom: 0;
   font-size: clamp(1.1rem, 1.7vw, 1.6rem);
   letter-spacing: -0.03em;
   line-height: 1;
   white-space: nowrap;
   transform-origin: 0 50%;
-  transform: rotate(-90deg);
-  transition: transform 0.8s var(--ease-out), left 0.8s var(--ease-out),
-    bottom 0.8s var(--ease-out);
+  /* Above the floating WhatsApp button */
+  transform: translate(calc(var(--closed) / 2), -92px) rotate(-90deg) scale(1);
+  transition: transform 0.8s var(--ease-out);
 }
 
 .door.is-open .door-label {
-  left: clamp(18px, 2vw, 32px);
-  bottom: 28px;
-  transform: scale(1.7);
-}
-
-@media (max-width: 760px) {
-  .door.is-open .door-label {
-    transform: scale(1.3);
-  }
+  transform: translate(clamp(18px, 2vw, 32px), -28px) rotate(0deg) scale(var(--label-scale, 1.7));
 }
 
 @keyframes door-open {
   from {
-    clip-path: inset(0 50%);
-  }
-  to {
-    clip-path: inset(0);
+    clip-path: inset(0 calc((var(--opened) + var(--cut)) / 2) 0 calc((var(--opened) - var(--cut)) / 2));
   }
 }
 
@@ -135,13 +136,10 @@
   }
 
   .doors {
-    --open-width: 66vw;
-    gap: 4px;
+    --grow: 4.6;
+    --gap: 4px;
+    --label-scale: 1.3;
     min-height: 340px;
-  }
-
-  .door.is-open {
-    flex-grow: 4.6;
   }
 }
 
