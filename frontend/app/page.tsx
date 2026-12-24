@@ -3,7 +3,7 @@ import Link from "next/link";
 import Doors from "./components/Doors";
 import ServiceIndex from "./components/ServiceIndex";
 import ContactBand from "./components/ContactBand";
-import { CLIENTS } from "@/lib/site-data";
+import ClientLogos from "./components/ClientLogos";
 
 /** Offset composition, after the page layouts of the studio's printed portfolio. */
 const SELECTION = [
@@ -91,14 +91,7 @@ export default function Home() {
       </section>
 
       <section className="clients" id="references">
-        <div className="container clients-inner">
-          <h2>Ils nous ont confié leur image</h2>
-          <ul className="clients-list">
-            {CLIENTS.map((client) => (
-              <li key={client}>{client}</li>
-            ))}
-          </ul>
-        </div>
+        <ClientLogos />
       </section>
 
       <ContactBand

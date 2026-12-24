@@ -129,22 +129,31 @@ export const DEFAULT_SETTINGS = {
 
 export const INSTAGRAM_URL = "https://www.instagram.com/epsigate_photography";
 
+interface Client {
+  name: string;
+  /** File name in /public/logos */
+  logo: string;
+  /** Display size: every logo covers about the same area */
+  width: number;
+  height: number;
+}
+
 /** References listed in the studio's own portfolio. */
-export const CLIENTS = [
-  "Présidence de la République togolaise",
-  "Coris Bank International",
-  "Arise IIP",
-  "PIA, Plateforme industrielle d'Adétikopé",
-  "Ministère de l'Environnement de Guinée",
-  "MIFA",
-  "Fondation Josita Kavege",
-  "Sustainable Solutions for Africa",
-  "Stereo Africa Festival",
-  "ANA-Bio Togo",
-  "Eco Impact Togo",
-  "Moi Jeu Tri",
-  "Expressia",
-  "IB Togo",
+export const CLIENTS: readonly Client[] = [
+  { name: "Présidence de la République togolaise", logo: "presidence-togo", width: 79, height: 92 },
+  { name: "Coris Bank International", logo: "coris-bank", width: 142, height: 67 },
+  { name: "Arise IIP", logo: "arise-iip", width: 158, height: 60 },
+  { name: "PIA, Plateforme industrielle d'Adétikopé", logo: "pia", width: 144, height: 66 },
+  { name: "Ministère de l'Environnement de Guinée", logo: "environnement-guinee", width: 164, height: 58 },
+  { name: "MIFA", logo: "mifa", width: 130, height: 73 },
+  { name: "Fondation Josita Kavege", logo: "fondation-josita-kavege", width: 145, height: 65 },
+  { name: "Sustainable Solutions for Africa", logo: "sustainable-solutions-africa", width: 164, height: 58 },
+  { name: "Stereo Africa Festival", logo: "stereo-africa", width: 131, height: 72 },
+  { name: "ANA-Bio Togo", logo: "ana-bio", width: 103, height: 92 },
+  { name: "Eco Impact Togo", logo: "eco-impact", width: 79, height: 92 },
+  { name: "Moi Jeu Tri", logo: "moi-jeu-tri", width: 183, height: 52 },
+  { name: "Expressia", logo: "expressia", width: 113, height: 44 },
+  { name: "IB Togo", logo: "ib-togo", width: 137, height: 69 },
 ];
 
 /** wa.me only accepts digits. */

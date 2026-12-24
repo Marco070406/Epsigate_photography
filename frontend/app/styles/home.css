@@ -395,10 +395,12 @@
   padding: var(--section-space) 0 0;
 }
 
-.clients-inner {
-  display: grid;
-  grid-template-columns: 1fr 2.6fr;
-  gap: 28px clamp(32px, 5vw, 90px);
+.clients-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 32px;
+  margin-bottom: 28px;
 }
 
 .clients h2 {
@@ -406,25 +408,61 @@
   line-height: 1.4;
 }
 
-.clients-list {
+.clients-toggle {
+  text-decoration-line: underline;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+/* White in both themes: the logos are drawn for a white page */
+.logos {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #d9d2cc #ffffff;
+  background: #ffffff;
+}
+
+.logos.is-playing {
+  overflow: hidden;
+}
+
+.logos-track {
+  display: flex;
+  width: max-content;
+  min-width: 200%;
+  animation: logos-scroll 55s linear infinite paused;
+}
+
+.logos.is-playing .logos-track {
+  animation-play-state: running;
+}
+
+.logos.is-playing:hover .logos-track {
+  animation-play-state: paused;
+}
+
+.logos-group {
+  --logo-gap: clamp(44px, 5.5vw, 88px);
+  flex: 1 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: var(--logo-gap);
+  padding: 34px calc(var(--logo-gap) / 2);
   list-style: none;
-  font-size: clamp(1.3rem, 2.5vw, 2.5rem);
-  line-height: 1.35;
-  letter-spacing: -0.035em;
 }
 
-.clients-list li {
-  display: inline;
+.logos-group li {
+  flex-shrink: 0;
 }
 
-.clients-list li:not(:last-child)::after {
-  content: " / ";
-  color: var(--gold);
+.logos-group img {
+  max-width: none;
 }
 
-@media (max-width: 900px) {
-  .clients-inner {
-    grid-template-columns: 1fr;
+@keyframes logos-scroll {
+  to {
+    transform: translateX(-50%);
   }
 }
 

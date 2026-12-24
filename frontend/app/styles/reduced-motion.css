@@ -55,6 +55,12 @@
     opacity: 1;
   }
 
+  /* Client logos: still, unless the visitor presses "Faire défiler" */
+  .logos-track {
+    animation-duration: 55s !important;
+    animation-iteration-count: infinite !important;
+  }
+
   /* Gallery and viewer: cross-fade in place instead of moving */
   ::view-transition-group(*) {
     animation-duration: 0.01ms !important;
