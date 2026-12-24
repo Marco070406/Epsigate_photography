@@ -1,34 +1,20 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState, useSyncExternalStore } from "react";
+import { useRef, useState } from "react";
 import { CLIENTS } from "@/lib/site-data";
 
-const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
-
-function subscribe(onChange: () => void): () => void {
-  const query = window.matchMedia(REDUCED_MOTION);
-  query.addEventListener("change", onChange);
-  return () => query.removeEventListener("change", onChange);
-}
-
 /**
- * Endless strip of client logos. It starts by itself, except for visitors who
- * turned animations off: they scroll it by hand or start it with the button.
+ * Endless strip of client logos. It starts by itself for everyone, even when
+ * animations are reduced (the studio's choice): the button pauses it.
  */
 export default function ClientLogos() {
   const viewport = useRef<HTMLDivElement>(null);
-  const reducedMotion = useSyncExternalStore(
-    subscribe,
-    () => window.matchMedia(REDUCED_MOTION).matches,
-    () => false
-  );
-  const [choice, setChoice] = useState<boolean | null>(null);
-  const isPlaying = choice ?? !reducedMotion;
+  const [isPlaying, setIsPlaying] = useState(true);
 
   const toggle = () => {
     if (!isPlaying) viewport.current?.scrollTo({ left: 0 });
-    setChoice(!isPlaying);
+    setIsPlaying(!isPlaying);
   };
 
   return (
