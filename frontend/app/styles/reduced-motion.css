@@ -57,7 +57,7 @@
 
   /* Client logos: the strip keeps moving, its button pauses it */
   .logos-track {
-    animation-duration: 55s !important;
+    animation-duration: 66s !important;
     animation-iteration-count: infinite !important;
   }
 

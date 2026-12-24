@@ -154,6 +154,9 @@ export const CLIENTS: readonly Client[] = [
   { name: "Moi Jeu Tri", logo: "moi-jeu-tri", width: 183, height: 52 },
   { name: "Expressia", logo: "expressia", width: 113, height: 44 },
   { name: "IB Togo", logo: "ib-togo", width: 137, height: 69 },
+  { name: "Cmaïs Concept", logo: "cmais-concept", width: 113, height: 46 },
+  { name: "Dom's Restaurant", logo: "doms-restaurant", width: 142, height: 67 },
+  { name: "Mother Charity Orphelinat", logo: "mother-charity", width: 89, height: 92 },
 ];
 
 /** wa.me only accepts digits. */

@@ -430,7 +430,7 @@
   display: flex;
   width: max-content;
   min-width: 200%;
-  animation: logos-scroll 55s linear infinite paused;
+  animation: logos-scroll 66s linear infinite paused;
 }
 
 .logos.is-playing .logos-track {
