@@ -55,16 +55,6 @@ export interface ServiceItem {
   createdAt?: string;
 }
 
-export interface TeamMember {
-  id: string;
-  name: string;
-  role: string;
-  initials: string;
-  bio: string;
-  photo?: string;
-  createdAt?: string;
-}
-
 export interface SiteSettings {
   studioName: string;
   tagline: string;
@@ -115,18 +105,6 @@ function mapService(row: any): ServiceItem {
     description: row.description,
     advantages: row.advantages ?? [],
     price: row.price,
-    createdAt: row.created_at,
-  };
-}
-
-function mapTeam(row: any): TeamMember {
-  return {
-    id: row.id,
-    name: row.name,
-    role: row.role,
-    initials: row.initials,
-    bio: row.bio,
-    photo: row.photo ?? undefined,
     createdAt: row.created_at,
   };
 }
@@ -282,51 +260,6 @@ export async function updateService(
 
 export async function deleteService(id: string): Promise<boolean> {
   const rows = await query("DELETE FROM services WHERE id=$1 RETURNING id", [id]);
-  return rows.length > 0;
-}
-
-// ─── Team ─────────────────────────────────────────────────────────────────────
-
-export async function getTeam(): Promise<TeamMember[]> {
-  const rows = await query("SELECT * FROM team ORDER BY created_at, id");
-  return rows.map(mapTeam);
-}
-
-export async function addTeamMember(
-  data: Omit<TeamMember, "id" | "createdAt">
-): Promise<TeamMember> {
-  const id = newId("member");
-  const rows = await query(
-    `INSERT INTO team (id, name, role, initials, bio, photo)
-     VALUES ($1,$2,$3,$4,$5,$6) RETURNING *`,
-    [id, data.name, data.role, data.initials, data.bio, data.photo ?? null]
-  );
-  return mapTeam(rows[0]);
-}
-
-export async function updateTeamMember(
-  id: string,
-  updates: Partial<TeamMember>
-): Promise<TeamMember | null> {
-  const fields: string[] = [];
-  const values: any[] = [];
-  let i = 1;
-  if (updates.name     !== undefined) { fields.push(`name=$${i++}`);     values.push(updates.name); }
-  if (updates.role     !== undefined) { fields.push(`role=$${i++}`);     values.push(updates.role); }
-  if (updates.initials !== undefined) { fields.push(`initials=$${i++}`); values.push(updates.initials); }
-  if (updates.bio      !== undefined) { fields.push(`bio=$${i++}`);      values.push(updates.bio); }
-  if (updates.photo    !== undefined) { fields.push(`photo=$${i++}`);    values.push(updates.photo); }
-  if (fields.length === 0) return null;
-  values.push(id);
-  const rows = await query(
-    `UPDATE team SET ${fields.join(", ")} WHERE id=$${i} RETURNING *`,
-    values
-  );
-  return rows[0] ? mapTeam(rows[0]) : null;
-}
-
-export async function deleteTeamMember(id: string): Promise<boolean> {
-  const rows = await query("DELETE FROM team WHERE id=$1 RETURNING id", [id]);
   return rows.length > 0;
 }
 

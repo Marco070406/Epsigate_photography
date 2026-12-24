@@ -54,16 +54,6 @@ export interface ServiceItem {
   createdAt?: string;
 }
 
-export interface TeamMember {
-  id: string;
-  name: string;
-  role: string;
-  initials: string;
-  bio: string;
-  photo?: string;
-  createdAt?: string;
-}
-
 export interface SiteSettings {
   studioName: string;
   tagline: string;

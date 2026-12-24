@@ -38,17 +38,6 @@ CREATE TABLE IF NOT EXISTS services (
   created_at  TIMESTAMPTZ  DEFAULT NOW()
 );
 
--- Team
-CREATE TABLE IF NOT EXISTS team (
-  id          VARCHAR(100) PRIMARY KEY,
-  name        VARCHAR(255) NOT NULL,
-  role        VARCHAR(255) NOT NULL,
-  initials    VARCHAR(10)  DEFAULT '',
-  bio         TEXT         DEFAULT '',
-  photo       TEXT,
-  created_at  TIMESTAMPTZ  DEFAULT NOW()
-);
-
 -- Messages
 CREATE TABLE IF NOT EXISTS messages (
   id          VARCHAR(100) PRIMARY KEY,
@@ -150,12 +139,6 @@ INSERT INTO services (id, title, badge, image, description, advantages, price) V
    'Un service dédié de retouche éditoriale, étalonnage couleur cinéma.',
    ARRAY['Retouche de peau High-End par séparation de fréquence','Harmonisation de palettes et Color Grading sur mesure','Nettoyage de fonds et suppression d''imperfections','Export sécurisé calibré pour l''impression fine art'],
    'À partir de 15 000 FCFA / image')
-ON CONFLICT DO NOTHING;
-
-INSERT INTO team (id, name, role, initials, bio) VALUES
-  ('member-1', 'Éléonore Puget',   'Fondatrice & Photographe Principale', 'EP', 'Formée aux techniques de pointe de la photographie internationale, 15 ans d''expérience en mode, éditorial et reportage de mariage d''exception.'),
-  ('member-2', 'Alexandre Laurent', 'Directeur Artistique & Studio',       'AL', 'Spécialiste de la scénographie lumineuse, il façonne des ambiances cinématographiques uniques pour chaque séance au studio de Lomé.'),
-  ('member-3', 'Marc Dupont',       'Expert Post-Production & Coloriste',  'MD', 'Maître du compositing et du grain argentique, il peaufine chaque cliché pour une finition digne des plus grands magazines.')
 ON CONFLICT DO NOTHING;
 
 INSERT INTO settings (

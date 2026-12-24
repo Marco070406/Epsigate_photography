@@ -168,33 +168,6 @@
   font-size: 1.12rem;
 }
 
-.team {
-  padding-top: var(--section-space);
-}
-
-.team-list {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
-  gap: 40px clamp(20px, 3vw, 48px);
-  margin-top: clamp(32px, 4vw, 64px);
-}
-
-.team-photo {
-  position: relative;
-  aspect-ratio: 4 / 5;
-  margin-bottom: 16px;
-}
-
-.team-photo img {
-  object-fit: cover;
-}
-
-.team-role {
-  margin-bottom: 8px;
-  color: var(--gold-text);
-}
-
 @media (max-width: 900px) {
   .story {
     grid-template-columns: 1fr;

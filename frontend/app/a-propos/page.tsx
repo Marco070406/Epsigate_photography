@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Photo from "../components/Photo";
 import ContactBand from "../components/ContactBand";
-import Team from "./Team";
 
 export const metadata: Metadata = {
   title: "À propos",
@@ -55,8 +54,6 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-
-      <Team />
 
       <ContactBand />
     </>
