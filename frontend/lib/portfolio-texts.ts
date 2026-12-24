@@ -1,0 +1,137 @@
+import type { PortfolioItem } from "@/lib/types";
+
+interface PhotoText {
+  /** Only when the usual title (the `alt` of the photo) does not suit. */
+  title?: string;
+  description: string;
+}
+
+/**
+ * What each photo without a text in the PDFs shows, in one sentence. Nobody is
+ * named: the studio can add names and places in the admin.
+ */
+export const PHOTO_TEXTS: Readonly<Record<string, PhotoText>> = {
+  "/crepuscule.jpg": { description: "Robe drapée et cheveux au vent, sur les rochers, à la tombée du jour." },
+  "/enfants-cortege.jpg": { description: "Main dans la main, les deux enfants d'honneur courent vers l'objectif." },
+  "/fete-rue.jpg": { description: "Danseuses, percussionniste et masque aux mille couleurs avancent au rythme du tambour." },
+  "/collier-ambre.jpg": { description: "Épaules nues et tenue en pagne, un collier de perles jaunes pour seul éclat." },
+  "/table-fete.jpg": { description: "Une longue table dressée, baignée de lumière bleue et violette, avant l'arrivée des invités." },
+  "/burger.jpg": { description: "Un burger servi sur planche avec ses frites et sa salade de chou." },
+  "/saut-tresses.jpg": { title: "Le fagot de bois", description: "Tresses rouges et pagne noué, un fagot sur l'épaule, au milieu de la végétation." },
+  "/panier-fruits.jpg": { description: "Allongée sur fond noir, un panier de pommes et de raisins au creux du bras." },
+  "/ballet-scene.jpg": { description: "Une troupe de danse en rose et turquoise, saisie en plein mouvement." },
+  "/barman.jpg": { description: "Shaker en main, le barman prépare un cocktail devant ses bouteilles." },
+  "/gateau-anniversaire.jpg": { description: "Un gâteau à étages noir et or pour fêter quarante ans." },
+  "/piscine.jpg": { description: "Haut en pagne et longue jupe cuivrée, une pose au bord de l'eau." },
+  "/trois-hommes.jpg": { description: "Trois hommes, un bidon et des éclats de rire : un moment de vie devant la case." },
+  "/arbre-solitaire.jpg": { description: "Un grand arbre aux branches nues, seul sous un ciel bleu profond." },
+  "/coiffe-doree.jpg": { description: "Coiffe nouée dorée et tenue rouge brodée, l'élégance des grandes cérémonies." },
+  "/concert-scene.jpg": { description: "Chemise rayée, béret et lunettes noires : l'artiste en pleine performance." },
+  "/robe-wax.jpg": { description: "Une longue robe en wax bleu et orange, sur fond sombre." },
+  "/jarres.jpg": { description: "Des jarres peintes de motifs colorés d'où l'eau s'écoule en cascade." },
+  "/portrait-afro.jpg": { description: "Cheveux afro et créoles, un souffle envoyé du creux de la main sur fond rose." },
+  "/danse-rouge.jpg": { description: "Le mouvement d'un danseur en rouge, décomposé en une seule image." },
+  "/chanteur.jpg": { description: "Micro en main et yeux clos, un chanteur porté par la lumière bleue." },
+  "/cocktail.jpg": { description: "Un cocktail en dégradé d'ambre, servi avec son flamant rose." },
+  "/reine-podium.jpg": { description: "Robe sirène, traîne et grand col en éventail sur le podium." },
+  "/argile.jpg": { description: "Le corps couvert d'argile, il avance en portant des poteries sur la tête." },
+  "/four-pizza.jpg": { description: "Une pizza cuit dans le four en briques, à la lueur des flammes." },
+  "/foulard.jpg": { description: "Tenue en pagne rouge, perles et foulard noué, au vent du soir." },
+  "/signature-partenariat.jpg": { description: "Une poignée de main scelle l'accord entre les deux partenaires." },
+  "/togo-independance.jpg": { description: "Sourire aux lèvres et drapeau du Togo au vent." },
+  "/mariee-voile.jpg": { description: "La mariée, son bouquet et son long voile, sous les branches d'un grand arbre." },
+  "/cocktails-fruits.jpg": { description: "Ananas d'un côté, citron vert de l'autre : deux cocktails bien frais." },
+  "/table-bleue.jpg": { title: "Assiette sur nappe bleue", description: "Assiette dorée, verres et serviette pliée : le soin du détail à table." },
+  "/decor-merci.jpg": { description: "Une arche de ballons violets et dorés autour d'un grand « merci »." },
+  "/tresses.jpg": { title: "Le tressage", description: "Un moment de complicité dans les herbes hautes, le temps d'une coiffure." },
+  "/guinness-harpe.jpg": { description: "La harpe Guinness, lumineuse dans la pénombre." },
+  "/bar-exterieur.jpg": { title: "Bar en plein air", description: "Bières et sodas alignés sous les guirlandes, avant la fête." },
+  "/guinness-main.jpg": { title: "Une Guinness à la main", description: "La bouteille au premier plan, les lumières de la soirée derrière elle." },
+  "/robe-rouge-portrait.jpg": { title: "Portrait en rouge", description: "Un regard posé, des boucles d'oreilles fleuries et une lumière chaude." },
+  "/guinness-detente.jpg": { title: "Détente en terrasse", description: "Un sourire, une bouteille de Guinness et la douceur de la fin de journée." },
+  "/taxi.jpg": { title: "Taxi de nuit", description: "L'enseigne d'un taxi et son reflet, seuls dans le noir." },
+  "/drapeau-nuit.jpg": { title: "Drapeau dans la nuit", description: "Un drapeau du Sénégal sous la lumière d'un projecteur." },
+  "/table-fleurie.jpg": { description: "Fleurs blanches, feuillage et initiales dorées pour la table d'honneur." },
+  "/guinness-hotesses.jpg": { description: "Trois hôtesses en jaune et noir trinquent pour la marque." },
+  "/invites-honneur.jpg": { title: "À la table d'honneur", description: "Un échange de regards au milieu des fleurs blanches." },
+  "/lanterne.jpg": { title: "À la lueur de la lanterne", description: "Une silhouette en noir et blanc, une seule flamme pour l'éclairer." },
+  "/guinness-bouteille.jpg": { title: "Guinness au ras du sol", description: "La bouteille se dresse au premier plan, dans l'herbe sèche." },
+  "/charcuterie.jpg": { description: "Un généreux plateau de charcuterie prêt pour le buffet." },
+  "/plateau-canapes.jpg": { description: "Bouchées et canapés servis entre les verres de la réception." },
+  "/buffet-salades.jpg": { description: "Salades, olives, fromages et charcuterie : un buffet froid tout en couleurs." },
+  "/gateaux-bougies.jpg": { description: "Trois gâteaux et leurs bougies éclairent la table dans la nuit." },
+  "/coucher-soleil.jpg": { title: "Coucher de soleil", description: "Les dernières lueurs orangées derrière la silhouette d'un arbre." },
+  "/buffet-desserts.jpg": { description: "Flans, fruits frais et petits gâteaux présentés sur plusieurs niveaux." },
+  "/lutteurs.jpg": { description: "La prise au moment exact où l'adversaire quitte le sol." },
+  "/enfant-assis.jpg": { title: "L'enfant et l'ourson", description: "Assis dans les feuilles mortes, un ourson contre lui, il fixe l'objectif." },
+  "/youzou-joueuse.jpg": { title: "Youzou sur le terrain", description: "Maillot jaune et vert de la marque, au bord d'un terrain de basket." },
+  "/robe-rouge.jpg": { description: "Haut court et longue jupe rouges, dans une ambiance de salon tamisée." },
+  "/youzou-livreurs.jpg": { title: "Youzou dans la rue", description: "Casier de bouteilles à la main, la marque va à la rencontre des clients." },
+  "/spectateurs-tradition.jpg": { description: "Le corps blanchi, au milieu de la foule d'une fête traditionnelle." },
+  "/youzou-canette.jpg": { description: "La canette verte aux arômes de citron, en gros plan." },
+  "/chanteur-chemise-jaune.jpg": { description: "Chemise dorée et lunettes de soleil, l'artiste face à son public." },
+  "/youzou-enfant.jpg": { title: "Pause Youzou", description: "Lunettes de soleil et canette fraîche, un après-midi d'été." },
+  "/conteneurs.jpg": { title: "Conteneurs au couchant", description: "Des conteneurs empilés dans la lumière dorée du soir." },
+  "/concert-groupe.jpg": { description: "Chanteurs et danseurs réunis sur scène, sous les lumières rouges." },
+  "/silhouette-mer.jpg": { title: "Silhouette face à la mer", description: "Coucher de soleil sur les Almadies, à Dakar, au Sénégal." },
+  "/croquettes-fromage.jpg": { description: "Croustillantes dehors, fondantes dedans, servies avec leur sauce." },
+  "/salade-composee.jpg": { title: "Salade composée", description: "Crudités, agrumes et rondelle de citron dans un bol noir." },
+  "/duo-bleu.jpg": { description: "Deux artistes partagent le même micro dans la lumière bleue." },
+  "/planche-gratinee.jpg": { title: "Planche gratinée", description: "Un plat gratiné au fromage, ses légumes, ses frites et sa sauce." },
+  "/scene-baobab.jpg": { description: "Musiciens et chanteurs sur une grande scène, devant un décor de baobab." },
+  "/bocal-rouge.jpg": { description: "Une boisson rouge et glacée, servie dans un bocal en verre." },
+  "/cocktails-comptoir.jpg": { description: "Cinq cocktails, cinq couleurs, alignés sur le bar." },
+  "/garcon-honneur.jpg": { title: "Le garçon d'honneur", description: "Nœud papillon en place et veste à la main, pendant les préparatifs." },
+  "/reunion-sourires.jpg": { description: "Des sourires au cœur d'une séance de travail." },
+  "/robe-violette.jpg": { description: "Une robe sirène en pagne violet, vue de dos, lors d'un défilé de jeunes créateurs en 2022." },
+  "/visage-peint.jpg": { title: "Visage peint", description: "Des motifs blancs sur la peau, en gros plan et en noir et blanc." },
+  "/petit-dejeuner.jpg": { description: "Œufs, saucisses, toasts, café et jus d'orange : la table du matin vue d'en haut." },
+  "/reunion-tableau.jpg": { description: "Les idées s'écrivent directement au mur pendant un atelier." },
+  "/table-restaurant.jpg": { description: "Verres, serviettes et premiers plats, avant l'arrivée des convives." },
+  "/reunion-atelier.jpg": { description: "L'équipe réunie autour du tableau, en plein échange." },
+  "/pizza-partagee.jpg": { title: "Une part de pizza", description: "La première part se détache, le fromage encore fondant." },
+  "/beaufort-amies.jpg": { title: "Deux amies et une Beaufort", description: "Des éclats de rire devant les couleurs de la marque." },
+  "/officiels-assis.jpg": { description: "Au premier rang des officiels, pendant une cérémonie." },
+  "/mosquee-mer.jpg": { description: "Ses deux minarets se dressent entre la falaise et l'océan." },
+  "/beaufort-plateaux.jpg": { description: "Brochettes, poulet et bouchées autour d'un seau de bières fraîches." },
+  "/arbre-plante.jpg": { description: "Un geste symbolique : les premiers arrosages d'un jeune arbre." },
+  "/beaufort-seau.jpg": { title: "Beaufort en lumière", description: "Le seau à glace de la marque s'illumine dans la nuit." },
+  "/discours-pia.jpg": { description: "Une prise de parole devant les couleurs de la PIA et d'Arise." },
+  "/champagne-verse.jpg": { title: "Le champagne est servi", description: "L'instant où les bulles remplissent le verre." },
+  "/robe-pagne.jpg": { title: "Robe en pagne", description: "Une robe ajustée turquoise et orange, une pose pleine d'expression sur fond blanc." },
+  "/champagne-pommery.jpg": { title: "Champagne Pommery", description: "Le seau bleu de la maison et un plateau de canapés, prêts pour la soirée." },
+  "/maquette-pia.jpg": { description: "Une visite guidée de la plateforme industrielle, autour de sa maquette." },
+  "/castel-degustation.jpg": { title: "Dégustation Maison Castel", description: "Un verre de vin rouge servi aux invités de la maison." },
+  "/rochers-mousse.jpg": { description: "Mousse verte, pierres sombres et une brique polie par la mer." },
+  "/discours-tribune.jpg": { description: "Une prise de parole aux Africa Prosperity Dialogues 2025." },
+  "/castel-caisse.jpg": { description: "Quatre bouteilles couchées dans leur caisse en bois." },
+  "/conference-orateur.jpg": { description: "Deuxième Grande Rencontre des Compliance et Risk Officers du Togo, à Lomé, en juillet 2025." },
+  "/castel-flute.jpg": { title: "Une flûte levée", description: "Les bulles au premier plan, le sourire juste derrière." },
+  "/biere-sac-rouge.jpg": { title: "La première gorgée", description: "Tee-shirt rouge et grand soleil, le goût de la fraîcheur." },
+  "/signature-document.jpg": { description: "Le stylo se pose sur le papier : l'instant de la signature." },
+  "/bieres-trinquer.jpg": { title: "Trois bouteilles trinquent", description: "Un toast entre amis sur fond de ciel bleu." },
+  "/conference-salle.jpg": { description: "Tous les participants réunis pour la photo de groupe." },
+  "/immeuble-chantier.jpg": { title: "Immeuble en construction", description: "Une grue et des façades de béton, en noir et blanc." },
+  "/chateau-cavalier.jpg": { title: "Château Cavalier", description: "Trois bouteilles de vin au frais dans le seau rouge de la marque." },
+  "/tenue-verte.jpg": { title: "Longue tenue verte", description: "Une tenue ample et brodée, présentée en plein soleil avec son chapeau." },
+  "/biere-voiture.jpg": { title: "Pouce levé", description: "Un grand sourire à la fenêtre de la voiture, la bouteille en avant." },
+  "/conference-pupitre.jpg": { description: "Une intervention au pupitre, à Lomé, en juillet 2025." },
+  "/menu-restaurant.jpg": { title: "Le choix du menu", description: "Le serveur et son client parcourent la carte." },
+  "/conference-invite.jpg": { description: "Un participant au milieu de l'assemblée, à Lomé, en juillet 2025." },
+  "/conference-panel.jpg": { description: "Cinq intervenants échangent sur scène, à Lomé, en juillet 2025." },
+  "/defile-raye.jpg": { title: "Robe rayée sur le podium", description: "" },
+};
+
+type ListedPhoto = Pick<PortfolioItem, "src" | "category" | "title" | "description"> & { alt: string };
+
+/**
+ * Title and description of a photo. The texts of the PDFs come first; a title that
+ * only repeats the category is replaced by what the photo shows.
+ */
+export function photoText({ src, category, title, description, alt }: ListedPhoto): Required<PhotoText> {
+  const text = PHOTO_TEXTS[src];
+  return {
+    title: title === category ? text?.title ?? alt : title,
+    description: description || (text?.description ?? ""),
+  };
+}

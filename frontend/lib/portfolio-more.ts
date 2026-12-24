@@ -16,7 +16,7 @@ export const MORE_PORTFOLIO_ITEMS: readonly AddedPhoto[] = [
   { src: "/bar-exterieur.jpg", alt: "Boissons alignées sur un bar en plein air", category: "Événements", title: "Événements", description: "" },
   { src: "/guinness-main.jpg", alt: "Bouteille de Guinness tenue en main", category: "Commercial", title: "Commercial", description: "" },
   { src: "/robe-rouge-portrait.jpg", alt: "Femme en robe rouge, regard vers l'objectif", category: "Séance photo / Model", title: "Séance photo / Model", description: "" },
-  { src: "/guinness-detente.jpg", alt: "Homme allongé buvant une Guinness", category: "Commercial", title: "Commercial", description: "" },
+  { src: "/guinness-detente.jpg", alt: "Personne souriante, une Guinness à la main", category: "Commercial", title: "Commercial", description: "" },
   { src: "/taxi.jpg", alt: "Enseigne de taxi allumée la nuit", category: "Nature morte", title: "Nature morte", description: "" },
   { src: "/drapeau-nuit.jpg", alt: "Drapeau éclairé par un projecteur la nuit", category: "Nature morte", title: "Nature morte", description: "" },
   { src: "/table-fleurie.jpg", alt: "Table d'honneur fleurie", category: "Événements", title: "Événements", description: "" },

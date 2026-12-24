@@ -1,7 +1,9 @@
+import type { Metadata } from "next";
 import Photo from "./components/Photo";
 import Link from "next/link";
 import Doors, { type Door } from "./components/Doors";
 import ServiceIndex from "./components/ServiceIndex";
+import StudioJsonLd from "./components/StudioJsonLd";
 import ContactBand from "./components/ContactBand";
 import { imageProps } from "@/lib/api";
 import { homePhoto } from "@/lib/home-photos";
@@ -9,6 +11,8 @@ import { photoAlt } from "@/lib/portfolio-data";
 import { sitePortfolio, siteServices } from "@/lib/server/site-content";
 import type { Category } from "@/lib/types";
 import ClientLogos from "./components/ClientLogos";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 interface HomeDoor {
   category: Category;
@@ -130,6 +134,7 @@ export default async function Home() {
       <ClientLogos />
 
       <ContactBand />
+      <StudioJsonLd />
     </>
   );
 }

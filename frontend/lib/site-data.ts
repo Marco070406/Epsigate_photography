@@ -10,7 +10,8 @@ export const DEFAULT_SERVICES: ServiceItem[] = [
     badge: "Prestation Studio & Plein Air",
     title: "Séance photo / Model",
     image: "/robe-wax.jpg",
-    description: "",
+    description:
+      "En studio ou en plein air, en solo ou à plusieurs, chaque séance met en valeur votre tenue, votre regard et votre personnalité.",
     advantages: [
       "Accompagnement stylistique et pose guidée",
       "Plateau technique professionnel climatisé",
@@ -68,7 +69,8 @@ export const DEFAULT_SERVICES: ServiceItem[] = [
     badge: "Galas & Soirées Prestigieuses",
     title: "Événements",
     image: "/signature-partenariat.jpg",
-    description: "",
+    description:
+      "Concerts, anniversaires, cérémonies, conférences et fêtes traditionnelles : nous capturons les moments qui inspirent et qui marquent.",
     advantages: [
       "Livraison express pour vos relations presse / réseaux sociaux",
       "Discrétion absolue et élégance en toutes circonstances",
@@ -97,7 +99,8 @@ export const DEFAULT_SERVICES: ServiceItem[] = [
     badge: "Post-Production d'Excellence",
     title: "Retouche & Traitement d'Images",
     image: "/mariee-voile.jpg",
-    description: "",
+    description:
+      "Lumière, couleurs et finitions : vos images sont travaillées avec soin après la prise de vue, pour révéler la beauté et l'émotion qui s'en dégagent.",
     advantages: [
       "Retouche de peau High-End par séparation de fréquence",
       "Harmonisation de palettes et Color Grading sur mesure",

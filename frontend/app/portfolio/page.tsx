@@ -6,6 +6,7 @@ import { sitePortfolio } from "@/lib/server/site-content";
 import PortfolioGallery from "./PortfolioGallery";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/portfolio" },
   title: "Portfolio",
   description:
     "Découvrez mon univers visuel, où chaque image est une histoire à raconter. Epsigate Photography, Lomé.",

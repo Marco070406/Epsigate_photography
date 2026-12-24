@@ -3,6 +3,7 @@ import Photo from "../components/Photo";
 import ContactBand from "../components/ContactBand";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/a-propos" },
   title: "À propos",
   description:
     "Mawusse K. Felegnan, Epsigate Photography, Lomé : mon appareil photo est mon outil de storytelling.",

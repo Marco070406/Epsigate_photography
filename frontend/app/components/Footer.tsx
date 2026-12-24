@@ -72,6 +72,7 @@ export default function Footer({ settings }: { settings: PublicSettings }) {
         </p>
         <div className="container footer-bottom">
           <p suppressHydrationWarning>© {new Date().getFullYear()} Epsigate Photography, Lomé, Togo</p>
+          <Link href="/confidentialite">Confidentialité</Link>
           <FullLoadLink href="/admin">Espace administration</FullLoadLink>
         </div>
       </footer>

@@ -1,4 +1,5 @@
 import { MORE_PORTFOLIO_ITEMS } from "@/lib/portfolio-more";
+import { photoText } from "@/lib/portfolio-texts";
 import type { PortfolioItem } from "@/lib/types";
 
 /**
@@ -55,8 +56,8 @@ export const DEFAULT_PORTFOLIO: PortfolioItem[] = [
   ...PORTFOLIO_ITEMS.filter((item) => "oldTitles" in item),
   ...MORE_PORTFOLIO_ITEMS.map((item) => ({ ...item, featured: false })),
 ].map(
-  ({ src, title, category, description, featured }, index) => ({
-    id: index + 1, src, title, category, description, featured,
+  (item, index) => ({
+    id: index + 1, src: item.src, category: item.category, featured: item.featured, ...photoText(item),
   })
 );
 

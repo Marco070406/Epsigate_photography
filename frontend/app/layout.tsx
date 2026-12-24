@@ -5,6 +5,7 @@ import "./globals.css";
 import ThemeProvider, { themeInitScript } from "./components/ThemeProvider";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
+import { SITE_URL } from "@/lib/seo";
 import { siteSettings } from "@/lib/server/site-content";
 
 /** Longest time, in seconds, a page can stay behind the database (see site-content.ts). */
@@ -18,6 +19,7 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Epsigate Photography - Studio de photographie professionnelle",
     template: "%s | Epsigate Photography",

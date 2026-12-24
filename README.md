@@ -32,6 +32,12 @@ npm run dev
 - Administration : http://localhost:3000/admin (code `ADMIN_PIN`)
 - Santé de l'API et de la base : http://localhost:3000/api/health
 
+## Tests
+
+`npm test` dans `frontend`. Les tests de la base ne se lancent que si `TEST_DATABASE_URL`
+désigne une base locale dont le nom contient « test » (ses tables sont effacées). GitHub
+lance tous les tests à chaque push (`.github/workflows/tests.yml`).
+
 ## Production (Vercel)
 
 Projet Vercel `epsigate-photography`, dossier racine `frontend`, relié à ce dépôt :

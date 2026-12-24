@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { API_BASE_URL } from "@/lib/api";
 import Select from "../components/fields/Select";
@@ -256,6 +257,10 @@ export default function ContactForm({ services }: ContactFormProps) {
       >
         {loading ? "Envoi en cours…" : "Envoyer ma demande"}
       </button>
+      <p className="form-privacy">
+        Vos coordonnées servent uniquement à répondre à votre demande.{" "}
+        <Link href="/confidentialite">Comment nous les utilisons</Link>
+      </p>
     </form>
   );
 }
