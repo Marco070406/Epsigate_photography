@@ -49,7 +49,7 @@ export function TikTokIcon({ size = 20, className = "", ...props }: IconProps) {
     <svg
       width={size}
       height={size}
-      viewBox="0 0 24 24"
+      viewBox="1.8 2.3 19.4 19.4"
       fill="none"
       stroke="currentColor"
       strokeWidth="2"
