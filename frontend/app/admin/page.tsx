@@ -40,6 +40,8 @@ import type {
   MessageStatus,
 } from "@/lib/types";
 import { PORTFOLIO_CATEGORIES } from "@/lib/types";
+import Select from "@/app/components/fields/Select";
+import { useConfirm } from "@/app/components/fields/useConfirm";
 
 import { API_BASE_URL, uploadImage, saveAdminToken, clearAdminToken, getAdminToken, imageProps } from "@/lib/api";
 
@@ -53,6 +55,17 @@ function writeHeaders(): Record<string, string> {
 
 const CATEGORIES: Category[] = ["Tous", ...PORTFOLIO_CATEGORIES];
 
+const CATEGORY_OPTIONS = PORTFOLIO_CATEGORIES.map((category) => ({
+  value: category,
+  label: category,
+}));
+
+const STATUS_OPTIONS: { value: MessageStatus; label: string }[] = [
+  { value: "nouveau", label: "Nouveau" },
+  { value: "traité", label: "Traité" },
+  { value: "archivé", label: "Archivé" },
+];
+
 const PRESET_IMAGES = [
   { label: "Mariage à Oshakati", value: "/mariage-oshakati.jpg" },
   { label: "Mode Haute Couture", value: "/robe-wax.jpg" },
@@ -64,6 +77,7 @@ const PRESET_IMAGES = [
 ];
 
 export default function AdminPage() {
+  const { confirm, dialog } = useConfirm();
   // Auth state
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
   const [pinCode, setPinCode] = useState("");
@@ -333,7 +347,7 @@ export default function AdminPage() {
   };
 
   const handleDeleteMessage = async (id: string) => {
-    if (!confirm("Voulez-vous vraiment supprimer ce message ?")) return;
+    if (!(await confirm("Voulez-vous vraiment supprimer ce message ?"))) return;
     try {
       const res = await fetch(`${API_BASE_URL}/messages/${id}`, {
         method: "DELETE",
@@ -478,7 +492,7 @@ export default function AdminPage() {
   };
 
   const handleDeleteService = async (id: string) => {
-    if (!confirm("Voulez-vous vraiment supprimer cette prestation ?")) return;
+    if (!(await confirm("Voulez-vous vraiment supprimer cette prestation ?"))) return;
     try {
       const res = await fetch(`${API_BASE_URL}/services/${id}`, {
         method: "DELETE",
@@ -577,7 +591,7 @@ export default function AdminPage() {
   };
 
   const handleDeletePhoto = async (id: number) => {
-    if (!confirm("Voulez-vous supprimer cette photo du portfolio ?")) return;
+    if (!(await confirm("Voulez-vous supprimer cette photo du portfolio ?"))) return;
     try {
       const res = await fetch(`${API_BASE_URL}/portfolio/${id}`, {
         method: "DELETE",
@@ -660,7 +674,7 @@ export default function AdminPage() {
   };
 
   const handleDeleteTeamMember = async (id: string) => {
-    if (!confirm("Voulez-vous retirer ce membre de l'équipe ?")) return;
+    if (!(await confirm("Voulez-vous retirer ce membre de l'équipe ?"))) return;
     try {
       const res = await fetch(`${API_BASE_URL}/team/${id}`, {
         method: "DELETE",
@@ -1027,21 +1041,13 @@ export default function AdminPage() {
                           {msg.message}
                         </td>
                         <td>
-                          <select
+                          <Select
                             value={msg.status}
-                            onChange={(e) =>
-                              handleUpdateStatus(
-                                msg.id,
-                                e.target.value as MessageStatus
-                              )
-                            }
-                            className="form-select-admin"
-                            style={{ padding: "4px 8px", fontSize: "0.78rem" }}
-                          >
-                            <option value="nouveau">Nouveau</option>
-                            <option value="traité">Traité</option>
-                            <option value="archivé">Archivé</option>
-                          </select>
+                            options={STATUS_OPTIONS}
+                            onChange={(status) => handleUpdateStatus(msg.id, status as MessageStatus)}
+                            className="form-select-admin picker-compact"
+                            aria-label={`Statut du message de ${msg.name}`}
+                          />
                         </td>
                         <td>
                           <div className="action-btn-group">
@@ -2012,24 +2018,14 @@ export default function AdminPage() {
                   <span style={{ fontSize: "0.78rem", color: "#a39ba2" }}>Ou choisir un visuel prédéfini :</span>
                 </div>
 
-                <select
+                <Select
                   value={serviceForm.image}
-                  onChange={(e) =>
-                    setServiceForm({
-                      ...serviceForm,
-                      image: e.target.value,
-                      customImage: "",
-                    })
-                  }
+                  options={PRESET_IMAGES}
+                  onChange={(image) => setServiceForm({ ...serviceForm, image, customImage: "" })}
                   className="form-select-admin"
                   style={{ marginBottom: "8px" }}
-                >
-                  {PRESET_IMAGES.map((img) => (
-                    <option key={img.value} value={img.value}>
-                      {img.label} ({img.value})
-                    </option>
-                  ))}
-                </select>
+                  aria-label="Visuel prédéfini"
+                />
 
                 <input
                   type="text"
@@ -2154,22 +2150,13 @@ export default function AdminPage() {
 
               <div className="form-group-admin">
                 <label className="form-label-admin">Catégorie *</label>
-                <select
+                <Select
                   value={photoForm.category}
-                  onChange={(e) =>
-                    setPhotoForm({
-                      ...photoForm,
-                      category: e.target.value as Category,
-                    })
-                  }
+                  options={CATEGORY_OPTIONS}
+                  onChange={(category) => setPhotoForm({ ...photoForm, category: category as Category })}
                   className="form-select-admin"
-                >
-                  {CATEGORIES.filter((c) => c !== "Tous").map((cat) => (
-                    <option key={cat} value={cat}>
-                      {cat}
-                    </option>
-                  ))}
-                </select>
+                  aria-label="Catégorie"
+                />
               </div>
 
               {/* UPLOAD ZONE FOR PORTFOLIO */}
@@ -2201,24 +2188,14 @@ export default function AdminPage() {
                   <span style={{ fontSize: "0.78rem", color: "#a39ba2" }}>Ou choisir parmi les presets :</span>
                 </div>
 
-                <select
+                <Select
                   value={photoForm.src}
-                  onChange={(e) =>
-                    setPhotoForm({
-                      ...photoForm,
-                      src: e.target.value,
-                      customSrc: "",
-                    })
-                  }
+                  options={PRESET_IMAGES}
+                  onChange={(src) => setPhotoForm({ ...photoForm, src, customSrc: "" })}
                   className="form-select-admin"
                   style={{ marginBottom: "8px" }}
-                >
-                  {PRESET_IMAGES.map((img) => (
-                    <option key={img.value} value={img.value}>
-                      {img.label} ({img.value})
-                    </option>
-                  ))}
-                </select>
+                  aria-label="Visuel prédéfini"
+                />
 
                 <input
                   type="text"
@@ -2449,6 +2426,8 @@ export default function AdminPage() {
           </div>
         </div>
       )}
+
+      {dialog}
     </div>
   );
 }

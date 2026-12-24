@@ -1,0 +1,265 @@
+/* ===== FORM FIELDS DRAWN BY THE SITE: lists, calendar, confirmation ===== */
+html {
+  accent-color: var(--gold);
+  scrollbar-color: var(--gold) var(--bg-primary);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* The browser fills remembered values on a blue background otherwise */
+.form-input:-webkit-autofill {
+  -webkit-text-fill-color: var(--text-primary);
+  box-shadow: inset 0 0 0 100px color-mix(in srgb, var(--gold) 14%, var(--bg-secondary));
+}
+
+.picker {
+  position: relative;
+}
+
+.picker-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.picker-trigger > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.picker-trigger[aria-expanded="true"] {
+  border-color: var(--gold-text);
+}
+
+.picker-placeholder {
+  color: var(--text-secondary);
+}
+
+.picker-icon {
+  flex-shrink: 0;
+  color: var(--gold-text);
+  transition: transform var(--transition-fast);
+}
+
+.picker-trigger[role="combobox"][aria-expanded="true"] .picker-icon {
+  transform: rotate(180deg);
+}
+
+.picker-panel {
+  position: fixed;
+  inset: auto;
+  z-index: 1000;
+  max-width: calc(100vw - 24px);
+  overflow-y: auto;
+  border: 1px solid var(--gold);
+  border-radius: 4px;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-family: var(--font-main);
+  box-shadow: var(--shadow-lg);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) transparent;
+  animation: picker-in 0.16s ease-out;
+}
+
+@keyframes picker-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.picker-panel:has(.picker-list) {
+  max-height: 372px;
+}
+
+.picker-list {
+  list-style: none;
+}
+
+.picker-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 46px;
+  padding: 8px 14px;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.picker-option[aria-selected="true"] {
+  font-weight: 700;
+}
+
+.picker-option.is-active {
+  background: var(--gold);
+  color: var(--on-gold);
+}
+
+/* ===== CALENDAR ===== */
+.calendar {
+  padding: 16px;
+}
+
+.calendar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.calendar-month {
+  font-size: 1.1rem;
+}
+
+.calendar-month::first-letter {
+  text-transform: uppercase;
+}
+
+.calendar-nav,
+.calendar-day {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.calendar-nav {
+  width: 40px;
+  color: var(--gold-text);
+}
+
+.calendar-nav:hover:not(:disabled),
+.calendar-day:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--gold) 28%, transparent);
+}
+
+.calendar-nav:disabled,
+.calendar-day:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.calendar-grid {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.calendar-grid th {
+  padding: 6px 0;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.calendar-day {
+  width: 40px;
+  margin-inline: auto;
+}
+
+.calendar-day[aria-current="date"] {
+  box-shadow: inset 0 0 0 1.5px var(--gold);
+}
+
+.calendar-day[aria-pressed="true"],
+.calendar-day[aria-pressed="true"]:hover {
+  background: var(--gold);
+  color: var(--on-gold);
+  font-weight: 700;
+}
+
+.picker-panel :focus-visible {
+  outline-offset: -2px;
+}
+
+.calendar-clear {
+  display: block;
+  min-height: 40px;
+  margin: 8px auto 0;
+  padding: 0 14px;
+  border: 0;
+  background: none;
+  color: var(--gold-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.calendar-clear:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+/* ===== FIELD ERRORS ===== */
+.field-error {
+  margin-top: 6px;
+  font-size: 0.92rem;
+  color: #b42318;
+}
+
+[data-theme="dark"] .field-error {
+  color: #ff9c90;
+}
+
+.form-input[aria-invalid="true"],
+.form-textarea[aria-invalid="true"] {
+  border-color: #b42318;
+}
+
+/* ===== ADMIN: always dark, whatever the visitor's theme ===== */
+.admin-wrapper .picker,
+.confirm-dialog {
+  color-scheme: dark;
+  --bg-secondary: #1a1410;
+  --text-primary: #f3f3f5;
+  --text-secondary: #b0a89f;
+  --gold-text: #d4af37;
+}
+
+.confirm-dialog {
+  width: min(420px, calc(100vw - 32px));
+  margin: auto;
+  padding: 28px;
+  border: 1px solid var(--gold);
+  border-radius: 4px;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-size: 1.05rem;
+}
+
+.confirm-dialog::backdrop {
+  background: rgb(0 0 0 / 0.65);
+}
+
+.confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.admin-wrapper .picker-option {
+  min-height: 40px;
+  font-size: 0.88rem;
+}
+
+.picker-compact {
+  min-width: 118px;
+  padding: 6px 10px;
+  font-size: 0.8rem;
+}

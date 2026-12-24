@@ -3,9 +3,21 @@
 import { useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { API_BASE_URL } from "@/lib/api";
+import Select from "../components/fields/Select";
+import DateField from "../components/fields/DateField";
+import { PURPOSE_OPTIONS, SERVICE_OPTIONS, TIME_OPTIONS, invalidFields } from "./form-fields";
 
 /** Service ids of the "Services" page that differ from this form's options. */
 const SERVICE_ALIASES: Record<string, string> = { "shooting-studio": "studio" };
+
+function FieldError({ id, errors }: { id: string; errors: Record<string, string> }) {
+  if (!errors[id]) return null;
+  return (
+    <p id={`${id}-error`} className="field-error">
+      {errors[id]}
+    </p>
+  );
+}
 
 export default function ContactForm() {
   const searchParams = useSearchParams();
@@ -14,7 +26,7 @@ export default function ContactForm() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
-  const [today] = useState(() => new Date().toISOString().split("T")[0]);
+  const [errors, setErrors] = useState<Record<string, string>>({});
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -27,9 +39,16 @@ export default function ContactForm() {
     honeypot: "",
   });
 
-  const handleSubmit = async (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setErrorMessage("");
+    const found = invalidFields(e.currentTarget);
+    setErrors(found);
+    const firstInvalid = Object.keys(found)[0];
+    if (firstInvalid) {
+      document.getElementById(firstInvalid)?.focus();
+      return;
+    }
     setLoading(true);
 
     try {
@@ -54,6 +73,14 @@ export default function ContactForm() {
     }
   };
 
+  const clearError = (e: FormEvent<HTMLFormElement>) => {
+    const { id } = e.target as HTMLElement;
+    if (errors[id]) setErrors({ ...errors, [id]: "" });
+  };
+
+  const errorProps = (id: string) =>
+    errors[id] ? { "aria-invalid": true, "aria-describedby": `${id}-error` } : {};
+
   if (submitted) {
     return (
       <div className="form-success" id="contact-success" role="status">
@@ -64,7 +91,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} id="contact-form">
+    <form onSubmit={handleSubmit} onInput={clearError} id="contact-form" noValidate>
       {errorMessage && (
         <p className="form-error" role="alert">
           {errorMessage}
@@ -86,19 +113,12 @@ export default function ContactForm() {
         <label htmlFor="purpose" className="form-label">
           Nature de votre demande *
         </label>
-        <select
+        <Select
           id="purpose"
-          className="form-select"
           value={formData.purpose}
-          onChange={(e) =>
-            setFormData({ ...formData, purpose: e.target.value })
-          }
-        >
-          <option value="devis">Demande de devis personnalisé</option>
-          <option value="reservation">Réservation de séance photo</option>
-          <option value="infos">Informations générales</option>
-          <option value="partenariat">Partenariat & Presse</option>
-        </select>
+          options={PURPOSE_OPTIONS}
+          onChange={(purpose) => setFormData({ ...formData, purpose })}
+        />
       </div>
 
       <div className="form-row">
@@ -109,6 +129,7 @@ export default function ContactForm() {
           <input
             type="text"
             id="name"
+            {...errorProps("name")}
             required
             placeholder="Ex. Koffi Mensah"
             className="form-input"
@@ -117,6 +138,7 @@ export default function ContactForm() {
               setFormData({ ...formData, name: e.target.value })
             }
           />
+          <FieldError id="name" errors={errors} />
         </div>
 
         <div className="form-group">
@@ -126,6 +148,7 @@ export default function ContactForm() {
           <input
             type="email"
             id="email"
+            {...errorProps("email")}
             required
             placeholder="koffi@exemple.tg"
             className="form-input"
@@ -134,6 +157,7 @@ export default function ContactForm() {
               setFormData({ ...formData, email: e.target.value })
             }
           />
+          <FieldError id="email" errors={errors} />
         </div>
       </div>
 
@@ -145,6 +169,7 @@ export default function ContactForm() {
           <input
             type="tel"
             id="phone"
+            {...errorProps("phone")}
             required
             placeholder="+228 90 12 34 56"
             maxLength={30}
@@ -156,29 +181,19 @@ export default function ContactForm() {
               setFormData({ ...formData, phone: e.target.value })
             }
           />
+          <FieldError id="phone" errors={errors} />
         </div>
 
         <div className="form-group">
           <label htmlFor="service" className="form-label">
             Prestation concernée
           </label>
-          <select
+          <Select
             id="service"
-            className="form-select"
             value={formData.service}
-            onChange={(e) =>
-              setFormData({ ...formData, service: e.target.value })
-            }
-          >
-            <option value="studio">Séance photo / Model</option>
-            <option value="mariage">Mariage</option>
-            <option value="mode">Soirée de la mode</option>
-            <option value="portrait">Photo professionnelle</option>
-            <option value="evenementiel">Événements</option>
-            <option value="commercial">Publicité</option>
-            <option value="retouche">Retouche</option>
-            <option value="autre">Autre projet</option>
-          </select>
+            options={SERVICE_OPTIONS}
+            onChange={(service) => setFormData({ ...formData, service })}
+          />
         </div>
       </div>
 
@@ -187,29 +202,21 @@ export default function ContactForm() {
           <label htmlFor="date" className="form-label">
             Date envisagée (optionnel)
           </label>
-          <input
-            type="date"
+          <DateField
             id="date"
-            className="form-input"
-            min={today}
             value={formData.date}
-            onChange={(e) =>
-              setFormData({ ...formData, date: e.target.value })
-            }
+            onChange={(date) => setFormData({ ...formData, date })}
           />
         </div>
         <div className="form-group">
           <label htmlFor="time" className="form-label">
             Heure envisagée (optionnel)
           </label>
-          <input
-            type="time"
+          <Select
             id="time"
-            className="form-input"
             value={formData.time}
-            onChange={(e) =>
-              setFormData({ ...formData, time: e.target.value })
-            }
+            options={TIME_OPTIONS}
+            onChange={(time) => setFormData({ ...formData, time })}
           />
         </div>
       </div>
@@ -220,6 +227,7 @@ export default function ContactForm() {
         </label>
         <textarea
           id="message"
+          {...errorProps("message")}
           required
           rows={4}
           maxLength={5000}
@@ -230,6 +238,7 @@ export default function ContactForm() {
             setFormData({ ...formData, message: e.target.value })
           }
         />
+        <FieldError id="message" errors={errors} />
       </div>
 
       <button

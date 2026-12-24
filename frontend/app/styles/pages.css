@@ -263,11 +263,6 @@
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 45%, transparent);
 }
 
-[data-theme="dark"] .form-input,
-[data-theme="dark"] .form-select {
-  color-scheme: dark;
-}
-
 .form-error {
   margin-bottom: 22px;
   padding: 14px 16px;
