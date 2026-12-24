@@ -42,8 +42,7 @@ export default async function PrivacyPage() {
           <p>
             Votre demande est enregistrée dans la base de données du site et envoyée à la boîte mail du studio. Vous
             recevez aussi un email de confirmation. Seul le studio y a accès, avec les prestataires techniques qui font
-            fonctionner le site : Vercel (hébergement), Neon (base de données) et Google (emails). Leurs serveurs peuvent
-            se trouver hors du Togo.
+            fonctionner le site. Leurs serveurs peuvent se trouver hors du Togo.
           </p>
           <p>Votre demande est conservée jusqu’à ce que le studio la supprime, de lui-même ou parce que vous le demandez.</p>
         </section>
