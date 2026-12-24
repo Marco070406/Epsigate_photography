@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { DEFAULT_SETTINGS, INSTAGRAM_URL, telUrl, whatsappUrl } from "@/lib/site-data";
+import { DEFAULT_SETTINGS, FACEBOOK_URL, INSTAGRAM_URL, telUrl, whatsappUrl } from "@/lib/site-data";
 import { useApiData } from "@/lib/useApiData";
-import { InstagramIcon, WhatsAppIcon } from "./Icons";
+import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "./Icons";
 
 const FOOTER_LINKS = [
   { href: "/portfolio", label: "Portfolio" },
@@ -48,10 +48,24 @@ export default function Footer() {
               </Link>
             ))}
           </nav>
-          <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="footer-social">
-            <InstagramIcon size={20} />
-            @epsigate_photography
-          </a>
+          <div className="footer-social">
+            <a
+              href={FACEBOOK_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Epsigate Photography sur Facebook"
+            >
+              <FacebookIcon size={26} />
+            </a>
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Epsigate Photography sur Instagram"
+            >
+              <InstagramIcon size={26} />
+            </a>
+          </div>
         </div>
         <p className="footer-wordmark" aria-hidden="true">
           Epsigate

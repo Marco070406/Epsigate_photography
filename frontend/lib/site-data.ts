@@ -128,6 +128,7 @@ export const DEFAULT_SETTINGS = {
 };
 
 export const INSTAGRAM_URL = "https://www.instagram.com/epsigate_photography";
+export const FACEBOOK_URL = "https://www.facebook.com/TheGate09";
 
 interface Client {
   name: string;

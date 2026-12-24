@@ -227,10 +227,22 @@
 }
 
 .footer-social {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 700;
+  display: flex;
+  gap: 4px;
+  /* The icons, not their touch areas, line up with the text */
+  margin: -9px;
+}
+
+.footer-social a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  transition: opacity var(--transition-fast);
+}
+
+.footer-social a:hover {
+  opacity: 0.6;
 }
 
 /* The name closes the page edge to edge, like a sign over the gate */
