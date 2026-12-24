@@ -35,12 +35,9 @@ export const metadata: Metadata = {
     "portrait",
     "Epsigate",
   ],
-  openGraph: {
-    title: "Epsigate Photography",
-    description:
-      "Vivez l'instant présent.",
-    type: "website",
-  },
+  // Shared links: image in opengraph-image.png, title and description of each page
+  openGraph: { type: "website", siteName: "Epsigate Photography", locale: "fr_FR" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
