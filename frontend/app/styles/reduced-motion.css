@@ -55,7 +55,7 @@
     opacity: 1;
   }
 
-  /* Client logos: the strip keeps moving, its button pauses it */
+  /* Client logos: the strip keeps moving */
   .logos-track {
     animation-duration: 66s !important;
     animation-iteration-count: infinite !important;

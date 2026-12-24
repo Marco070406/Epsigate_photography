@@ -395,49 +395,26 @@
   padding: var(--section-space) 0 0;
 }
 
-.clients-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px 32px;
-  margin-bottom: 28px;
-}
-
 .clients h2 {
+  margin-bottom: 28px;
   font-size: 1.15rem;
   line-height: 1.4;
 }
 
-.clients-toggle {
-  text-decoration-line: underline;
-  flex-shrink: 0;
-  cursor: pointer;
-}
-
 /* White in both themes: the logos are drawn for a white page */
 .logos {
-  overflow-x: auto;
-  scrollbar-width: thin;
-  scrollbar-color: #d9d2cc #ffffff;
-  background: #ffffff;
-}
-
-.logos.is-playing {
   overflow: hidden;
+  background: #ffffff;
 }
 
 .logos-track {
   display: flex;
   width: max-content;
   min-width: 200%;
-  animation: logos-scroll 66s linear infinite paused;
+  animation: logos-scroll 66s linear infinite;
 }
 
-.logos.is-playing .logos-track {
-  animation-play-state: running;
-}
-
-.logos.is-playing:hover .logos-track {
+.logos:hover .logos-track {
   animation-play-state: paused;
 }
 
