@@ -3,9 +3,10 @@
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent } from "react";
 import Photo from "./Photo";
 import Link from "next/link";
+import { imageProps } from "@/lib/api";
 import type { Category } from "@/lib/types";
 
-interface Door {
+export interface Door {
   category: Category;
   label: string;
   src: string;
@@ -13,14 +14,6 @@ interface Door {
   /** object-position keeping the face visible in the narrow, closed state */
   focus: string;
 }
-
-const DOORS: Door[] = [
-  { category: "Mariage", label: "Mariage", src: "/mariage-oshakati.jpg", alt: "Mariés enlacés sous les arbres", focus: "48% 20%" },
-  { category: "Portrait", label: "Portrait", src: "/portrait-afro.jpg", alt: "Femme aux cheveux afro, la main tendue", focus: "50% 30%" },
-  { category: "Séance photo / Model", label: "Séance photo", src: "/robe-wax.jpg", alt: "Modèle en longue robe wax bleu et orange", focus: "50% 12%" },
-  { category: "Événements", label: "Événements", src: "/concert-scene.jpg", alt: "Chanteur sur scène en chemise rayée", focus: "50% 20%" },
-  { category: "Commercial", label: "Commercial", src: "/cocktail.jpg", alt: "Cocktail glacé sur le comptoir d'un bar", focus: "50% 50%" },
-];
 
 const INITIAL_DOOR = 2;
 const NEXT_DOOR_MS = 3500;
@@ -31,7 +24,7 @@ const NEXT_DOOR_MS = 3500;
  * the round waits while the mouse or the keyboard is on them. An open door
  * leads to its photos.
  */
-export default function Doors() {
+export default function Doors({ doors }: { doors: Door[] }) {
   const [open, setOpen] = useState(INITIAL_DOOR);
   const [held, setHeld] = useState(false);
   const doorsRef = useRef<HTMLElement>(null);
@@ -41,10 +34,10 @@ export default function Doors() {
     if (held) return;
     const timer = setInterval(() => {
       const isOnScreen = (doorsRef.current?.getBoundingClientRect().bottom ?? 0) > 0;
-      if (isOnScreen && !document.hidden) setOpen((open + 1) % DOORS.length);
+      if (isOnScreen && !document.hidden) setOpen((open + 1) % doors.length);
     }, NEXT_DOOR_MS);
     return () => clearInterval(timer);
-  }, [open, held]);
+  }, [open, held, doors.length]);
 
   // On touch screens the first tap only opens the door
   const tapOpensDoor = useRef(false);
@@ -70,7 +63,7 @@ export default function Doors() {
       onFocus={(event) => event.target.matches(":focus-visible") && setHeld(true)}
       onBlur={() => setHeld(false)}
     >
-      {DOORS.map((door, index) => (
+      {doors.map((door, index) => (
         <Link
           key={door.category}
           href={`/portfolio?categorie=${encodeURIComponent(door.category)}`}
@@ -84,7 +77,7 @@ export default function Doors() {
         >
           <span className="door-photo">
             <Photo
-              src={door.src}
+              {...imageProps(door.src)}
               alt={door.alt}
               fill
               sizes="(max-width: 760px) 70vw, 46vw"

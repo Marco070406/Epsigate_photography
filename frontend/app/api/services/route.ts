@@ -4,8 +4,8 @@ import { cachedServices, invalidate } from "@/lib/server/cache";
 import { requireAdmin } from "@/lib/server/auth";
 import { cleanList } from "@/lib/server/validation";
 
-export const GET = api(async (req: Request) => {
-  return publicJson(req, await cachedServices());
+export const GET = api(async () => {
+  return publicJson(await cachedServices());
 }, "Impossible de récupérer les prestations.");
 
 export const POST = api(async (req: Request) => {

@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Briefcase, ExternalLink, Images, LogOut, Mail, Settings } from "lucide-react";
 import { useConfirm } from "../components/fields/useConfirm";
@@ -8,6 +7,7 @@ import { clearAdminToken, getAdminToken } from "@/lib/api";
 import type { MessageItem, PortfolioItem, ServiceItem, SiteSettings } from "@/lib/types";
 import { adminFetch, errorMessage, SessionExpiredError } from "./adminApi";
 import { AdminContext, type AdminTools } from "./AdminContext";
+import FullLoadLink from "../components/FullLoadLink";
 import Login from "./Login";
 import MessagesTab from "./MessagesTab";
 import PortfolioTab from "./PortfolioTab";
@@ -52,9 +52,9 @@ export default function AdminPage() {
       // The messages need a valid session: the other lists are public
       const [allMessages, photos, allServices, details] = await Promise.all([
         adminFetch<MessageItem[]>("/messages"),
-        adminFetch<PortfolioItem[]>("/portfolio?fresh=1"),
-        adminFetch<ServiceItem[]>("/services?fresh=1"),
-        adminFetch<SiteSettings>("/settings?fresh=1"),
+        adminFetch<PortfolioItem[]>("/portfolio"),
+        adminFetch<ServiceItem[]>("/services"),
+        adminFetch<SiteSettings>("/settings"),
       ]);
       setMessages(allMessages);
       setPortfolio(photos);
@@ -127,9 +127,9 @@ export default function AdminPage() {
             ))}
           </nav>
           <div className="admin-row-actions">
-            <Link href="/" className="admin-icon-btn" title="Voir le site" aria-label="Voir le site">
+            <FullLoadLink href="/" className="admin-icon-btn" title="Voir le site" aria-label="Voir le site">
               <ExternalLink size={20} />
-            </Link>
+            </FullLoadLink>
             <button type="button" className="admin-icon-btn" title="Se déconnecter" aria-label="Se déconnecter" onClick={() => askLogin("")}>
               <LogOut size={20} />
             </button>

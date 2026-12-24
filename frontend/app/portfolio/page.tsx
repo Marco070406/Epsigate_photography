@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import ContactBand from "../components/ContactBand";
 import Gallery from "../components/Gallery";
+import { sitePortfolio } from "@/lib/server/site-content";
 import PortfolioGallery from "./PortfolioGallery";
 
 export const metadata: Metadata = {
@@ -10,7 +11,9 @@ export const metadata: Metadata = {
     "Découvrez mon univers visuel, où chaque image est une histoire à raconter. Epsigate Photography, Lomé.",
 };
 
-export default function PortfolioPage() {
+export default async function PortfolioPage() {
+  const items = await sitePortfolio();
+
   return (
     <>
       <section className="container page-intro">
@@ -18,8 +21,8 @@ export default function PortfolioPage() {
         <p>Chaque image est une histoire à raconter.</p>
       </section>
       <section className="gallery-section" aria-label="Photos">
-        <Suspense fallback={<Gallery initialCategory="Tous" />}>
-          <PortfolioGallery />
+        <Suspense fallback={<Gallery items={items} initialCategory="Tous" />}>
+          <PortfolioGallery items={items} />
         </Suspense>
       </section>
       <ContactBand />

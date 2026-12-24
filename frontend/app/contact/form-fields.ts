@@ -7,6 +7,7 @@ export const PURPOSE_OPTIONS: SelectOption[] = [
   { value: "partenariat", label: "Partenariat & Presse" },
 ];
 
+/** Codes of the older messages; the form now sends the title of the service. */
 export const SERVICE_OPTIONS: SelectOption[] = [
   { value: "studio", label: "Séance photo / Model" },
   { value: "mariage", label: "Mariage" },

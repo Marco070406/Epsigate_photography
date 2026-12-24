@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ContactDetails, StudioMap } from "./ContactDetails";
 import ContactForm from "./ContactForm";
+import { siteServices } from "@/lib/server/site-content";
 
 export const metadata: Metadata = {
   title: "Contact et réservation",
@@ -9,7 +10,9 @@ export const metadata: Metadata = {
     "Demandez un devis ou réservez une séance photo avec Epsigate Photography, à Lomé et partout au Togo.",
 };
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const services = (await siteServices()).map(({ id, title }) => ({ id, title }));
+
   return (
     <>
       <section className="container page-intro">
@@ -19,7 +22,7 @@ export default function ContactPage() {
       <section className="container contact-layout">
         <div className="contact-form">
           <Suspense fallback={null}>
-            <ContactForm />
+            <ContactForm services={services} />
           </Suspense>
         </div>
         <ContactDetails />

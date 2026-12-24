@@ -12,9 +12,8 @@ import Photo from "./Photo";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { PORTFOLIO_CATEGORIES, type Category, type PortfolioItem } from "@/lib/types";
 import { imageProps } from "@/lib/api";
-import { DEFAULT_PORTFOLIO, photoAlt } from "@/lib/portfolio-data";
-import { isSmallPhoto, maxViewerWidth, thumbnailRatio } from "@/lib/photos";
-import { useApiData } from "@/lib/useApiData";
+import { photoAlt } from "@/lib/portfolio-data";
+import { isListedLast, maxViewerWidth, thumbnailRatio } from "@/lib/photos";
 
 const CATEGORIES: Category[] = ["Tous", ...PORTFOLIO_CATEGORIES];
 
@@ -44,11 +43,11 @@ function withTransition(update: () => void, cleanup: () => void = () => {}): voi
 }
 
 interface GalleryProps {
+  items: PortfolioItem[];
   initialCategory: Category;
 }
 
-export default function Gallery({ initialCategory }: GalleryProps) {
-  const items = useApiData("/portfolio", DEFAULT_PORTFOLIO);
+export default function Gallery({ items, initialCategory }: GalleryProps) {
   const [category, setCategory] = useState(initialCategory);
   const [shownCount, setShownCount] = useState(BATCH_SIZE);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -56,8 +55,8 @@ export default function Gallery({ initialCategory }: GalleryProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   const chosen = category === "Tous" ? items : items.filter((item) => item.category === category);
-  const large = chosen.filter((item) => !isSmallPhoto(item.src));
-  const small = chosen.filter((item) => isSmallPhoto(item.src));
+  const large = chosen.filter((item) => !isListedLast(item));
+  const small = chosen.filter((item) => isListedLast(item));
   // Small photos come last, in lower rows where they stay sharp
   const photos = [...large, ...small];
   const current = openIndex === null ? null : photos[openIndex];
@@ -143,7 +142,7 @@ export default function Gallery({ initialCategory }: GalleryProps) {
           {...imageProps(item.src)}
           alt=""
           fill
-          sizes={isSmallPhoto(item.src) ? SMALL_SIZES : LARGE_SIZES}
+          sizes={isListedLast(item) ? SMALL_SIZES : LARGE_SIZES}
           priority={index < PRIORITY_PHOTOS}
         />
         <span className="photo-title">{item.title}</span>

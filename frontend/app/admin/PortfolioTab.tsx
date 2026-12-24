@@ -5,6 +5,7 @@ import { ArrowUpToLine, Pencil, Trash2, Upload } from "lucide-react";
 import Photo from "../components/Photo";
 import Select from "../components/fields/Select";
 import { imageProps, uploadImage } from "@/lib/api";
+import { isListedLast } from "@/lib/photos";
 import { photoAlt } from "@/lib/portfolio-data";
 import { PORTFOLIO_CATEGORIES, type Category, type PortfolioItem } from "@/lib/types";
 import { adminFetch, SessionExpiredError } from "./adminApi";
@@ -33,7 +34,8 @@ export default function PortfolioTab({ items, setItems }: TabProps<PortfolioItem
       label: `${name} (${items.filter((photo) => photo.category === name).length})`,
     })),
   ];
-  const found = items.filter(
+  const inSiteOrder = [...items.filter((photo) => !isListedLast(photo)), ...items.filter(isListedLast)];
+  const found = inSiteOrder.filter(
     (photo) =>
       (category === "Tous" || photo.category === category) &&
       matches(words, photo.title, photo.category, photo.description, photoAlt(photo))
@@ -52,8 +54,8 @@ export default function PortfolioTab({ items, setItems }: TabProps<PortfolioItem
 
   const moveFirst = async (photo: PortfolioItem) => {
     try {
-      await adminFetch(`/portfolio/${photo.id}`, { method: "PUT", body: { moveFirst: true } });
-      setItems((current) => [photo, ...current.filter(({ id }) => id !== photo.id)]);
+      const saved = await adminFetch<PortfolioItem>(`/portfolio/${photo.id}`, { method: "PUT", body: { moveFirst: true } });
+      setItems((current) => [saved, ...current.filter(({ id }) => id !== photo.id)]);
       notify("Photo placée en premier.");
     } catch (error) {
       handleError(error);

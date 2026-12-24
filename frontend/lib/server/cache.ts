@@ -2,7 +2,7 @@
  * cache.ts — Public reads served from Next's data cache instead of the database.
  * Every admin write calls invalidate() so visitors see changes immediately.
  */
-import { unstable_cache, revalidateTag } from "next/cache";
+import { unstable_cache, revalidatePath, revalidateTag } from "next/cache";
 import { getPortfolio, getServices, getSiteSettings, getSiteStats } from "./db";
 import { CONTENT_VERSION } from "./content";
 
@@ -20,7 +20,9 @@ export const cachedServices = unstable_cache(getServices, ["services", v], { tag
 export const cachedSettings = unstable_cache(getSiteSettings, ["settings", v], { tags: ["settings"], revalidate: DAY });
 export const cachedStats = unstable_cache(getSiteStats, ["stats", v], { tags: ["stats"], revalidate: DAY });
 
-/** Expires a cached read right away (the next request fetches fresh data). */
+/** Expires cached reads and the pages showing them: the next visit gets the new content. */
 export function invalidate(...tags: CacheTag[]): void {
   for (const tag of tags) revalidateTag(tag, { expire: 0 });
+  // Pages made during the build read the database directly: they carry no tag
+  if (tags.some((tag) => tag !== "stats")) revalidatePath("/", "layout");
 }

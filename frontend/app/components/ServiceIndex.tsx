@@ -4,12 +4,10 @@ import { useState } from "react";
 import Photo from "./Photo";
 import Link from "next/link";
 import { imageProps } from "@/lib/api";
-import { DEFAULT_SERVICES } from "@/lib/site-data";
-import { useApiData } from "@/lib/useApiData";
+import type { ServiceItem } from "@/lib/types";
 
 /** Services as a list; the photo beside it follows the pointed row. */
-export default function ServiceIndex() {
-  const services = useApiData("/services", DEFAULT_SERVICES);
+export default function ServiceIndex({ services }: { services: ServiceItem[] }) {
   const [active, setActive] = useState(0);
 
   return (

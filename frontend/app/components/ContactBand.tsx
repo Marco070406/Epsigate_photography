@@ -1,13 +1,11 @@
-"use client";
-
 import Link from "next/link";
-import { DEFAULT_SETTINGS, whatsappUrl } from "@/lib/site-data";
-import { useApiData } from "@/lib/useApiData";
+import { whatsappUrl } from "@/lib/site-data";
+import { siteSettings } from "@/lib/server/site-content";
 import { WhatsAppIcon } from "./Icons";
 
 /** Closing invitation shared by every public page. */
-export default function ContactBand() {
-  const settings = useApiData("/settings", DEFAULT_SETTINGS);
+export default async function ContactBand() {
+  const settings = await siteSettings();
 
   return (
     <section className="contact-band">

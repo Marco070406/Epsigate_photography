@@ -47,6 +47,8 @@ async function migrate(): Promise<void> {
 
 /** Runs the migration once per instance; retried on the next call if it failed. */
 export function ensureSchema(): Promise<void> {
+  // A build must not change the database of the site still online
+  if (process.env.NEXT_PHASE === "phase-production-build") return Promise.resolve();
   if (!ready) {
     ready = migrate().catch((err) => {
       ready = null;

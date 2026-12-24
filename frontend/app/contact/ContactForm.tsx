@@ -5,10 +5,14 @@ import { useSearchParams } from "next/navigation";
 import { API_BASE_URL } from "@/lib/api";
 import Select from "../components/fields/Select";
 import DateField from "../components/fields/DateField";
-import { PURPOSE_OPTIONS, SERVICE_OPTIONS, TIME_OPTIONS, invalidFields } from "./form-fields";
+import { PURPOSE_OPTIONS, TIME_OPTIONS, invalidFields } from "./form-fields";
 
-/** Service ids of the "Services" page that differ from this form's options. */
-const SERVICE_ALIASES: Record<string, string> = { "shooting-studio": "studio" };
+const DEFAULT_SERVICE_ID = "mariage";
+const OTHER_SERVICE = { value: "autre", label: "Autre projet" };
+
+interface ContactFormProps {
+  services: { id: string; title: string }[];
+}
 
 function FieldError({ id, errors }: { id: string; errors: Record<string, string> }) {
   if (!errors[id]) return null;
@@ -19,9 +23,12 @@ function FieldError({ id, errors }: { id: string; errors: Record<string, string>
   );
 }
 
-export default function ContactForm() {
+export default function ContactForm({ services }: ContactFormProps) {
   const searchParams = useSearchParams();
-  const requestedService = searchParams.get("service") ?? "mariage";
+  const requestedId = searchParams.get("service") ?? DEFAULT_SERVICE_ID;
+  const requestedService = services.find(({ id }) => id === requestedId);
+  // The title is sent, so that a message stays readable once its service is deleted
+  const serviceOptions = [...services.map(({ title }) => ({ value: title, label: title })), OTHER_SERVICE];
 
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -32,7 +39,7 @@ export default function ContactForm() {
     email: "",
     phone: "",
     purpose: "devis",
-    service: SERVICE_ALIASES[requestedService] ?? requestedService,
+    service: requestedService?.title ?? OTHER_SERVICE.value,
     date: "",
     time: "",
     message: "",
@@ -191,7 +198,7 @@ export default function ContactForm() {
           <Select
             id="service"
             value={formData.service}
-            options={SERVICE_OPTIONS}
+            options={serviceOptions}
             onChange={(service) => setFormData({ ...formData, service })}
           />
         </div>

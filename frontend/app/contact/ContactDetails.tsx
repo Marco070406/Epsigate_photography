@@ -1,11 +1,9 @@
-"use client";
-
 import { DEFAULT_SETTINGS, telUrl, whatsappUrl } from "@/lib/site-data";
-import { useApiData } from "@/lib/useApiData";
+import { siteSettings } from "@/lib/server/site-content";
 import { WhatsAppIcon } from "../components/Icons";
 
-export function ContactDetails() {
-  const settings = useApiData("/settings", DEFAULT_SETTINGS);
+export async function ContactDetails() {
+  const settings = await siteSettings();
 
   return (
     <aside className="contact-details" aria-label="Coordonnées">
@@ -46,8 +44,8 @@ export function ContactDetails() {
   );
 }
 
-export function StudioMap() {
-  const settings = useApiData("/settings", DEFAULT_SETTINGS);
+export async function StudioMap() {
+  const settings = await siteSettings();
 
   return (
     <section className="studio-map">

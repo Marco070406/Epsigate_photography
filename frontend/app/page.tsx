@@ -1,21 +1,56 @@
 import Photo from "./components/Photo";
 import Link from "next/link";
-import Doors from "./components/Doors";
+import Doors, { type Door } from "./components/Doors";
 import ServiceIndex from "./components/ServiceIndex";
 import ContactBand from "./components/ContactBand";
+import { imageProps } from "@/lib/api";
+import { homePhoto } from "@/lib/home-photos";
 import { photoAlt } from "@/lib/portfolio-data";
+import { sitePortfolio, siteServices } from "@/lib/server/site-content";
+import type { Category } from "@/lib/types";
 import ClientLogos from "./components/ClientLogos";
 
+interface HomeDoor {
+  category: Category;
+  label: string;
+  src: string;
+  /** object-position keeping the face visible in the narrow, closed state */
+  focus: string;
+}
+
+const DOORS: HomeDoor[] = [
+  { category: "Mariage", label: "Mariage", src: "/mariage-oshakati.jpg", focus: "48% 20%" },
+  { category: "Portrait", label: "Portrait", src: "/portrait-afro.jpg", focus: "50% 30%" },
+  { category: "Séance photo / Model", label: "Séance photo", src: "/robe-wax.jpg", focus: "50% 12%" },
+  { category: "Événements", label: "Événements", src: "/concert-scene.jpg", focus: "50% 20%" },
+  { category: "Commercial", label: "Commercial", src: "/cocktail.jpg", focus: "50% 50%" },
+];
+const USUAL_FOCUS = "50% 25%";
+
 /** Offset composition, after the page layouts of the studio's printed portfolio. */
-const SELECTION = [
-  { slot: "a", src: "/tradi-pourpre.jpg", width: 596, height: 717, title: "Tradi photos" },
-  { slot: "b", src: "/coiffe-doree.jpg", width: 763, height: 1030, title: "Séance photo / Model" },
-  { slot: "c", src: "/mariee-voile.jpg", width: 810, height: 554, title: "Mariage" },
-  { slot: "d", src: "/defile-raye.jpg", width: 698, height: 1160, title: "Soirée de la mode" },
-  { slot: "e", src: "/jarres.jpg", width: 763, height: 997, title: "Nature morte" },
+const SELECTION: { slot: string; src: string; width: number; height: number; category: Category }[] = [
+  { slot: "a", src: "/tradi-pourpre.jpg", width: 596, height: 717, category: "Tradi photos" },
+  { slot: "b", src: "/coiffe-doree.jpg", width: 763, height: 1030, category: "Séance photo / Model" },
+  { slot: "c", src: "/mariee-voile.jpg", width: 810, height: 554, category: "Mariage" },
+  { slot: "d", src: "/defile-raye.jpg", width: 698, height: 1160, category: "Soirée de la mode" },
+  { slot: "e", src: "/jarres.jpg", width: 763, height: 997, category: "Nature morte" },
 ];
 
-export default function Home() {
+export default async function Home() {
+  const [photos, services] = await Promise.all([sitePortfolio(), siteServices()]);
+
+  const doors = DOORS.flatMap(({ category, label, src, focus }): Door[] => {
+    const photo = homePhoto(photos, category, src);
+    if (!photo) return [];
+    return [{ category, label, src: photo.src, alt: photoAlt(photo), focus: photo.src === src ? focus : USUAL_FOCUS }];
+  });
+  // A photo is not shown twice on the page
+  const others = photos.filter((photo) => !doors.some((door) => door.src === photo.src));
+  const selection = SELECTION.flatMap((slot) => {
+    const photo = homePhoto(others, slot.category, slot.src);
+    return photo ? [{ ...slot, photo }] : [];
+  });
+
   return (
     <>
       <section className="hero" id="hero">
@@ -31,7 +66,7 @@ export default function Home() {
             </Link>
           </div>
         </div>
-        <Doors />
+        <Doors doors={doors} />
       </section>
 
       <section className="lens" id="photographe">
@@ -68,16 +103,17 @@ export default function Home() {
             </Link>
           </div>
           <div className="selection-grid">
-            {SELECTION.map((photo) => (
-              <figure key={photo.slot} className={`selection-item slot-${photo.slot}`}>
+            {selection.map(({ slot, photo, category, width, height }) => (
+              <figure key={slot} className={`selection-item slot-${slot}`}>
                 <Photo
-                  src={photo.src}
+                  {...imageProps(photo.src)}
                   alt={photoAlt(photo)}
-                  width={photo.width}
-                  height={photo.height}
+                  width={width}
+                  height={height}
                   sizes="(max-width: 760px) 90vw, 42vw"
+                  style={{ aspectRatio: `${width} / ${height}`, objectFit: "cover" }}
                 />
-                <figcaption>{photo.title}</figcaption>
+                <figcaption>{category}</figcaption>
               </figure>
             ))}
           </div>
@@ -87,7 +123,7 @@ export default function Home() {
       <section className="services-section" id="prestations">
         <div className="container">
           <h2 className="display-2">Services</h2>
-          <ServiceIndex />
+          <ServiceIndex services={services} />
         </div>
       </section>
 

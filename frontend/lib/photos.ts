@@ -1,4 +1,5 @@
 import manifest from "@/lib/photo-manifest.json";
+import type { PortfolioItem } from "@/lib/types";
 
 export interface PreparedPhoto {
   base: string;
@@ -36,4 +37,12 @@ export function isSmallPhoto(src: string): boolean {
 export function maxViewerWidth(src: string): number | undefined {
   const photo = PREPARED_PHOTOS[src];
   return photo && Math.round(photo.width * MAX_ENLARGEMENT);
+}
+
+/** Photos put first in the admin have a later date than the ones listed when the site was filled. */
+const REORDERED_SINCE = Date.parse("2026-12-24T00:00:00Z");
+
+/** Small photos come last, unless the admin put them first (which renews their date). */
+export function isListedLast({ src, createdAt }: Pick<PortfolioItem, "src" | "createdAt">): boolean {
+  return isSmallPhoto(src) && (!createdAt || new Date(createdAt).getTime() < REORDERED_SINCE);
 }

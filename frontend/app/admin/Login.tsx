@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { API_BASE_URL, saveAdminToken } from "@/lib/api";
+import FullLoadLink from "../components/FullLoadLink";
 import { TextField } from "./fields";
 
 interface LoginProps {
@@ -48,7 +48,7 @@ export default function Login({ notice, onLoggedIn }: LoginProps) {
       <button type="submit" className="btn btn-primary" disabled={sending}>
         {sending ? "Vérification…" : "Entrer"}
       </button>
-      <Link href="/" className="admin-link">Retour au site</Link>
+      <FullLoadLink href="/" className="admin-link">Retour au site</FullLoadLink>
     </form>
   );
 }

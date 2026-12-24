@@ -64,7 +64,7 @@ const SERVICE_LABELS: Record<string, string> = {
 };
 
 function labelOf(map: Record<string, string>, key: string): string {
-  return map[key?.toLowerCase()] || key || "–";
+  return map[key] || key || "–";
 }
 
 /** Escapes user-supplied text before inserting it into an HTML email. */

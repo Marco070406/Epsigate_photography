@@ -5,6 +5,10 @@ import "./globals.css";
 import ThemeProvider, { themeInitScript } from "./components/ThemeProvider";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
+import { siteSettings } from "@/lib/server/site-content";
+
+/** Longest time, in seconds, a page can stay behind the database (see site-content.ts). */
+export const revalidate = 60;
 
 // Loaded for devices without Century Gothic (see --font-main in globals.css)
 const outfit = Outfit({
@@ -37,7 +41,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const settings = await siteSettings();
+
   return (
     <html
       lang="fr"
@@ -52,7 +58,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <ThemeProvider>
           <Header />
           <main className="main-content">{children}</main>
-          <Footer />
+          <Footer settings={settings} />
         </ThemeProvider>
       </body>
     </html>

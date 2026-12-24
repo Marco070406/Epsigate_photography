@@ -1,13 +1,10 @@
-"use client";
-
 import Photo from "../components/Photo";
 import Link from "next/link";
 import { imageProps } from "@/lib/api";
-import { DEFAULT_SERVICES } from "@/lib/site-data";
-import { useApiData } from "@/lib/useApiData";
+import { siteServices } from "@/lib/server/site-content";
 
-export default function ServiceList() {
-  const services = useApiData("/services", DEFAULT_SERVICES);
+export default async function ServiceList() {
+  const services = await siteServices();
 
   return (
     <div className="container">

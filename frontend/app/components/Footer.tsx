@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { DEFAULT_SETTINGS, FACEBOOK_URL, INSTAGRAM_URL, telUrl, whatsappUrl } from "@/lib/site-data";
-import { useApiData } from "@/lib/useApiData";
+import { FACEBOOK_URL, INSTAGRAM_URL, telUrl, whatsappUrl } from "@/lib/site-data";
+import type { PublicSettings } from "@/lib/server/site-content";
+import FullLoadLink from "./FullLoadLink";
 import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "./Icons";
 
 const FOOTER_LINKS = [
@@ -13,9 +14,8 @@ const FOOTER_LINKS = [
   { href: "/contact", label: "Contact" },
 ];
 
-export default function Footer() {
+export default function Footer({ settings }: { settings: PublicSettings }) {
   const pathname = usePathname();
-  const settings = useApiData("/settings", DEFAULT_SETTINGS);
 
   // Ne pas afficher le footer public sur l'espace d'administration
   if (pathname?.startsWith("/admin")) {
@@ -72,9 +72,7 @@ export default function Footer() {
         </p>
         <div className="container footer-bottom">
           <p suppressHydrationWarning>© {new Date().getFullYear()} Epsigate Photography, Lomé, Togo</p>
-          <Link href="/admin" prefetch={false}>
-            Espace administration
-          </Link>
+          <FullLoadLink href="/admin">Espace administration</FullLoadLink>
         </div>
       </footer>
     </>
