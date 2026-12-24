@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { DEFAULT_SETTINGS, FACEBOOK_URL, INSTAGRAM_URL, telUrl, whatsappUrl } from "@/lib/site-data";
+import { DEFAULT_SETTINGS, FACEBOOK_URL, INSTAGRAM_URL, TIKTOK_URL, telUrl, whatsappUrl } from "@/lib/site-data";
 import { useApiData } from "@/lib/useApiData";
-import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "./Icons";
+import { FacebookIcon, InstagramIcon, TikTokIcon, WhatsAppIcon } from "./Icons";
 
 const FOOTER_LINKS = [
   { href: "/portfolio", label: "Portfolio" },
@@ -64,6 +64,14 @@ export default function Footer() {
               aria-label="Epsigate Photography sur Instagram"
             >
               <InstagramIcon size={26} />
+            </a>
+            <a
+              href={TIKTOK_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Epsigate Photography sur TikTok"
+            >
+              <TikTokIcon size={26} />
             </a>
           </div>
         </div>
