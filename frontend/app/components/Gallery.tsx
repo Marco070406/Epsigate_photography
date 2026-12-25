@@ -1,19 +1,13 @@
 "use client";
 
-import {
-  useLayoutEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-  type KeyboardEvent,
-} from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import { flushSync } from "react-dom";
 import Photo from "./Photo";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import PhotoViewer from "./PhotoViewer";
 import { PORTFOLIO_CATEGORIES, type Category, type PortfolioItem } from "@/lib/types";
 import { imageProps } from "@/lib/api";
 import { photoAlt } from "@/lib/portfolio-data";
-import { isListedLast, maxViewerWidth, thumbnailRatio } from "@/lib/photos";
+import { isListedLast, thumbnailRatio } from "@/lib/photos";
 
 const CATEGORIES: Category[] = ["Tous", ...PORTFOLIO_CATEGORIES];
 
@@ -52,22 +46,12 @@ export default function Gallery({ items, initialCategory }: GalleryProps) {
   const [shownCount, setShownCount] = useState(BATCH_SIZE);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const gridRef = useRef<HTMLDivElement>(null);
-  const dialogRef = useRef<HTMLDialogElement>(null);
 
   const chosen = category === "Tous" ? items : items.filter((item) => item.category === category);
   const large = chosen.filter((item) => !isListedLast(item));
   const small = chosen.filter((item) => isListedLast(item));
   // Small photos come last, in lower rows where they stay sharp
   const photos = [...large, ...small];
-  const current = openIndex === null ? null : photos[openIndex];
-  const isOpen = Boolean(current);
-
-  // <dialog> handles the focus trap, Escape and returning focus
-  useLayoutEffect(() => {
-    const dialog = dialogRef.current;
-    if (isOpen && !dialog?.open) dialog?.showModal();
-    if (!isOpen && dialog?.open) dialog.close();
-  }, [isOpen]);
 
   const thumbnailAt = (index: number) =>
     gridRef.current?.querySelectorAll<HTMLElement>(".photo-button")[index];
@@ -111,16 +95,6 @@ export default function Gallery({ items, initialCategory }: GalleryProps) {
       },
       () => thumbnail?.style.removeProperty("view-transition-name")
     );
-  };
-
-  const step = (offset: number) =>
-    setOpenIndex((index) =>
-      index === null ? null : (index + offset + photos.length) % photos.length
-    );
-
-  const handleKeyDown = (event: KeyboardEvent) => {
-    if (event.key === "ArrowRight") step(1);
-    if (event.key === "ArrowLeft") step(-1);
   };
 
   const renderPhoto = (item: PortfolioItem, index: number) => (
@@ -196,51 +170,12 @@ export default function Gallery({ items, initialCategory }: GalleryProps) {
         </div>
       )}
 
-      <dialog
-        ref={dialogRef}
-        className="viewer"
-        aria-label="Photo agrandie"
-        onCancel={(event) => {
-          event.preventDefault();
-          closePhoto();
-        }}
-        onKeyDown={handleKeyDown}
-        onClick={(event) => event.target === event.currentTarget && closePhoto()}
-      >
-        {current && (
-          <>
-            <div className="viewer-photo" style={{ maxWidth: maxViewerWidth(current.src) }}>
-              <Photo
-                key={current.id}
-                {...imageProps(current.src)}
-                alt={photoAlt(current)}
-                fill
-                sizes="100vw"
-                loading="eager"
-              />
-            </div>
-            <div className="viewer-bar">
-              <div className="viewer-caption" aria-live="polite">
-                <h2>{current.title}</h2>
-                {current.description && <p>{current.description}</p>}
-              </div>
-              {photos.length > 1 && (
-                <div className="viewer-nav">
-                  <button type="button" onClick={() => step(-1)} aria-label="Photo précédente">
-                    <ChevronLeft size={24} />
-                  </button>
-                  <button type="button" onClick={() => step(1)} aria-label="Photo suivante">
-                    <ChevronRight size={24} />
-                  </button>
-                </div>
-              )}
-            </div>
-            <button type="button" className="viewer-close" onClick={closePhoto} aria-label="Fermer">
-              <X size={26} />
-            </button>
-          </>
-        )}
-      </dialog>
+      <PhotoViewer
+        photos={photos}
+        index={openIndex}
+        onIndexChange={setOpenIndex}
+        onClose={closePhoto}
+      />
     </>
   );
 }

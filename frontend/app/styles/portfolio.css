@@ -159,7 +159,7 @@
 
 .viewer[open] {
   display: grid;
-  grid-template-rows: 1fr auto;
+  grid-template: 1fr auto / 100%;
 }
 
 html:has(.viewer[open]) {
@@ -170,15 +170,41 @@ html:has(.viewer[open]) {
   background: #14110a;
 }
 
+/* Photos side by side: a swipe moves the strip, which stops on each photo */
+.viewer-strip {
+  list-style: none;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.viewer-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.viewer-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  padding: 20px 20px 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
 .viewer-photo {
   position: relative;
-  min-height: 0;
-  width: calc(100% - 40px);
-  margin: 20px auto 0;
+  height: 100%;
+  margin: 0 auto;
 }
 
 .viewer-photo img {
   object-fit: contain;
+}
+
+.viewer-slide.is-current img {
   view-transition-name: active-photo;
 }
 
@@ -246,5 +272,9 @@ html:has(.viewer[open]) {
 
 .viewer :focus-visible {
   outline: 2px solid #ffffff;
+}
+
+.viewer .viewer-strip:focus {
+  outline: none;
 }
 
