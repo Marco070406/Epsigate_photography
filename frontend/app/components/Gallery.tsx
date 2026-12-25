@@ -14,11 +14,20 @@ const CATEGORIES: Category[] = ["Tous", ...PORTFOLIO_CATEGORIES];
 const PRIORITY_PHOTOS = 3;
 /** Photos shown at first, then added by each click on the button */
 const BATCH_SIZE = 30;
-const LARGE_SIZES = "(max-width: 640px) 94vw, (max-width: 1100px) 50vw, 34vw";
+/** Widest a thumbnail gets on a phone, for a ratio of 1 (see .gallery-item in portfolio.css) */
+const PHONE_WIDTH_PER_RATIO = 210 * 1.8;
+const NARROW_PHONE = 340;
 const SMALL_SIZES = "(max-width: 640px) 50vw, 380px";
 
 /** view-transition-name shared by a thumbnail and its enlarged version */
 const ACTIVE_PHOTO = "active-photo";
+
+/** Tells the browser how wide the thumbnail is, so that it loads no larger copy than needed. */
+function largeSizes(src: string): string {
+  const width = Math.round(thumbnailRatio(src) * PHONE_WIDTH_PER_RATIO);
+  const onPhone = width < NARROW_PHONE ? `${width}px` : "94vw";
+  return `(max-width: 640px) ${onPhone}, (max-width: 1100px) 50vw, 34vw`;
+}
 
 export function toCategory(value: string | null): Category {
   return CATEGORIES.find((category) => category === value) ?? "Tous";
@@ -116,7 +125,7 @@ export default function Gallery({ items, initialCategory }: GalleryProps) {
           {...imageProps(item.src)}
           alt=""
           fill
-          sizes={isListedLast(item) ? SMALL_SIZES : LARGE_SIZES}
+          sizes={isListedLast(item) ? SMALL_SIZES : largeSizes(item.src)}
           priority={index < PRIORITY_PHOTOS}
         />
         <span className="photo-title">{item.title}</span>
